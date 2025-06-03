@@ -1,0 +1,6 @@
+path: .
+train: images/train
+
+names:
+  0: person
+  32: sports ball
