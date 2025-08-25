@@ -1,5 +1,4 @@
 import os
-import tempfile
 import cv2
 import json
 import torch
@@ -8,6 +7,7 @@ import supervision as sv
 import pycocotools.mask as mask_util
 from pathlib import Path
 from supervision.draw.color import ColorPalette
+from tqdm import tqdm
 
 from utils.supervision_utils import CUSTOM_COLOR_MAP
 from PIL import Image
@@ -15,257 +15,292 @@ from sam2.build_sam import build_sam2
 from sam2.sam2_image_predictor import SAM2ImagePredictor
 from transformers import AutoProcessor, AutoModelForZeroShotObjectDetection
 import zipfile
+from datetime import date
+import shutil
 
 """
 Hyper parameters
 """
-OUTPUT_DIR = Path("outputs/grounded_sam2_hf_demo")
+
+# --- Configuración de estructura YOLO ---
+OUTPUT_DIR = Path("dataset")
+IMAGES_DIR = OUTPUT_DIR / "images"
+LABELS_DIR = OUTPUT_DIR / "labels"
+TRAIN_IMAGES_DIR = IMAGES_DIR / "train"
+VAL_IMAGES_DIR = IMAGES_DIR / "val"
+TRAIN_LABELS_DIR = LABELS_DIR / "train"
+VAL_LABELS_DIR = LABELS_DIR / "val"
+
+GENERATE_ANNOTATED_IMAGES = False
 GROUNDING_MODEL = "IDEA-Research/grounding-dino-base" # From hugging face
 SAM2_CHECKPOINT = "Grounded-SAM-2/checkpoints/sam2.1_hiera_large.pt"
 SAM2_MODEL_CONFIG = "configs/sam2.1/sam2.1_hiera_l.yaml"
 TEXT_PROMPT = "sportsball. goal. player. futsalcourt."
 DEVICE = "cuda"
-
 BOX_THRESHOLD = 0.2
-IOU_THRESHOLD = 0.8
-FUTSALCOURT_THRESHOLD = 0.3
-GOAL_THRESHOLD = 0.25
-PLAYER_THRESHOLD = 0.3
-SLICE_WH = (480, 480)
-OVERLAP_RATIO = (0.2, 0.2)
-
+TEXT_THRESHOLD = 0.2
+FUTSALCOURT_THRESHOLD = 0.2
+GOAL_THRESHOLD = 0.4
+BALL_THRESHOLD = 0.25
+PLAYER_THRESHOLD = 0.35
+IOU_THRESHOLD = 0.1
+NMS_THRESHOLD = 0.1
+SLICE_WH = (512, 512)
+OVERLAP_RATIO = (0.1, 0.1)
 DUMP_JSON_RESULTS = True
 
-# create output directory
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-# use bfloat16
-torch.autocast(device_type=DEVICE, dtype=torch.bfloat16).__enter__()
-
-if torch.cuda.is_available() and torch.cuda.get_device_properties(0).major >= 8:
-    # turn on tfloat32 for Ampere GPUs (https://pytorch.org/docs/stable/notes/cuda.html#tensorfloat-32-tf32-on-ampere-devices)
-    torch.backends.cuda.matmul.allow_tf32 = True
-    torch.backends.cudnn.allow_tf32 = True
+# Crear estructura de carpetas YOLO
+for d in [TRAIN_IMAGES_DIR, VAL_IMAGES_DIR, TRAIN_LABELS_DIR, VAL_LABELS_DIR]:
+    d.mkdir(parents=True, exist_ok=True)
 
 # build SAM2 image predictor
-sam2_checkpoint = SAM2_CHECKPOINT
-model_cfg = SAM2_MODEL_CONFIG
-sam2_model = build_sam2(model_cfg, sam2_checkpoint, device=DEVICE)
+sam2_model = build_sam2(SAM2_MODEL_CONFIG, SAM2_CHECKPOINT, device=DEVICE)
 sam2_predictor = SAM2ImagePredictor(sam2_model)
 
 # build grounding dino from huggingface
-model_id = GROUNDING_MODEL
-processor = AutoProcessor.from_pretrained(model_id)
-grounding_model = AutoModelForZeroShotObjectDetection.from_pretrained(model_id).to(DEVICE)
+processor = AutoProcessor.from_pretrained(GROUNDING_MODEL)
+grounding_model = AutoModelForZeroShotObjectDetection.from_pretrained(GROUNDING_MODEL).to(DEVICE)
 
 
 # setup the input image and text prompt for SAM 2 and Grounding DINO
 # VERY important: text queries need to be lowercased + end with a dot
 text = TEXT_PROMPT
-
-
 ZIP_FILE_PATH = "video_1_frames.zip"
-EXTRACT_DIR = "extracted_images"
+EXTRACT_DIR = "extracted"
 
-# Unzip image files
+
+# Descomprimir imágenes si es necesario
 with zipfile.ZipFile(ZIP_FILE_PATH, 'r') as zip_ref:
     zip_ref.extractall(EXTRACT_DIR)
 
-# Collect image paths
+# Recopilar rutas de imágenes
 image_extensions = ('.jpg', '.jpeg', '.png', '.bmp', '.tiff')
-image_paths = [str(p) for p in Path(EXTRACT_DIR).rglob('*') if p.suffix.lower() in image_extensions]
+all_image_paths = [str(p) for p in Path(EXTRACT_DIR).rglob('*') if p.suffix.lower() in image_extensions]
+
+# Dividir en train/val (80/20)
+from sklearn.model_selection import train_test_split
+train_imgs, val_imgs = train_test_split(all_image_paths, test_size=0.2, random_state=42)
+
+# Copiar imágenes a carpetas YOLO
+def copy_images_to_yolo_folder(image_paths, dest_dir):
+    for img_path in image_paths:
+        dest_path = Path(dest_dir) / Path(img_path).name
+        if not dest_path.exists():
+            shutil.copy2(img_path, dest_path)
+
+copy_images_to_yolo_folder(train_imgs, TRAIN_IMAGES_DIR)
+copy_images_to_yolo_folder(val_imgs, VAL_IMAGES_DIR)
 
 
 # Separar clases para futsalcourt y las demás
 all_classes = [x.strip().lower() for x in TEXT_PROMPT.split('.') if x]
-futsalcourt_class = [c for c in all_classes if c == "futsalcourt"]
-other_classes = [c for c in all_classes if c != "futsalcourt"]
+non_sahi_classes = ["futsalcourt"]
+sahi_classes = [c for c in all_classes if not(c in non_sahi_classes)]
 
-for img_path in image_paths:
-    print(f"Analyzing {img_path}")
-    torch.cuda.empty_cache()
+def mask_to_yolo_polygon(mask, img_w, img_h):
+    # Encuentra contornos (polígonos) en la máscara binaria
+    contours, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    polygons = []
+    for contour in contours:
+        if len(contour) < 6:  # YOLO requiere al menos 3 puntos (6 valores)
+            continue
+        # Normaliza los puntos
+        poly = contour.squeeze(1)
+        poly = poly.astype(np.float32)
+        poly[:, 0] /= img_w
+        poly[:, 1] /= img_h
+        polygons.append(poly.flatten().tolist())
+    return polygons
 
-    img = cv2.imread(img_path)
+
+def get_class_dicts(text_prompt):
+    all_classes = [x.strip().lower() for x in text_prompt.split('.') if x]
+    class_name_to_id = {name: idx for idx, name in enumerate(all_classes)}
+    class_id_to_name = {idx: name for name, idx in class_name_to_id.items()}
+    return all_classes, class_name_to_id, class_id_to_name
+
+
+def detect_objects(img, processor, grounding_model, class_name_to_id, non_sahi_classes, sahi_classes, device):
     detections_list = []
-    class_name_to_id = {name: id for id, name in enumerate(all_classes)}
-    class_id_to_name = {id: name for name, id in class_name_to_id.items()}
-
-    # 1. Procesar futsalcourt sobre la imagen completa (sin slicing)
-    if futsalcourt_class:
+    def run_detection(image, classes):
         with torch.no_grad():
-            pil_img = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
-            inputs = processor(images=pil_img, text=". ".join(futsalcourt_class)+".", return_tensors="pt").to(DEVICE)
+            pil_img = Image.fromarray(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+            inputs = processor(images=pil_img, text=". ".join(classes)+".", return_tensors="pt").to(device)
             outputs = grounding_model(**inputs)
             result = processor.post_process_grounded_object_detection(
                 outputs,
                 inputs.input_ids,
-                threshold=0.10,
-                text_threshold=0.10,
+                threshold=BOX_THRESHOLD,
+                text_threshold=TEXT_THRESHOLD,
                 target_sizes=[pil_img.size[::-1]]
             )
-            input_boxes = result[0]["boxes"].cpu().numpy()
-            confidences = result[0]["scores"].cpu().numpy().tolist()
-            if input_boxes is None or len(input_boxes) == 0:
-                input_boxes = np.zeros((0, 4), dtype=np.float32)
-                confidences = np.array([], dtype=np.float32)
-            else:
-                input_boxes = np.array(input_boxes)
-                confidences = np.array(confidences)
+            input_boxes = result[0]["boxes"].cpu().numpy() if result[0]["boxes"] is not None else np.zeros((0, 4), dtype=np.float32)
+            confidences = result[0]["scores"].cpu().numpy() if result[0]["scores"] is not None else np.array([], dtype=np.float32)
             class_names = result[0]["labels"]
             class_ids = np.array([class_name_to_id.get(name, -1) for name in class_names], dtype=np.int32)
-            detections = sv.Detections(xyxy=input_boxes, confidence=confidences, class_id=class_ids)
+            return sv.Detections(xyxy=input_boxes, confidence=confidences, class_id=class_ids) if input_boxes.shape[0] > 0 else sv.Detections(xyxy=np.zeros((0,4), dtype=np.float32), confidence=np.array([], dtype=np.float32), class_id=np.array([], dtype=np.int32))
+
+    if non_sahi_classes:
+        detections = run_detection(img, non_sahi_classes)
+        if detections.xyxy.shape[0] > 0:
             detections_list.append(detections)
-
-    # 2. Procesar las demás clases usando slicing (SAHI)
-    if other_classes:
-        def callback(slice: np.ndarray) -> sv.Detections:
-            slice_rgb = cv2.cvtColor(slice, cv2.COLOR_BGR2RGB)
-            slice_image = Image.fromarray(slice_rgb)
-            with torch.no_grad():
-                inputs = processor(images=slice_image, text=". ".join(other_classes)+".", return_tensors="pt").to(DEVICE)
-                outputs = grounding_model(**inputs)
-                result = processor.post_process_grounded_object_detection(
-                    outputs,
-                    inputs.input_ids,
-                    threshold=0.10,
-                    text_threshold=0.10,
-                    target_sizes=[slice_image.size[::-1]]
-                )
-                input_boxes = result[0]["boxes"].cpu().numpy()
-                confidences = result[0]["scores"].cpu().numpy().tolist()
-                if input_boxes is None or len(input_boxes) == 0:
-                    input_boxes = np.zeros((0, 4), dtype=np.float32)
-                    confidences = np.array([], dtype=np.float32)
-                else:
-                    input_boxes = np.array(input_boxes)
-                    confidences = np.array(confidences)
-                class_names = result[0]["labels"]
-                class_ids = np.array([class_name_to_id.get(name, -1) for name in class_names], dtype=np.int32)
-                return sv.Detections(xyxy=input_boxes, confidence=confidences, class_id=class_ids)
-
+    if sahi_classes:
+        def callback(slice_img: np.ndarray) -> sv.Detections:
+            return run_detection(slice_img, sahi_classes)
         slicer = sv.InferenceSlicer(
             callback=callback,
             slice_wh=SLICE_WH,
-            overlap_ratio_wh=OVERLAP_RATIO,
+            overlap_ratio_wh=None,
+            overlap_wh=OVERLAP_RATIO,
             iou_threshold=IOU_THRESHOLD,
-            overlap_filter=sv.OverlapFilter.NON_MAX_SUPPRESSION
+            overlap_filter=sv.OverlapFilter.NON_MAX_MERGE
         )
         detections = slicer(img)
-        detections_list.append(detections)
+        if detections.xyxy.shape[0] > 0:
+            detections_list.append(detections)
+    return detections_list
 
-    # Unir todas las detecciones
+
+def filter_and_prepare_detections(detections_list, class_id_to_name, class_name_to_id):
     if not detections_list:
-        print(f"No detections for {img_path}. Skipping.")
-        continue
-    # Concatenar resultados
-    all_xyxy = np.concatenate([d.xyxy for d in detections_list if d.xyxy.shape[0] > 0], axis=0) if any(d.xyxy.shape[0] > 0 for d in detections_list) else np.zeros((0,4), dtype=np.float32)
-    all_conf = np.concatenate([d.confidence for d in detections_list if d.confidence.shape[0] > 0], axis=0) if any(d.confidence.shape[0] > 0 for d in detections_list) else np.array([], dtype=np.float32)
-    all_class_id = np.concatenate([d.class_id for d in detections_list if d.class_id.shape[0] > 0], axis=0) if any(d.class_id.shape[0] > 0 for d in detections_list) else np.array([], dtype=np.int32)
+        return None, None, None, None, None
+    all_xyxy = np.concatenate([d.xyxy for d in detections_list], axis=0) if any(d.xyxy.shape[0] > 0 for d in detections_list) else np.zeros((0,4), dtype=np.float32)
+    all_conf = np.concatenate([d.confidence for d in detections_list], axis=0) if any(d.confidence.shape[0] > 0 for d in detections_list) else np.array([], dtype=np.float32)
+    all_class_id = np.concatenate([d.class_id for d in detections_list], axis=0) if any(d.class_id.shape[0] > 0 for d in detections_list) else np.array([], dtype=np.int32)
+    if all_xyxy.shape[0] == 0:
+        return None, None, None, None, None
     detections = sv.Detections(xyxy=all_xyxy, confidence=all_conf, class_id=all_class_id)
-
-    # Filtrar detecciones inválidas (class_id == -1)
-    valid_indices = [i for i, cid in enumerate(detections.class_id) if cid >= 0]
+    valid_indices = np.where(detections.class_id >= 0)[0]
     if len(valid_indices) == 0:
-        print(f"No valid objects detected for {img_path}. Skipping.")
-        continue
+        return None, None, None, None, None
     class_ids = detections.class_id[valid_indices]
     confidences = detections.confidence[valid_indices]
     input_boxes = detections.xyxy[valid_indices]
     class_names = [class_id_to_name[int(cid)] for cid in class_ids]
+    return input_boxes, class_names, confidences, detections, valid_indices
 
-    filtered_boxes = []
-    filtered_class_names = []
-    filtered_confidences = []
-    for i in range(len(class_names)):
-        if (class_names[i] == "futsalcourt" and confidences[i] < FUTSALCOURT_THRESHOLD) \
-        or (class_names[i] == "goal" and confidences[i] < GOAL_THRESHOLD) \
-        or (class_names[i] == "player" and confidences[i] < PLAYER_THRESHOLD):
-            continue  # Skip this annotation
-        else:
-            filtered_boxes.append(input_boxes[i])
-            filtered_class_names.append(class_names[i])
-            filtered_confidences.append(confidences[i])
 
-    input_boxes = np.array(filtered_boxes)
-    class_names = filtered_class_names
-    confidences = filtered_confidences
+def apply_thresholds(input_boxes, class_names, confidences):
+    keep = []
+    for i, name in enumerate(class_names):
+        conf = confidences[i]
+        if (name == "futsalcourt" and conf < FUTSALCOURT_THRESHOLD) or \
+           (name == "goal" and conf < GOAL_THRESHOLD) or \
+           (name == "sportsball" and conf < BALL_THRESHOLD) or \
+           (name == "player" and conf < PLAYER_THRESHOLD):
+            continue
+        keep.append(i)
+    if not keep:
+        return np.empty((0,4)), [], []
+    input_boxes = input_boxes[keep]
+    class_names = [class_names[i] for i in keep]
+    confidences = [confidences[i] for i in keep]
+    return input_boxes, class_names, confidences
 
-    # Check if input_boxes is empty before calling sam2_predictor.predict
+
+
+def process_image_yolo(img_path, processor, grounding_model, sam2_predictor, class_name_to_id, class_id_to_name, non_sahi_classes, sahi_classes, labels_dir):
+    img = cv2.imread(img_path)
+    detections_list = detect_objects(img, processor, grounding_model, class_name_to_id, non_sahi_classes, sahi_classes, DEVICE)
+    input_boxes, class_names, confidences, _, _ = filter_and_prepare_detections(detections_list, class_id_to_name, class_name_to_id)
+    if input_boxes is None or len(input_boxes) == 0:
+        print(f"No objetos válidos en {img_path}. Se omite.")
+        return
+    input_boxes, class_names, confidences = apply_thresholds(input_boxes, class_names, confidences)
     if len(input_boxes) == 0:
-        print(f"No objects detected for {img_path}. Skipping segmentation.")
-        continue
-
-    # Crear nuevo objeto Detections solo con las válidas
-    valid_detections = sv.Detections(
-        xyxy=input_boxes,
-        confidence=np.array(confidences),
-        class_id=np.array([class_name_to_id[name] for name in class_names], dtype=np.int32)
-    )
+        print(f"No objetos tras umbrales en {img_path}. Se omite.")
+        return
+    valid_mask = np.array([class_name_to_id.get(name, -1) != -1 for name in class_names])
+    if not np.any(valid_mask):
+        print(f"No clases válidas en {img_path}. Se omite.")
+        return
+    input_boxes = input_boxes[valid_mask]
+    class_names = [name for i, name in enumerate(class_names) if valid_mask[i]]
+    confidences = [conf for i, conf in enumerate(confidences) if valid_mask[i]]
 
     image = Image.open(img_path)
+    img_w, img_h = image.size
     sam2_predictor.set_image(np.array(image.convert("RGB")))
-    masks, scores, logits = sam2_predictor.predict(
+    masks, scores, _ = sam2_predictor.predict(
         point_coords=None,
         point_labels=None,
         box=input_boxes,
         multimask_output=False,
     )
-
-    """
-    Post-process the output of the model to get the masks, scores, and logits for visualization
-    """
-    # convert the shape to (n, H, W)
     if masks.ndim == 4:
         masks = masks.squeeze(1)
 
-    labels = [
-        f"{class_name} {confidence:.2f}"
-        for class_name, confidence
-        in zip(class_names, confidences)
-    ]
+    # Guardar anotaciones en formato YOLO
+    label_file = os.path.join(labels_dir, os.path.splitext(os.path.basename(img_path))[0] + '.txt')
+    with open(label_file, 'w') as f:
+        for idx, (class_name, mask) in enumerate(zip(class_names, masks)):
+            polygons = mask_to_yolo_polygon(mask, img_w, img_h)
+            if not polygons:
+                continue
+            class_id = class_name_to_id[class_name]
+            for poly in polygons:
+                # YOLOv8: class_id x1 y1 x2 y2 ... xn yn (todos normalizados)
+                line = f"{class_id} " + " ".join(f"{v:.6f}" for v in poly)
+                f.write(line + "\n")
 
-    box_annotator = sv.BoxAnnotator(color=ColorPalette.from_hex(CUSTOM_COLOR_MAP))
-    annotated_frame = box_annotator.annotate(scene=img.copy(), detections=valid_detections)
+    if GENERATE_ANNOTATED_IMAGES:
+        detections = sv.Detections(
+            xyxy=input_boxes,
+            confidence=np.array(confidences),
+            mask=masks.astype(bool),
+            class_id=np.array([class_name_to_id[name] for name in class_names], dtype=np.int32)
+        )
+        box_annotator = sv.BoxAnnotator(color=ColorPalette.from_hex(CUSTOM_COLOR_MAP))
+        annotated_frame = box_annotator.annotate(scene=img.copy(), detections=detections)
+        label_annotator = sv.LabelAnnotator(color=ColorPalette.from_hex(CUSTOM_COLOR_MAP))
+        labels = [f"{n} {c:.2f}" for n, c in zip(class_names, confidences)]
+        annotated_frame = label_annotator.annotate(scene=annotated_frame, detections=detections, labels=labels)
+        mask_annotator = sv.MaskAnnotator(color=ColorPalette.from_hex(CUSTOM_COLOR_MAP))
+        annotated_frame = mask_annotator.annotate(scene=annotated_frame, detections=detections)
+        cv2.imwrite(os.path.join(OUTPUT_DIR, f"annotated_{os.path.basename(img_path)}"), annotated_frame)
 
-    label_annotator = sv.LabelAnnotator(color=ColorPalette.from_hex(CUSTOM_COLOR_MAP))
-    annotated_frame = label_annotator.annotate(scene=annotated_frame, detections=valid_detections, labels=labels)
-
-    mask_annotator = sv.MaskAnnotator(color=ColorPalette.from_hex(CUSTOM_COLOR_MAP))
-    annotated_frame = mask_annotator.annotate(scene=annotated_frame, detections=valid_detections)
-    cv2.imwrite(os.path.join(OUTPUT_DIR, "mask_annotated_"+img_path.split("/")[-1]), annotated_frame)
 
 
-    """
-    Dump the results in standard format and save as json files
-    """
 
-    def single_mask_to_rle(mask):
-        rle = mask_util.encode(np.array(mask[:, :, None], order="F", dtype="uint8"))[0]
-        rle["counts"] = rle["counts"].decode("utf-8")
-        return rle
 
-    if DUMP_JSON_RESULTS:
-        # convert mask into rle format
-        mask_rles = [single_mask_to_rle(mask) for mask in masks]
+def main():
+    all_classes, class_name_to_id, class_id_to_name = get_class_dicts(TEXT_PROMPT)
+    non_sahi_classes = ["futsalcourt"]
+    sahi_classes = [c for c in all_classes if c not in non_sahi_classes]
 
-        input_boxes = input_boxes.tolist()
-        scores = scores.tolist()
-        # save the results in standard format
-        results = {
-            "image_path": img_path,
-            "annotations" : [
-                {
-                    "class_name": class_name,
-                    "bbox": box,
-                    "segmentation": mask_rle,
-                    "score": score,
-                }
-                for class_name, box, mask_rle, score in zip(class_names, input_boxes, mask_rles, scores)
-            ],
-            "box_format": "xyxy",
-            "img_width": image.width,
-            "img_height": image.height,
-        }
+    print(f"Autoetiquetando {len(train_imgs)} imágenes para entrenamiento y {len(val_imgs)} para validación...")
 
-        with open(os.path.join(OUTPUT_DIR, "grounded_sam2_hf_model_demo_results.json"), "w") as f:
-            json.dump(results, f, indent=4)
+    # Procesar imágenes de entrenamiento
+    for img_path in tqdm(train_imgs, desc="Entrenamiento", unit="img"):
+        torch.cuda.empty_cache()
+        process_image_yolo(
+            str(Path(TRAIN_IMAGES_DIR) / Path(img_path).name),
+            processor,
+            grounding_model,
+            sam2_predictor,
+            class_name_to_id,
+            class_id_to_name,
+            non_sahi_classes,
+            sahi_classes,
+            str(TRAIN_LABELS_DIR)
+        )
+
+    # Procesar imágenes de validación
+    for img_path in tqdm(val_imgs, desc="Validación", unit="img"):
+        torch.cuda.empty_cache()
+        process_image_yolo(
+            str(Path(VAL_IMAGES_DIR) / Path(img_path).name),
+            processor,
+            grounding_model,
+            sam2_predictor,
+            class_name_to_id,
+            class_id_to_name,
+            non_sahi_classes,
+            sahi_classes,
+            str(VAL_LABELS_DIR)
+        )
+
+    print(f"Anotaciones YOLO guardadas en: {LABELS_DIR}")
+
+if __name__ == "__main__":
+    main()
