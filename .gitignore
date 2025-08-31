@@ -5,7 +5,10 @@
 __pycache__/*
 test/*
 train/HD
-train/train*
+train/*
+!train/*.py
+!train/*.ipynb
 *.zip
 *.secret
 data.yaml
+*.pyc

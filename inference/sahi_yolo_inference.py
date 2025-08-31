@@ -1,93 +1,97 @@
-import cv2
-from types import SimpleNamespace
+
+
+# --- LIBRERÍAS ---
+import os
+import time
 import numpy as np
-from tqdm import tqdm
-from sahi.predict import get_sliced_prediction
-from ultralytics import YOLO
-from ultralytics.trackers.byte_tracker import BYTETracker
-from sahi import AutoDetectionModel
+import cv2
 import torch
+import matplotlib.pyplot as plt
+from types import SimpleNamespace
+from tqdm import tqdm
+from ultralytics.trackers.byte_tracker import BYTETracker
 
-# Parámetros configurables
-VIDEO_PATH = "../test/im_naron_trim.mp4"
-YOLO_MODEL_PATH = "../train/HD/weights/best.pt"
-CLASSES = [i for i in range(4)]
-SAHI_CLASSES = [0, 1, 2]
-NON_SAHI_CLASSES = list(set(CLASSES) - set(SAHI_CLASSES))
-CONFIDENCE_THRESHOLD = 0.05
-PROCESS_FPS = 0.05
+from customize import CustomModel
 
-# Inicializar modelo YOLO para SAHI
-model = YOLO(model=YOLO_MODEL_PATH)
 
-sahi_model = AutoDetectionModel.from_pretrained(
-    model_type="ultralytics",
-    model_path=YOLO_MODEL_PATH,
-    confidence_threshold=CONFIDENCE_THRESHOLD,
-    device='cuda:0' if torch.cuda.is_available() else 'cpu'
-)
 
-print("Model loaded successfully. Device used:", "GPU" if torch.cuda.is_available() else "CPU")
 
-# Inicializar ByteTrack
-tracker_args = SimpleNamespace(
-    track_thresh=0.5,
-    match_thresh=0.8,
-    track_buffer=30,
-    frame_rate=30,
-    mot20=False
-)
-tracker = BYTETracker(tracker_args, frame_rate=30)
+# --- PARÁMETROS CONFIGURABLES ---
+# YOLO_MODEL_PATH = "C:/Users/xicof/python/video_analysis_project/train/yolo-x-based/weights/best.pt" # 83 balls 6:14/1fps
+# YOLO_MODEL_PATH = "C:/Users/xicof/python/video_analysis_project/train/yolo-l-based/weights/best.pt" # 39 balls 4:44/1fps 
+# YOLO_MODEL_PATH = "C:/Users/xicof/python/video_analysis_project/train/yolo-m-based/weights/best.pt" # 50 balls 4:16/1fps
+# YOLO_MODEL_PATH = "C:/Users/xicof/python/video_analysis_project/train/yolo-s-based/weights/best.pt" # 53 balls 2:41/1fps
+YOLO_MODEL_PATH = "C:/Users/xicof/python/video_analysis_project/train/yolo-n-based/weights/best.pt" 
+VIDEO_PATH = "C:/Users/xicof/python/video_analysis_project/test/im_naron_trim.mp4"
+CONFIDENCES_THRESHOLD = {0: 0.01, 1: 0.2, 2: 0.4, 3: 0.8}
+# DEVICE = 'cuda:0' if torch.cuda.is_available() else 'cpu'
+DEVICE = 'cpu'
+PROCESS_FPS = 1
+INFERENCE_BATCH = 12
+IMG_SIZE = 640
+IOU_THRESHOLD = 0.1
+SHOW_OUTPUT = True
+CLASSES = [0, 1, 2, 3]
+USE_SAHI = False
 
-# Procesar vídeo frame por frame
+# --- COMPROBACIONES DE ARCHIVOS ---
+if not os.path.exists(VIDEO_PATH):
+    raise FileNotFoundError(f"El archivo de vídeo no existe: {VIDEO_PATH}")
+if not os.path.exists(YOLO_MODEL_PATH):
+    raise FileNotFoundError(f"El archivo del modelo YOLO no existe: {YOLO_MODEL_PATH}")
+
+# --- INICIALIZACIÓN DE MODELO Y TRACKER ---
+model = CustomModel(model=YOLO_MODEL_PATH)
+print(f"Model loaded successfully. Device used: {DEVICE}")
+tracker_args = SimpleNamespace(track_thresh=0.5, match_thresh=0.8, track_buffer=30, mot20=False)
+tracker = BYTETracker(tracker_args, frame_rate=PROCESS_FPS)
+
+# --- PARÁMETROS DE VÍDEO ---
 cap = cv2.VideoCapture(VIDEO_PATH)
-frame_id = 0
 video_fps = cap.get(cv2.CAP_PROP_FPS)
-frame_interval = int(round(video_fps / PROCESS_FPS)) if PROCESS_FPS > 0 else 1
+total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+inference_stride = int(video_fps // PROCESS_FPS)
+processed_frames = int(total_frames // inference_stride)
+width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
 
-while cap.isOpened():
-    ret, frame = cap.read()
-    if not ret:
-        break
 
-    # Procesar vídeo frame por frame
-    cap = cv2.VideoCapture(VIDEO_PATH)
-    frame_id = 0
-    video_fps = cap.get(cv2.CAP_PROP_FPS)
-    frame_interval = int(round(video_fps / PROCESS_FPS)) if PROCESS_FPS > 0 else 1
-    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-    processed_frames = total_frames // frame_interval + 1
+def on_predict_batch_end(predictor):
+    paths, images, s = predictor.batch
+    images = images if isinstance(images, list) else [images]
 
-    with tqdm(total=processed_frames, desc="Procesando vídeo") as pbar:
-        while cap.isOpened():
-            ret, frame = cap.read()
-            if not ret:
-                break
+    for r, im in zip(predictor.results, images):
+        boxes = r.boxes.xyxy
+        scores = r.boxes.conf
+        labels = r.boxes.cls
+        masks = r.masks.data
+        start_time = time.time()
+        boxes, scores, labels, masks = process_futsal_court(boxes, scores, labels, masks, im, r)
+        elapsed = time.time() - start_time
+        print(f"[Callback] Tiempo de ejecución: {elapsed:.4f} segundos")
 
-            # Procesar solo cada frame_interval frames
-            if frame_id % frame_interval == 0:
-                # SAHI detección
-                sahi_result = get_sliced_prediction(
-                    frame,
-                    detection_model=sahi_model,
-                    slice_height=1024,
-                    slice_width=1024,
-                    overlap_height_ratio=0.5,
-                    overlap_width_ratio=0.1,
-                    exclude_classes_by_id=NON_SAHI_CLASSES,
-                )
-                sahi_result.export_visuals(export_dir="sahi_results/", file_name=f"frame_{frame_id}_sahi.jpg")
 
-                # Detección normal
-                normal_result = model.predict(frame, classes=[2, 3])
 
-                
-            
-                # Preparar detecciones para ByteTrack
-                # online_targets = tracker.update(normal_result, frame)
+# --- CALLBACKS ---
+model.add_callback("on_predict_batch_end", on_predict_batch_end)
 
-                pbar.update(1)
-            frame_id += 1
+# --- INFERENCIA ---
+global_results = model.predict(
+    VIDEO_PATH,
+    classes=CLASSES,
+    conf=min(CONFIDENCES_THRESHOLD.values()),
+    confidences=CONFIDENCES_THRESHOLD,
+    device=DEVICE,
+    imgsz=IMG_SIZE,
+    iou=IOU_THRESHOLD,
+    batch=INFERENCE_BATCH,
+    vid_stride=inference_stride,
+    save=SHOW_OUTPUT,
+    stream=True,
+    retina_masks=False,
+    verbose=True,
+)
 
-    cap.release()
-    print("Procesamiento completado.")
+with tqdm(total=processed_frames, desc="Procesando vídeo (stream)", dynamic_ncols=True ) as pbar:
+    for r in global_results:
+        pbar.update(1)
