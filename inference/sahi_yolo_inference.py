@@ -2,19 +2,13 @@
 
 # --- LIBRERÍAS ---
 import os
-import time
-import numpy as np
 import cv2
 import torch
-import matplotlib.pyplot as plt
 from types import SimpleNamespace
 from tqdm import tqdm
 from ultralytics.trackers.byte_tracker import BYTETracker
 
 from customize import CustomModel
-
-
-
 
 # --- PARÁMETROS CONFIGURABLES ---
 # YOLO_MODEL_PATH = "C:/Users/xicof/python/video_analysis_project/train/yolo-x-based/weights/best.pt" # 83 balls 6:14/1fps
@@ -22,13 +16,14 @@ from customize import CustomModel
 # YOLO_MODEL_PATH = "C:/Users/xicof/python/video_analysis_project/train/yolo-m-based/weights/best.pt" # 50 balls 4:16/1fps
 # YOLO_MODEL_PATH = "C:/Users/xicof/python/video_analysis_project/train/yolo-s-based/weights/best.pt" # 53 balls 2:41/1fps
 YOLO_MODEL_PATH = "C:/Users/xicof/python/video_analysis_project/train/yolo-n-based/weights/best.pt" 
+YOLO_MODEL_PATH = "C:/Users/xicof/python/video_analysis_project/train/yolo-n-based-1024/weights/best.pt" 
 VIDEO_PATH = "C:/Users/xicof/python/video_analysis_project/test/im_naron_trim.mp4"
-CONFIDENCES_THRESHOLD = {0: 0.01, 1: 0.2, 2: 0.4, 3: 0.8}
-# DEVICE = 'cuda:0' if torch.cuda.is_available() else 'cpu'
-DEVICE = 'cpu'
+CONFIDENCES_THRESHOLD = {0: 0.1, 1: 0.2, 2: 0.35, 3: 0.8}
+DEVICE = 'cuda:0' if torch.cuda.is_available() else 'cpu'
+# DEVICE = 'cpu'
 PROCESS_FPS = 1
-INFERENCE_BATCH = 12
-IMG_SIZE = 640
+INFERENCE_BATCH = 1
+IMG_SIZE = 1024
 IOU_THRESHOLD = 0.1
 SHOW_OUTPUT = True
 CLASSES = [0, 1, 2, 3]
@@ -55,7 +50,7 @@ processed_frames = int(total_frames // inference_stride)
 width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
 height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
 
-
+'''
 def on_predict_batch_end(predictor):
     paths, images, s = predictor.batch
     images = images if isinstance(images, list) else [images]
@@ -74,6 +69,7 @@ def on_predict_batch_end(predictor):
 
 # --- CALLBACKS ---
 model.add_callback("on_predict_batch_end", on_predict_batch_end)
+'''
 
 # --- INFERENCIA ---
 global_results = model.predict(
@@ -90,6 +86,8 @@ global_results = model.predict(
     stream=True,
     retina_masks=False,
     verbose=True,
+    half=True,
+    int8=True,
 )
 
 with tqdm(total=processed_frames, desc="Procesando vídeo (stream)", dynamic_ncols=True ) as pbar:
