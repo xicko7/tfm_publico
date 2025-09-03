@@ -1,0 +1,89 @@
+{
+  "model_path": "/workspace/models/seg-n-1024.pt",
+  "model_name": "seg-n-1024",
+  "model_info": [
+    113,
+    2835348,
+    0,
+    9.575014399999999
+  ],
+  "model_device": "cpu",
+  "model_names": {
+    "0": "sportsball",
+    "1": "goal",
+    "2": "player",
+    "3": "futsalcourt"
+  },
+  "model_task": "segment",
+  "summary": [
+    {
+      "Class": "sportsball",
+      "Images": 25,
+      "Instances": 26,
+      "Box-P": 0.43124,
+      "Box-R": 0.57692,
+      "Box-F1": 0.49356,
+      "mAP50": 0.41402,
+      "mAP50-95": 0.28457,
+      "Mask-P": 0.36925,
+      "Mask-R": 0.5,
+      "Mask-F1": 0.42479
+    },
+    {
+      "Class": "goal",
+      "Images": 111,
+      "Instances": 678,
+      "Box-P": 0.70134,
+      "Box-R": 0.14897,
+      "Box-F1": 0.24574,
+      "mAP50": 0.19936,
+      "mAP50-95": 0.16053,
+      "Mask-P": 0.66275,
+      "Mask-R": 0.14159,
+      "Mask-F1": 0.23334
+    },
+    {
+      "Class": "player",
+      "Images": 166,
+      "Instances": 2439,
+      "Box-P": 0.73471,
+      "Box-R": 0.61315,
+      "Box-F1": 0.66845,
+      "mAP50": 0.66419,
+      "mAP50-95": 0.51942,
+      "Mask-P": 0.7025,
+      "Mask-R": 0.59058,
+      "Mask-F1": 0.6417
+    },
+    {
+      "Class": "futsalcourt",
+      "Images": 170,
+      "Instances": 5772,
+      "Box-P": 0.76959,
+      "Box-R": 0.05839,
+      "Box-F1": 0.10854,
+      "mAP50": 0.09177,
+      "mAP50-95": 0.06136,
+      "Mask-P": 0.69381,
+      "Mask-R": 0.05388,
+      "Mask-F1": 0.1
+    }
+  ],
+  "results_dict": {
+    "metrics/precision(B)": 0.6592191755772281,
+    "metrics/recall(B)": 0.349356201576601,
+    "metrics/mAP50(B)": 0.3423329921873098,
+    "metrics/mAP50-95(B)": 0.2564703878395355,
+    "metrics/precision(M)": 0.6070779427738675,
+    "metrics/recall(M)": 0.3215146449567475,
+    "metrics/mAP50(M)": 0.2969846863094576,
+    "metrics/mAP50-95(M)": 0.12454701964369388,
+    "fitness": 0.4068474345845832
+  },
+  "speed": {
+    "preprocess": 1.607515027417856,
+    "inference": 86.85278641607832,
+    "loss": 6.050857550957624e-05,
+    "postprocess": 25.611948767019545
+  }
+}

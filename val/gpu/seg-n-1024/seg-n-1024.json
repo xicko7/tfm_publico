@@ -1,0 +1,89 @@
+{
+  "model_path": "/workspace/models/seg-n-1024.pt",
+  "model_name": "seg-n-1024",
+  "model_info": [
+    113,
+    2835348,
+    0,
+    9.575014399999999
+  ],
+  "model_device": "cuda:0",
+  "model_names": {
+    "0": "sportsball",
+    "1": "goal",
+    "2": "player",
+    "3": "futsalcourt"
+  },
+  "model_task": "segment",
+  "summary": [
+    {
+      "Class": "sportsball",
+      "Images": 300,
+      "Instances": 357,
+      "Box-P": 0.52668,
+      "Box-R": 0.4958,
+      "Box-F1": 0.51077,
+      "mAP50": 0.46453,
+      "mAP50-95": 0.31704,
+      "Mask-P": 0.40626,
+      "Mask-R": 0.36415,
+      "Mask-F1": 0.38405
+    },
+    {
+      "Class": "goal",
+      "Images": 934,
+      "Instances": 5080,
+      "Box-P": 0.71007,
+      "Box-R": 0.16777,
+      "Box-F1": 0.27141,
+      "mAP50": 0.21285,
+      "mAP50-95": 0.17064,
+      "Mask-P": 0.66628,
+      "Mask-R": 0.15453,
+      "Mask-F1": 0.25087
+    },
+    {
+      "Class": "player",
+      "Images": 1395,
+      "Instances": 20386,
+      "Box-P": 0.72903,
+      "Box-R": 0.63053,
+      "Box-F1": 0.67621,
+      "mAP50": 0.67336,
+      "mAP50-95": 0.52484,
+      "Mask-P": 0.70952,
+      "Mask-R": 0.60326,
+      "Mask-F1": 0.65209
+    },
+    {
+      "Class": "futsalcourt",
+      "Images": 1424,
+      "Instances": 54155,
+      "Box-P": 0.71951,
+      "Box-R": 0.05386,
+      "Box-F1": 0.10021,
+      "mAP50": 0.08288,
+      "mAP50-95": 0.05561,
+      "Mask-P": 0.66572,
+      "Mask-R": 0.04855,
+      "Mask-F1": 0.09049
+    }
+  ],
+  "results_dict": {
+    "metrics/precision(B)": 0.6713216999912515,
+    "metrics/recall(B)": 0.3369889765985935,
+    "metrics/mAP50(B)": 0.358404464758002,
+    "metrics/mAP50-95(B)": 0.26703231339387207,
+    "metrics/precision(M)": 0.6119454951893282,
+    "metrics/recall(M)": 0.29262090434382404,
+    "metrics/mAP50(M)": 0.294317185106156,
+    "metrics/mAP50-95(M)": 0.12515892622777097,
+    "fitness": 0.41824428064589453
+  },
+  "speed": {
+    "preprocess": 0.23246549882172618,
+    "inference": 1.3341080378400936,
+    "loss": 0.0003387973633375061,
+    "postprocess": 1.5329554421288285
+  }
+}

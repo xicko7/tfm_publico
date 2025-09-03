@@ -1,0 +1,69 @@
+Modelo: seg-l-1024
+  Parámetros: 27587676
+  Tamaño imagen: 1024
+  Tiempo inferencia (ms): 595.8804466706865
+  Box-F1 (player): 0.67781
+  mAP50 (player): 0.6892
+  Mask-F1 (player): 0.67258
+  mAP50-95 (player): 0.58453
+  Fitness global: 0.5059931416864083
+
+Modelo: seg-l-640
+  Parámetros: 27587676
+  Tamaño imagen: 640
+  Tiempo inferencia (ms): 197.1819087232956
+  Box-F1 (player): 0.66071
+  mAP50 (player): 0.65538
+  Mask-F1 (player): 0.64648
+  mAP50-95 (player): 0.53198
+  Fitness global: 0.44365563019745224
+
+Modelo: seg-m-640
+  Parámetros: 22338396
+  Tamaño imagen: 640
+  Tiempo inferencia (ms): 175.52660376874402
+  Box-F1 (player): 0.69067
+  mAP50 (player): 0.69412
+  Mask-F1 (player): 0.61525
+  mAP50-95 (player): 0.56431
+  Fitness global: 0.3903460725777215
+
+Modelo: seg-n-1024
+  Parámetros: 2835348
+  Tamaño imagen: 1024
+  Tiempo inferencia (ms): 86.85278641607832
+  Box-F1 (player): 0.66845
+  mAP50 (player): 0.66419
+  Mask-F1 (player): 0.6417
+  mAP50-95 (player): 0.51942
+  Fitness global: 0.4068474345845832
+
+Modelo: seg-n-640
+  Parámetros: 2835348
+  Tamaño imagen: 640
+  Tiempo inferencia (ms): 22.976969982333046
+  Box-F1 (player): 0.63454
+  mAP50 (player): 0.62655
+  Mask-F1 (player): 0.57755
+  mAP50-95 (player): 0.45667
+  Fitness global: 0.3033263799411567
+
+Modelo: seg-s-640
+  Parámetros: 10068364
+  Tamaño imagen: 640
+  Tiempo inferencia (ms): 59.63764762067619
+  Box-F1 (player): 0.66145
+  mAP50 (player): 0.65435
+  Mask-F1 (player): 0.61209
+  mAP50-95 (player): 0.50515
+  Fitness global: 0.34779897424693407
+
+Modelo: seg-x-640
+  Parámetros: 62006748
+  Tamaño imagen: 640
+  Tiempo inferencia (ms): 382.8781604054658
+  Box-F1 (player): 0.65049
+  mAP50 (player): 0.63781
+  Mask-F1 (player): 0.60579
+  mAP50-95 (player): 0.48654
+  Fitness global: 0.32402763797725087
