@@ -17,4 +17,5 @@ test/
 *.png
 *.pt
 *.torchscript
-!pose/*.png
+*.onnx
+!results/pose/*.png

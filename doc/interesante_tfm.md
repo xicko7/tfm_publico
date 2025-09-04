@@ -31,3 +31,32 @@ Batch inference (CPU):
 
 
 <img src="image/interesante_tfm/1756487085998.png" width="400"/>
+
+<img src="image/interesante_tfm/1756954546026.png" width="400"/>
+
+
+=== RESUMEN CPU ===
+[PyTorch CPU (FP32, channels-last, MKLDNN)]  Lat media:  728.39 ms | p50: 674.5 ms | p95: 1150.4 ms | FPS:   1.37
+[TorchScript CPU]  Lat media: 1183.69 ms | p50: 1145.1 ms | p95: 1368.1 ms | FPS:   0.84
+[ONNX (Ultralytics API, CPU)]  Lat media: 1235.50 ms | p50: 1130.5 ms | p95: 1767.7 ms | FPS:   0.81
+[ONNX Runtime CPU (RAW forward)]  Lat media:  367.06 ms | p50: 359.6 ms | p95: 473.3 ms | FPS:   2.72
+[OpenVINO CPU (via ONNX)]  Lat media:  368.35 ms | p50: 322.2 ms | p95: 673.9 ms | FPS:   2.71
+
+```
+        @misc{CSD2013FutbolSala,
+            author       = {{Consejo Superior de Deportes}},
+            title        = {{Normas Reglamentarias: Fútbol Sala (FTS)}},
+            year         = {2013},
+            howpublished = {\url{https://www.csd.gob.es/sites/default/files/media/files/2018-10/fts_futbol_sala.pdf}},
+            note         = {Norma NIDE para instalaciones deportivas. Aplicación en competiciones de la Real Federación Española de Fútbol y la Federación Española de Deportes para Ciegos}
+        }
+```
+
+# Líneas futuras
+-  ONNX
+-  Fine tuning
+-  Etiquetado homografía
+-  Comunidad
+-  SAHI
+-  HPC data analysis
+-  API web

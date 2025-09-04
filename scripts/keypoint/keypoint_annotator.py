@@ -35,7 +35,7 @@ CLASS_ID = 0  # Cambia si tienes más clases
 TRAIN_DIR = "F:/TFM/keypoints_dataset/train/"
 VAL_DIR = TRAIN_DIR.replace('/train/', '/val/')
 INPUT_PATH = os.getenv("VIDEO_PATH")
-STRIDE = 30  # Puedes ajustar el STRIDE aquí
+STRIDE = 1800  # Puedes ajustar el STRIDE aquí
 
 # Variables globales
 current_kpt = 0
