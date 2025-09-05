@@ -1,15 +1,20 @@
-
+from video_utils import get_video_properties
+import threading
 import numpy as np
 import cv2
+import torch
 from ultralytics import YOLO
 from dotenv import load_dotenv
+from ultralytics.utils import ThreadingLocked
 import os
 
 load_dotenv()
 
-class HomographyProcessor:
+class KeypointProcessor:
     def __init__(self, model_path, confidence, img_size, device, verbose):
         self.model = YOLO(model_path)
+        self.model.eval()
+        self.model.fuse()
         self.model.to(device)
         self.confidence_threshold = confidence
         self.img_size = img_size
@@ -65,6 +70,14 @@ class HomographyProcessor:
         ]
 
         self.keys = ['H00','H01','H02','H10','H11','H12','H20','H21','H22']
+        video_props = get_video_properties()
+        self.filename = os.path.join(os.getenv("OUTPUT_DIR"), video_props['path'].replace("\\", "/").split('/')[-1].split('.')[0] + "_homography.csv")
+        self._file_lock = threading.Lock()
+        with open(self.filename, "w") as f:
+            f.write(f"frame,")
+            for k in self.keys:
+                f.write(f"{k},")
+
 
     def check_inlier(self, H):
         H_flat = H.flatten()
@@ -100,56 +113,70 @@ class HomographyProcessor:
         # Interpolación lineal simple en el espacio de matrices
         return (1-t)*H1 + t*H2
 
-    def process_frame(self, frame, frame_idx):
-        keypoints = self.infer_keypoints(frame)
-        H = self.compute_homography(keypoints) if keypoints is not None else None
-        if H is not None:
-            # Si había frames perdidos, interpolar y procesar
-            if self.lost_indices:
-                self.next_H = H
-                self.next_idx = frame_idx
-                self.interpolate_and_write()
-                self.lost_indices = []
-                self.lost_frames = []
-                self.last_H = H
-                self.last_idx = frame_idx
+    def kp_callback(self, frames, indexes):
+        dict = self.infer_keypoints(frames, indexes)
+        for frame, index in zip(frames, indexes):
+            keypoints = dict[index]
+            H = self.compute_homography(keypoints) if keypoints is not None else None
+            if H is not None:
+                # Si había frames perdidos, interpolar y procesar
+                if self.lost_indices:
+                    self.next_H = H
+                    self.next_idx = index
+                    self.interpolate_and_write()
+                    self.lost_indices = []
+                    self.lost_frames = []
+                    self.last_H = H
+                    self.last_idx = index
+                else:
+                    with self._file_lock:
+                        with open(self.filename, "a") as f:
+                            f.write(f"{index},")
+                            H_flat = H.flatten()
+                            for val in H_flat:
+                                f.write(f"{val},")
+                            f.write("\n")
+                    self.last_H = H
+                    self.last_idx = index
             else:
-                aligned = self.warp_and_overlay(frame, H)
-                if aligned is not None:
-                    pass # Valid, save in disk
-                self.last_H = H
-                self.last_idx = frame_idx
-        else:
-            # Guardar frame e índice para interpolar después
-            self.lost_indices.append(frame_idx)
-            self.lost_frames.append(frame.copy())
+                # Guardar frame e índice para interpolar después
+                self.lost_indices.append(index)
+                self.lost_frames.append(frame.copy())
 
-    def infer_keypoints(self, frame):
-        results = self.model.predict(frame,
-                            conf=self.confidence_threshold,
-                            imgsz=self.img_size,
-                            verbose=self.verbose,
-                            batch=1,
-                            max_det=1,
-                            device=self.device,
-                            half=self.device == 'cuda:0',
-                            int8=self.device == 'cuda:0',)
-        kpts = results[0].keypoints.xy.cpu().numpy()
-        kpts_conf = results[0].keypoints.conf.cpu().numpy()
-        if kpts.shape[0] == 0:
-            return None
-        det_kpts = kpts[0]
-        det_conf = kpts_conf[0]
-        keypoints = []
-        for (x, y), conf in zip(det_kpts, det_conf):
-            if conf >= self.confidence_threshold:
-                keypoints.append((x, y, conf))
-            else:
-                keypoints.append((0, 0, 0))
-        num_valid = sum(1 for kp in keypoints if kp[2] > 0)
-        if num_valid >= 4:
-            return keypoints
-        return None
+    @ThreadingLocked()
+    def infer_keypoints(self, frames, indexes):
+        kp_dict = {}
+        with torch.no_grad():
+            results = self.model.predict(frames,
+                                conf=self.confidence_threshold,
+                                imgsz=self.img_size,
+                                verbose=self.verbose,
+                                batch=len(frames),
+                                max_det=1,
+                                device=self.device,
+                                half=self.device == 'cuda:0',
+                                # int8=self.device == 'cuda:0',
+                                stream=False)
+        for i, result in enumerate(results):
+            kp_dict[indexes[i]] = None
+            kpts = result.keypoints.xy
+            kpts_conf = result.keypoints.conf
+            if kpts.shape[0] == 0:
+                continue
+            det_kpts = kpts[0]
+            det_conf = kpts_conf[0]
+            keypoints = []
+            for (x, y), conf in zip(det_kpts, det_conf):
+                if conf >= self.confidence_threshold:
+                    keypoints.append((x, y, conf))
+                else:
+                    keypoints.append((0, 0, 0))
+            num_valid = sum(1 for kp in keypoints if kp[2] > 0)
+            del results
+            if num_valid >= 4:
+                kp_dict[indexes[i]] = keypoints
+        return kp_dict
+                
 
     def interpolate_and_write(self):
         if self.last_H is None or self.next_H is None:
@@ -158,6 +185,11 @@ class HomographyProcessor:
         for i, (idx, frame) in enumerate(zip(self.lost_indices, self.lost_frames), 1):
             t = i / (n+1)
             H_interp = self.interpolate_H(self.last_H, self.next_H, t)
-            aligned = self.warp_and_overlay(frame, H_interp)
-            if aligned is not None:
-                pass # Valid, save in disk
+            # Valid, save in disk
+            with self._file_lock:
+                with open(self.filename, "a") as f:
+                    f.write(f"{idx},")
+                    H_flat = H_interp.flatten()
+                    for val in H_flat:
+                        f.write(f"{val},")
+                    f.write("\n")

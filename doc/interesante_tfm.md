@@ -52,6 +52,24 @@ Batch inference (CPU):
         }
 ```
 
+Batch size: 1, Threads: 1, Time taken: 1min 33segs
+Batch size: 1, Threads: 3, Time taken: 1min 1segs
+Batch size: 1, Threads: 2, Time taken: 1min 3segs
+
+Batch size: 2, Threads: 1, Time taken: 1min 32segs
+Batch size: 2, Threads: 2, Time taken: 1min 11segs
+Batch size: 2, Threads: 3, Time taken: 1min 8segs
+
+Batch size: 3, Threads: 1, Time taken: 1min 41segs
+Batch size: 3, Threads: 2, Time taken: 1min 20segs
+Batch size: 3, Threads: 3, Time taken: 1min 14segs
+
+Batch size: 4, Threads: 2, Time taken: 1min 15segs
+Batch size: 4, Threads: 3, Time taken: 1min 19segs
+Batch size: 4, Threads: 1, Time taken: 1min 39segs
+
+Batch size: 8, Threads: 1, Time taken: 177 segs (2 frames descartados)
+
 # Líneas futuras
 -  ONNX
 -  Fine tuning
@@ -60,3 +78,4 @@ Batch inference (CPU):
 -  SAHI
 -  HPC data analysis
 -  API web
+-  Triton Inference Server with Ultralytics YOLO11
