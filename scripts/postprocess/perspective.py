@@ -1,78 +1,77 @@
-import matplotlib.pyplot as plt
+
 import cv2
-from ultralytics import YOLO
-import supervision as sv
-from supervision.draw.color import ColorPalette
 import numpy as np
-from dotenv import load_dotenv
 import os
+import matplotlib.pyplot as plt
+import random
 
-load_dotenv()
+def random_params():
+    # Centrar los valores alrededor del ejemplo proporcionado
+    # lower_white: [2, 25, 54]
+    # upper_white: [183, 153, 252]
+    lower_h = random.randint(0, 5)
+    lower_s = random.randint(15, 35)
+    lower_v = random.randint(40, 70)
+    upper_h = random.randint(175, 190)
+    upper_s = random.randint(140, 165)
+    upper_v = random.randint(240, 255)
+    # Kernel morfología
+    kernel_size = 1
+    # Canny
+    canny1 = random.randint(1000, 1000)
+    canny2 = random.randint(1000, 1000)
+    # Blur
+    blur_size = 3  # Fijar en 3 para ser coherente con el ejemplo
+    return {
+        'lower_white': np.array([lower_h, lower_s, lower_v]),
+        'upper_white': np.array([upper_h, upper_s, upper_v]),
+        'kernel_size': kernel_size,
+        'canny1': canny1,
+        'canny2': canny2,
+        'blur_size': blur_size
+    }
 
-
-INPUT_PATH = os.getenv("VIDEO_PATH")
-OUTPUT_PATH = "output_cenital.mp4"
-OUTPUT_WIDTH = 800
-OUTPUT_HEIGHT = 400
-OUTPUT_SIZE = (OUTPUT_WIDTH, OUTPUT_HEIGHT)
-IMG_SIZE = 640
-
-
-global_plots = []
-
-def process_video():
-    print(f"[INFO] Abriendo vídeo: {INPUT_PATH}")
-    cap = cv2.VideoCapture(INPUT_PATH)
-    if not cap.isOpened():
-        print(f"[ERROR] No se pudo abrir el vídeo: {INPUT_PATH}")
-        return
-    stride = 10000  # Puedes ajustar el stride aquí
-    model = YOLO('C:/Users/xicof/python/video_analysis_project/train/yolo-n-based/weights/best.pt')
-    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-    for frame_idx in range(0, total_frames, stride):
-        cap.set(cv2.CAP_PROP_POS_FRAMES, frame_idx)
-        ret, frame = cap.read()
-        if not ret:
-            print(f"[INFO] Fin del vídeo o error al leer el frame en el índice {frame_idx}.")
-            break
-        print(f"[INFO] Procesando frame {frame_idx}. Dimensiones: {frame.shape}")
-        print("[INFO] Detectando esquinas automáticamente en el frame actual...")
-        # --- Detección YOLO con supervision ---
-        results = model.predict(frame, imgsz=IMG_SIZE, conf=0.3, iou=0.3, verbose=False, classes=[3], max_det=1)
-        detections = sv.Detections.from_ultralytics(results[0])
-        yolo_annotator = sv.MaskAnnotator(color=ColorPalette.LEGACY, opacity=0.8)
-        yolo_img = yolo_annotator.annotate(
-            scene=frame.copy(),
-            detections=detections,
-        )
-        global_plots.append(yolo_img)
-        court_mask = normalize_court(frame, results[0])
+def get_frame():
+    from dotenv import load_dotenv
+    load_dotenv()
+    VIDEO_PATH = os.getenv("VIDEO_PATH")
+    cap = cv2.VideoCapture(VIDEO_PATH)
+    ret, frame = cap.read()
     cap.release()
+    if not ret:
+        raise Exception("No se pudo leer el primer frame del video.")
+    frame = cv2.resize(frame, (960, 540))
+    return frame
 
-def normalize_court(frame, result):
-    global global_plots
-    masks = result.masks
-    scores = result.boxes.conf.cpu().numpy() if hasattr(result.boxes, 'conf') else []
-    mask = None
-    max_score = -1
-    for i, score in enumerate(scores):
-        if score > max_score:
-            mask = masks.data[i].cpu().numpy()
-            max_score = score
-    # FIXME incomplete
-    return mask
+def process(frame, params):
+    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+    mask_white = cv2.inRange(hsv, params['lower_white'], params['upper_white'])
+    kernel = np.ones((params['kernel_size'], params['kernel_size']), np.uint8)
+    mask_clean = cv2.morphologyEx(mask_white, cv2.MORPH_OPEN, kernel)
+    mask_clean = cv2.morphologyEx(mask_clean, cv2.MORPH_CLOSE, kernel)
+    edges = cv2.Canny(mask_clean, params['canny1'], params['canny2'])
+    return mask_clean, edges
 
+def params_to_str(params):
+    return (f"HSV:[{params['lower_white']}-{params['upper_white']}], "
+            f"Kernel:{params['kernel_size']}, Blur:{params['blur_size']}, "
+            f"Canny:[{params['canny1']},{params['canny2']}]" )
 
+def main():
+    frame = get_frame()
+    while True:
+        params = random_params()
+        mask_clean, edges = process(frame, params)
+        # Mostrar imágenes con OpenCV
+        # cv2.imshow('Frame original', frame)
+        # cv2.imshow('Segmentación', mask_clean)
+        cv2.imshow('Canny edges', edges)
+        # Mostrar parámetros en el título de la ventana principal
+        print(params_to_str(params))
+        print('\n')
+        # Esperar tecla
+        cv2.waitKey(0)
+    cv2.destroyAllWindows()
 
 if __name__ == "__main__":
-    process_video()
-
-    for idx, img in enumerate(global_plots):
-        plt.figure(figsize=(img.shape[1] / 100, img.shape[0] / 100))
-        if img.shape[2] == 4:
-            plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGRA2RGBA))
-        else:
-            plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
-        plt.axis('off')
-        plt.title(f'Frame {idx}')
-        plt.show()
+    main()

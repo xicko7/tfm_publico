@@ -14,14 +14,18 @@ load_dotenv()
 
 class SegmentationProcessor:
 
-    def __init__(self, model_path, classes, confidences, img_size, iou_threshold, device, verbose, stride):
-        self.model = AVFSSegModel(model_path, per_class_conf=list(confidences.values()))
+    def __init__(self, model_path, classes, confidences, max_dets, img_size, iou_threshold, device, verbose, stride):
+        self.confidences = list(confidences.values()) if isinstance(confidences, dict) else confidences
+        self.model = AVFSSegModel(
+            model_path,
+            per_class_conf=self.confidences,
+            per_class_max_det=list(max_dets.values()) if isinstance(max_dets, dict) else max_dets
+        )
         self.model.eval()
         self.model.fuse()
         self.model.to(device)
         self.classes = classes
         self.verbose = verbose
-        self.confidences = confidences
         self.img_size = img_size
         self.iou_threshold = iou_threshold
         self.device = device
@@ -43,24 +47,13 @@ class SegmentationProcessor:
                     boxes = result.boxes
                     masks = result.masks
                     cls = boxes.cls.cpu().numpy()
-                    conf = boxes.conf.cpu().numpy()
-                    confidences_mask = ((cls == 0) & (conf >= self.confidences[0])) | \
-                                       ((cls == 1) & (conf >= self.confidences[1])) | \
-                                       ((cls == 2) & (conf >= self.confidences[2])) | \
-                                       ((cls == 3) & (conf >= self.confidences[3]))
-                    
-                    data = boxes[confidences_mask].data.cpu().numpy()
-                    cls = cls[confidences_mask]
-                    conf = conf[confidences_mask]
-                    conf[cls == 0] = np.where(conf[cls == 0] > 1, 1, conf[cls == 0] * 3)
-                    data[:, 4] = conf
-                    
-                    data_tracker = data.copy()[(cls == 0) | (cls == 2)]
-                    det = Boxes(torch.from_numpy(data_tracker).cpu(), result.boxes.orig_shape)
+                    data = boxes.data.cpu().numpy()
+
+                    det = Boxes(torch.from_numpy(data[(cls == 2)]), result.boxes.orig_shape)
                     data = assign_track_ids_to_detections(data, self.tracker.update(det))
                     
                     result.boxes = Boxes(torch.from_numpy(data), result.boxes.orig_shape)
-                    result.masks = masks[confidences_mask]
+                    result.masks = masks
 
         self.model.add_callback("on_predict_batch_end", postprocess_callback)
     
@@ -70,7 +63,7 @@ class SegmentationProcessor:
             return self.model.predict(
                 source=source,
                 classes=self.classes,
-                conf=min(self.confidences.values()),
+                conf=min(self.confidences),
                 device=self.device,
                 imgsz=self.img_size,
                 iou=self.iou_threshold,
@@ -130,7 +123,7 @@ from ultralytics.utils.ops import xywh2xyxy, nms_rotated, convert_torch2numpy_ba
 import time
 
 class AVFSSegModel(Model):
-    def __init__(self, model: Union[str, Path] = "yolo11n.pt", task: Optional[str] = None, verbose: bool = False, per_class_conf: Optional[list] = None):
+    def __init__(self, model: Union[str, Path] = "yolo11n.pt", task: Optional[str] = None, verbose: bool = False, per_class_conf: Optional[list] = None, per_class_max_det: Optional[list] = None):
         path = Path(model if isinstance(model, (str, Path)) else "")
         # Continue with default YOLO initialization
         super().__init__(model=model, task=task, verbose=verbose)
@@ -140,6 +133,7 @@ class AVFSSegModel(Model):
             self.__class__ = type(new_instance)
             self.__dict__ = new_instance.__dict__
         self.per_class_conf = per_class_conf
+        self.per_class_max_det = per_class_max_det
 
     @property
     def task_map(self) -> Dict[str, Dict[str, Any]]:
@@ -149,15 +143,15 @@ class AVFSSegModel(Model):
                 "model": SegmentationModel,
                 "trainer": yolo.segment.SegmentationTrainer,
                 "validator": yolo.segment.SegmentationValidator,
-                "predictor": lambda *args, **kwargs: AVFSSegPredictor(*args, per_class_conf=self.per_class_conf, **kwargs),
+                "predictor": lambda *args, **kwargs: AVFSSegPredictor(*args, per_class_conf=self.per_class_conf, per_class_max_det=self.per_class_max_det, **kwargs),
             }
         }
 
 class AVFSSegPredictor(yolo.segment.SegmentationPredictor):
-    def __init__(self, *args, per_class_conf: Optional[list] = None, **kwargs):
+    def __init__(self, *args, per_class_conf: Optional[list] = None, per_class_max_det: Optional[list] = None, **kwargs):
         super().__init__(*args, **kwargs)
         self.per_class_conf = per_class_conf
-        print("AVFSSegPredictor initialized with per_class_conf:", self.per_class_conf)
+        self.per_class_max_det = per_class_max_det
 
     def postprocess(self, preds, img, orig_imgs):
         protos = preds[1][-1] if isinstance(preds[1], tuple) else preds[1]
@@ -174,6 +168,7 @@ class AVFSSegPredictor(yolo.segment.SegmentationPredictor):
             rotated=self.args.task == "obb",
             return_idxs=save_feats,
             per_class_conf=self.per_class_conf,
+            per_class_max_det=self.per_class_max_det,
         )
 
         if not isinstance(orig_imgs, list):  # input images are a torch.Tensor, not a list
@@ -208,7 +203,8 @@ def non_max_suppression(
         rotated: bool = False,
         end2end: bool = False,
         return_idxs: bool = False,
-        per_class_conf: Optional[list] = None
+        per_class_conf: Optional[list] = None,
+        per_class_max_det: Optional[list] = None
     ):
 
     # Checks
@@ -313,7 +309,19 @@ def non_max_suppression(
         else:
             boxes = x[:, :4] + c  # boxes (offset by class)
             i = torchvision.ops.nms(boxes, scores, iou_thres)  # NMS
-        i = i[:max_det]  # limit detections
+
+        # Límite por clase si per_class_max_det está definido
+        if per_class_max_det is not None:
+            # Filtrado por clase
+            keep_idx = []
+            for class_id in torch.unique(x[i, 5].long()):
+                class_mask = (x[i, 5].long() == class_id)
+                class_indices = i[class_mask]
+                max_det_class = per_class_max_det[class_id] if class_id < len(per_class_max_det) else max_det
+                keep_idx.extend(class_indices[:max_det_class].tolist())
+            i = torch.tensor(keep_idx, device=i.device, dtype=i.dtype)
+        else:
+            i = i[:max_det]  # limit detections
 
         output[xi], keepi[xi] = x[i], xk[i].reshape(-1)
         if (time.time() - t) > time_limit:

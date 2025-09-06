@@ -1,6 +1,6 @@
 import time
 import torch
-from video_utils import callback_video, get_video_properties, get_video_frames_by_idx
+from video_utils import callback_video, get_video_properties
 from inference.segmentation import SegmentationProcessor
 from inference.keypoint import KeypointProcessor
 from types import SimpleNamespace
@@ -15,6 +15,7 @@ class InferenceManager:
                 SegmentationProcessor(model_path=args.seg_model_path,
                                         classes=args.seg_classes,
                                         confidences=args.seg_confidences,
+                                        max_dets=args.max_dets,
                                         img_size=args.seg_img_size,
                                         iou_threshold=args.iou_threshold,
                                         verbose=VERBOSE,
@@ -31,15 +32,11 @@ class InferenceManager:
 
     def get_estimated_seconds_remaining(self):
         def process_dummy_frame(frame):
-            # Procesar homografía
-            results = self.segmentation_processor.predict(frame)
-            for result in results:
-                self.homography_processor.infer_keypoints(result.orig_img)
-                if torch.cuda.is_available():
-                    torch.cuda.empty_cache()
+            self.segmentation_processor.predict(frame)
+            self.homography_processor.infer_keypoints(frame)
         
-        WARMUP_FRAMES = 3
-        ESTIMATED_TIME_FRAMES = 10
+        WARMUP_FRAMES = 10
+        ESTIMATED_TIME_FRAMES = 25
         total_frames = get_video_properties()["total_frames"]
 
         # Warmup
@@ -63,7 +60,6 @@ class InferenceManager:
         idx = 0
         with tqdm(total=total_frames, desc="Processing frames", unit="frame") as pbar:
             for result in results:
-                # print(result.boxes.data)
                 self.homography_processor.process_frame([result.orig_img], [idx])
                 if self.inference_callback is not None:
                     self.inference_callback(
@@ -73,7 +69,7 @@ class InferenceManager:
                 idx += 1
                 pbar.update(1)
 
-                if torch.cuda.is_available() and idx % 10 == 0:
+                if torch.cuda.is_available() and idx % 30 == 0:
                     torch.cuda.empty_cache()
                     torch.cuda.ipc_collect()
 

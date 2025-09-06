@@ -1,9 +1,15 @@
-tracker_type: "bytetrack"         
-new_track_thresh: 0.1             # Sube el umbral para crear nuevos tracks, evitando falsos positivos
-track_high_thresh: 0.4            # Aumenta el umbral alto para mantener solo tracks confiables
-track_low_thresh: 0.1             # Baja el umbral bajo para aceptar más detecciones como posibles tracks
-match_thresh: 0.9                # Aumenta el umbral de similitud para mejorar la asociación
-track_buffer: 30                  # Reduce el buffer para eliminar tracks perdidos más rápido
-fuse_score: False                 # Usa la puntuación de la detección para la asociación
-min_box_area: 1                  # Si tus objetos son pequeños y rápidos
-mot20: True                       # Ajusta para escenarios menos congestionados
+tracker_type: botsort # botsort es robusto para escenas rápidas y con oclusiones, como en fútbol sala.
+track_high_thresh: 0.3 # Aumentado para reducir falsos positivos en detecciones rápidas y con mucho movimiento.
+track_low_thresh: 0.15 # Ligeramente mayor para evitar seguir objetos irrelevantes tras oclusiones.
+new_track_thresh: 0.3 # Más alto para evitar crear tracks nuevos por detecciones espurias (balón, sombras).
+track_buffer: 60 # Mayor buffer para permitir reidentificar jugadores tras oclusiones frecuentes.
+match_thresh: 0.7 # Ligeramente menor para permitir mayor flexibilidad en el matching, útil en deportes con contacto.
+fuse_score: True # Mantener para aprovechar la confianza de la detección y la similitud espacial.
+# min_box_area: 10  # No se usa, pero podría aumentarse si hay mucho ruido de detecciones pequeñas.
+
+# BoT-SORT settings
+gmc_method: sparseOptFlow # Adecuado para compensar el movimiento de cámara en partidos grabados a mano.
+proximity_thresh: 0.4 # Más bajo para permitir matches con menor solapamiento, útil en jugadas rápidas.
+appearance_thresh: 0.7 # Más bajo para tolerar cambios de pose y oclusiones frecuentes.
+with_reid: False # Si los jugadores llevan uniformes similares, el ReID puede no ser útil.
+model: auto # Mantener auto para usar el modelo nativo del detector.

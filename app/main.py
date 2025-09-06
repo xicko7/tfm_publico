@@ -7,7 +7,6 @@ from inference.inference import InferenceManager
 import cv2
 import time
 from video_utils import get_video_properties
-from inference.segmentation import assign_track_ids_to_detections
 from ultralytics.engine.results import Boxes
 
 load_dotenv()
@@ -18,11 +17,13 @@ DEVICE = 'cuda:0' if torch.cuda.is_available() else 'cpu'
 SEG_IMG_SIZE = 1024
 KP_IMG_SIZE = 1024
 IOU_THRESHOLD = 0.1
-SEG_CLASSES = [0, 2]
+SEG_CLASSES = [0, 1, 2, 3]
 INFERENCE_BATCH = 1
 
-STRIDE = 1
-SEG_CONFIDENCES = {0: 0.01, 1: 0.1, 2: 0.2, 3: 0.75}
+
+STRIDE = 3
+SEG_MAX_DETS = [1, 2, 35, 1]
+SEG_CONFIDENCES = [0.01, 0.1, 0.2, 0.75]
 KP_CONFIDENCE = 0.99
 
 
@@ -42,20 +43,20 @@ def format_time(seconds):
     return time_str
 
 props = get_video_properties()
-fps = props['fps']//STRIDE
+fps = props['fps']
 width = props['width']
 height = props['height']
 
+output_path = os.path.join(os.getenv("OUTPUT_DIR"), props['path'].replace("\\", "/").split('/')[-1].split('.')[0] + "_segmented.mp4")
+out = cv2.VideoWriter(output_path, cv2.VideoWriter_fourcc(*'mp4v'),  fps//STRIDE, (width, height))
 
-def inference_callback(result, idx, tracks=None):
-    if tracks is not None:
-        data = assign_track_ids_to_detections(result.boxes.data.cpu().numpy(), tracks)
-        result.boxes = Boxes(torch.from_numpy(data), result.boxes.orig_shape)
-
-    cv2.imshow("Inference", result.plot(
+def inference_callback(result, idx):
+    out.write(
+    # cv2.imshow("Inference", 
+               result.plot(
                 conf = True, # conf (bool): Whether to plot detection confidence scores.
                 line_width = 1, # line_width (float | None): Line width of bounding boxes. If None, scaled to image size.
-                font_size = 2, # font_size (float | None): Font size for text. If None, scaled to image size.
+                font_size = 1, # font_size (float | None): Font size for text. If None, scaled to image size.
                 font = "Arial.ttf", # font (str): Font to use for text.
                 pil = False, # pil (bool): Whether to return the image as a PIL Image.
                 img = None, # img (np.ndarray | None): Image to plot on. If None, uses original image.
@@ -63,7 +64,7 @@ def inference_callback(result, idx, tracks=None):
                 kpt_radius = 5, # kpt_radius (int): Radius of drawn keypoints.
                 kpt_line = True, # kpt_line (bool): Whether to draw lines connecting keypoints.
                 labels = True, # labels (bool): Whether to plot labels of bounding boxes.
-                boxes = False, # boxes (bool): Whether to plot bounding boxes.
+                boxes = True, # boxes (bool): Whether to plot bounding boxes.
                 masks = True, # masks (bool): Whether to plot masks.
                 probs = True, # probs (bool): Whether to plot classification probabilities.
                 show = False, # show (bool): Whether to display the annotated image.
@@ -110,6 +111,7 @@ if __name__ == "__main__":
         kp_confidence=KP_CONFIDENCE,
         kp_img_size=KP_IMG_SIZE,
         batch=INFERENCE_BATCH,
+        max_dets=SEG_MAX_DETS,
         stride=STRIDE, # TODO get from user
         device=DEVICE,
         inference_callback=inference_callback,
@@ -119,11 +121,13 @@ if __name__ == "__main__":
     # print(f"Estimated time for full video processing: {format_time(estimated_time)}")
 
     inference_manager.inference()
+    out.release()
+
 
 
     import sys
     import winsound
     if sys.platform == "win32":
-        winsound.Beep(500, 500)
+        winsound.Beep(500, 1500)
     else:
         print('\a')

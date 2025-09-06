@@ -1,168 +1,116 @@
-# Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
-
-import argparse
-
+import os
 import cv2
-from sahi import AutoDetectionModel
-from sahi.predict import get_sliced_prediction
+import torch
+from dotenv import load_dotenv
+from sahi.slicing import slice_image
+from sahi.prediction import ObjectPrediction, PredictionResult
+from sahi.postprocess.combine import (
+    GreedyNMMPostprocess,
+    NMMPostprocess,
+    NMSPostprocess,
+    LSNMSPostprocess,
+)
+from ultralytics import YOLO
+from ultralytics.engine.results import Results
+from tqdm import tqdm
 
-from ultralytics.utils.files import increment_path
+# =================== PARÁMETROS CONFIGURABLES ===================
+load_dotenv()
+VIDEO_PATH = os.getenv("VIDEO_PATH")
+YOLO_MODEL_PATH = os.getenv("SEG_MODEL_PATH")
+
+CLASSES = [i for i in range(4)]
+CLASS_NAMES = ['ball', 'goal', 'player', 'court']
+SAHI_CLASSES = [0, 1, 2, 3]
+NON_SAHI_CLASSES = list(set(CLASSES) - set(SAHI_CLASSES))
+CONFIDENCE_THRESHOLD = 0.05
+PROCESS_FPS = 30
 
 
-class SAHIInference:
-    """
-    Runs Ultralytics YOLO11 and SAHI for object detection on video with options to view, save, and track results.
+# =================== INICIALIZACIÓN DE MODELO ===================
+model = YOLO(model=YOLO_MODEL_PATH)
 
-    This class integrates SAHI (Slicing Aided Hyper Inference) with YOLO11 models to perform efficient object detection
-    on large images by slicing them into smaller pieces, running inference on each slice, and then merging the results.
+# =================== PROCESAMIENTO DE VÍDEO ===================
+cap = cv2.VideoCapture(VIDEO_PATH)
+if not cap.isOpened():
+    print("No se pudo abrir el vídeo.")
+    exit(1)
+video_fps = cap.get(cv2.CAP_PROP_FPS)
+STRIDE = max(1, int(video_fps // PROCESS_FPS))
+total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+# =================== LOOP PRINCIPAL (stride + SAHI + tqdm) ===================
+print("Procesando vídeo con stride y SAHI...")
+frame_idx = 0
+num_frames = (total_frames + STRIDE - 1) // STRIDE
+with tqdm(total=num_frames, desc="Procesando frames", unit="frame") as pbar:
+    while True:
+        cap.set(cv2.CAP_PROP_POS_FRAMES, frame_idx)
+        ret, frame = cap.read()
+        if not ret or frame is None:
+            if frame_idx >= total_frames:
+                print(f"Fin del vídeo alcanzado en el frame {frame_idx}.")
+                break
+            else:
+                print(f"Frame {frame_idx} corrupto o no leído, saltando...")
+                frame_idx += STRIDE
+                pbar.update(1)
+                continue
 
-    Attributes:
-        detection_model (AutoDetectionModel): The loaded YOLO11 model wrapped with SAHI functionality.
-
-    Methods:
-        load_model: Load a YOLO11 model with specified weights for object detection using SAHI.
-        inference: Run object detection on a video using YOLO11 and SAHI.
-        parse_opt: Parse command line arguments for the inference process.
-
-    Examples:
-        Initialize and run SAHI inference on a video
-        >>> sahi_inference = SAHIInference()
-        >>> sahi_inference.inference(weights="yolo11n.pt", source="video.mp4", view_img=True)
-    """
-
-    def __init__(self):
-        """Initialize the SAHIInference class for performing sliced inference using SAHI with YOLO11 models."""
-        self.detection_model = None
-
-    def load_model(self, weights: str, device: str) -> None:
-        """
-        Load a YOLO11 model (detección o segmentación) con SAHI.
-
-        Args:
-            weights (str): Path to the model weights file.
-            device (str): CUDA device, i.e., '0' or '0,1,2,3' or 'cpu'.
-        """
-        from ultralytics.utils.torch_utils import select_device
-
-        yolo11_model_path = f"{weights}"
-        # download_yolo11x_model(yolo11_model_path)  # Solo si necesitas descargar, si ya tienes el .pt no es necesario
-        self.detection_model = AutoDetectionModel.from_pretrained(
-            model_type="ultralytics",  # Usar 'ultralytics' para detección y segmentación
-            model_path=yolo11_model_path,
-            device=select_device(device),
-            confidence_threshold=0.15
+        w, h = frame.shape[1], frame.shape[0]
+        # 1. Divide la imagen en slices usando SAHI
+        slice_result = slice_image(
+            image=frame,
+            slice_height=1024,
+            slice_width=1024,
+            overlap_height_ratio=0.2,
+            overlap_width_ratio=0.2,
+            auto_slice_resolution=True
         )
 
-    def inference(
-        self,
-        weights: str = "yolo11n-seg.pt",  # Cambiado a un modelo de segmentación por defecto
-        source: str = "test.mp4",
-        view_img: bool = False,
-        save_img: bool = False,
-        exist_ok: bool = False,
-        device: str = "",
-        hide_conf: bool = False,
-        slice_width: int = 512,
-        slice_height: int = 512,
-    ) -> None:
-        """
-        Run object detection and segmentation on a video using YOLO11 and SAHI.
+        object_prediction_list = []
 
-        The function processes each frame of the video, applies sliced inference using SAHI,
-        and optionally displays and/or saves the results with segmentation masks, bounding boxes and labels.
+        # 3. Aplica el modelo a cada slice y convierte los resultados a ObjectPrediction
+        for img, shift in zip(slice_result.images, slice_result.starting_pixels):
+            results = model.predict(img)
+            for result in results:
+                for box in result.boxes:
+                    bbox = box.xyxy[0].tolist()  # [x1, y1, x2, y2]
+                    # Ajusta la bbox al espacio de la imagen original
+                    bbox[0] += shift[0]
+                    bbox[2] += shift[0]
+                    bbox[1] += shift[1]
+                    bbox[3] += shift[1]
+                    score = float(box.conf[0])
+                    category_id = int(box.cls[0])
+                    mask = box.masks[0] if hasattr(box, "masks") else None
 
-        Args:
-            weights (str): Model weights' path.
-            source (str): Video file path.
-            view_img (bool): Whether to display results in a window.
-            save_img (bool): Whether to save results to a video file.
-            exist_ok (bool): Whether to overwrite existing output files.
-            device (str, optional): CUDA device, i.e., '0' or '0,1,2,3' or 'cpu'.
-            hide_conf (bool, optional): Flag to show or hide confidences in the output.
-            slice_width (int, optional): Slice width for inference.
-            slice_height (int, optional): Slice height for inference.
-        """
-        # Video setup
-        cap = cv2.VideoCapture(source)
-        assert cap.isOpened(), "Error reading video file"
+                    obj_pred = ObjectPrediction(
+                        bbox=bbox,
+                        score=score,
+                        category_id=category_id,
+                        segmentation=mask,
+                        category_name=CLASS_NAMES[category_id] if category_id < len(CLASS_NAMES) else str(category_id),
+                    )
+                    object_prediction_list.append(obj_pred)
 
-        # Output setup
-        save_dir = increment_path("runs/segment/predict", exist_ok)
-        save_dir.mkdir(parents=True, exist_ok=True)
+        # 4. (Opcional) Aplica posprocesado para fusionar detecciones solapadas
+        postprocess = GreedyNMMPostprocess(match_threshold=0.5, match_metric="IOS", class_agnostic=False)
+        object_prediction_list = postprocess(object_prediction_list)
 
-        # Load model
-        self.load_model(weights, device)
-        idx = 0  # Index for image frame writing
-        while cap.isOpened():
-            success, frame = cap.read()
-            if not success:
-                break
+        # 5. Crea un PredictionResult final
+        prediction_result = PredictionResult(
+            image=frame,
+            object_prediction_list=object_prediction_list,
+            durations_in_seconds={}
+        )
 
-            # Perform sliced prediction using SAHI (segmentación)
-            results = get_sliced_prediction(
-                frame[..., ::-1],  # Convert BGR to RGB
-                self.detection_model,
-                slice_height=slice_height,
-                slice_width=slice_width,
-                verbose=0
-            )
+        if torch.cuda.is_available() and frame_idx % STRIDE*3 == 0:
+            torch.cuda.empty_cache()
+            torch.cuda.ipc_collect()
 
-            # Visualización de segmentación
-            vis_frame = frame.copy()
-            for pred in results.object_prediction_list:
-                if pred.mask is not None:
-                    mask = pred.mask.bool_mask.astype('uint8') * 255
-                    color = (0, 255, 0)
-                    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-                    cv2.drawContours(vis_frame, contours, -1, color, 2)
-                # Dibuja el bounding box también
-                x1, y1, x2, y2 = map(int, pred.bbox.to_voc_bbox())
-                cv2.rectangle(vis_frame, (x1, y1), (x2, y2), (255, 0, 0), 2)
-                label = pred.category.name
-                if not hide_conf:
-                    label += f" {pred.score.value:.2f}"
-                cv2.putText(vis_frame, label, (x1, y1 - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 2)
-
-            # Display results if requested
-            if view_img:
-                cv2.imshow("Ultralytics YOLO Segment Inference", vis_frame)
-
-            # Save results if requested
-            if save_img:
-                idx += 1
-                cv2.imwrite(str(save_dir / f"img_{idx}.jpg"), vis_frame)
-                # También exporta visualizaciones de SAHI si se desea
-                results.export_visuals(export_dir=save_dir, file_name=f"img_{idx}", hide_conf=hide_conf)
-
-            # Break loop if 'q' is pressed
-            if cv2.waitKey(1) & 0xFF == ord("q"):
-                break
-
-        # Clean up resources
-        cap.release()
-        cv2.destroyAllWindows()
-
-    @staticmethod
-    def parse_opt() -> argparse.Namespace:
-        """
-        Parse command line arguments for the inference process.
-
-        Returns:
-            (argparse.Namespace): Parsed command line arguments.
-        """
-        parser = argparse.ArgumentParser()
-        parser.add_argument("--weights", type=str, default="yolo11n-seg.pt", help="initial segmentation weights path")
-        parser.add_argument("--source", type=str, required=True, help="video file path")
-        parser.add_argument("--view-img", action="store_true", help="show results")
-        parser.add_argument("--save-img", action="store_true", help="save results")
-        parser.add_argument("--exist-ok", action="store_true", help="existing project/name ok, do not increment")
-        parser.add_argument("--device", default="", help="cuda device, i.e. 0 or 0,1,2,3 or cpu")
-        parser.add_argument("--hide-conf", default=False, action="store_true", help="display or hide confidences")
-        parser.add_argument("--slice-width", default=512, type=int, help="Slice width for inference")
-        parser.add_argument("--slice-height", default=512, type=int, help="Slice height for inference")
-        return parser.parse_args()
-
-
-if __name__ == "__main__":
-    inference = SAHIInference()
-    inference.inference(**vars(inference.parse_opt()))
+        frame_idx += STRIDE
+        pbar.update(1)
+cap.release()
+cv2.destroyAllWindows()
+print("Procesamiento completado.")
