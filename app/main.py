@@ -4,7 +4,11 @@ from dotenv import load_dotenv
 import os
 from view import run_app
 from inference.inference import InferenceManager
+import cv2
 import time
+from video_utils import get_video_properties
+from inference.segmentation import assign_track_ids_to_detections
+from ultralytics.engine.results import Boxes
 
 load_dotenv()
 
@@ -14,11 +18,11 @@ DEVICE = 'cuda:0' if torch.cuda.is_available() else 'cpu'
 SEG_IMG_SIZE = 1024
 KP_IMG_SIZE = 1024
 IOU_THRESHOLD = 0.1
-SEG_CLASSES = [0, 1, 2, 3]
+SEG_CLASSES = [0, 2]
 INFERENCE_BATCH = 1
 
-STRIDE = 3
-CONFIDENCES_THRESHOLD = {0: 0.01, 1: 0.15, 2: 0.1, 3: 0.7}
+STRIDE = 1
+SEG_CONFIDENCES = {0: 0.01, 1: 0.1, 2: 0.2, 3: 0.75}
 KP_CONFIDENCE = 0.99
 
 
@@ -36,6 +40,39 @@ def format_time(seconds):
         time_str += f"{minutes}min "
     time_str += f"{seconds}segs"
     return time_str
+
+props = get_video_properties()
+fps = props['fps']//STRIDE
+width = props['width']
+height = props['height']
+
+
+def inference_callback(result, idx, tracks=None):
+    if tracks is not None:
+        data = assign_track_ids_to_detections(result.boxes.data.cpu().numpy(), tracks)
+        result.boxes = Boxes(torch.from_numpy(data), result.boxes.orig_shape)
+
+    cv2.imshow("Inference", result.plot(
+                conf = True, # conf (bool): Whether to plot detection confidence scores.
+                line_width = 1, # line_width (float | None): Line width of bounding boxes. If None, scaled to image size.
+                font_size = 2, # font_size (float | None): Font size for text. If None, scaled to image size.
+                font = "Arial.ttf", # font (str): Font to use for text.
+                pil = False, # pil (bool): Whether to return the image as a PIL Image.
+                img = None, # img (np.ndarray | None): Image to plot on. If None, uses original image.
+                im_gpu = None, # im_gpu (torch.Tensor | None): Normalized image on GPU for faster mask plotting.
+                kpt_radius = 5, # kpt_radius (int): Radius of drawn keypoints.
+                kpt_line = True, # kpt_line (bool): Whether to draw lines connecting keypoints.
+                labels = True, # labels (bool): Whether to plot labels of bounding boxes.
+                boxes = False, # boxes (bool): Whether to plot bounding boxes.
+                masks = True, # masks (bool): Whether to plot masks.
+                probs = True, # probs (bool): Whether to plot classification probabilities.
+                show = False, # show (bool): Whether to display the annotated image.
+                save = False, # save (bool): Whether to save the annotated image.
+                filename = None, # filename (str | None): Filename to save image if save is True.
+                color_mode = "class", # color_mode (str): Specify the color mode, e.g., 'instance' or 'class'.          
+                txt_color = (255, 255, 255),
+    ))
+    cv2.waitKey(1)
 
 
 if __name__ == "__main__":
@@ -66,7 +103,7 @@ if __name__ == "__main__":
     inference_manager = InferenceManager(args=SimpleNamespace(
         seg_model_path=SEG_MODEL_PATH,
         seg_classes=SEG_CLASSES,
-        seg_confidences_threshold=CONFIDENCES_THRESHOLD, # TODO get from user
+        seg_confidences=SEG_CONFIDENCES, # TODO get from user
         seg_img_size=SEG_IMG_SIZE,
         iou_threshold=IOU_THRESHOLD,
         kp_model_path=KP_MODEL_PATH,
@@ -75,9 +112,18 @@ if __name__ == "__main__":
         batch=INFERENCE_BATCH,
         stride=STRIDE, # TODO get from user
         device=DEVICE,
+        inference_callback=inference_callback,
     ))
 
-    estimated_time = inference_manager.get_estimated_seconds_remaining()
-    print(f"Estimated time for full video processing: {format_time(estimated_time)}")
+    # estimated_time = inference_manager.get_estimated_seconds_remaining()
+    # print(f"Estimated time for full video processing: {format_time(estimated_time)}")
 
-    inference_manager.run_and_save_segmented_video(duration_sec=10, max_threads=os.cpu_count()-1)
+    inference_manager.inference()
+
+
+    import sys
+    import winsound
+    if sys.platform == "win32":
+        winsound.Beep(500, 500)
+    else:
+        print('\a')

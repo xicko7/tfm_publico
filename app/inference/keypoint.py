@@ -78,7 +78,6 @@ class KeypointProcessor:
             for k in self.keys:
                 f.write(f"{k},")
 
-
     def check_inlier(self, H):
         H_flat = H.flatten()
         for i, k in enumerate(self.keys):
@@ -113,56 +112,48 @@ class KeypointProcessor:
         # Interpolación lineal simple en el espacio de matrices
         return (1-t)*H1 + t*H2
 
-    def kp_callback(self, frames, indexes):
-        dict = self.infer_keypoints(frames, indexes)
-        for frame, index in zip(frames, indexes):
-            keypoints = dict[index]
-            H = self.compute_homography(keypoints) if keypoints is not None else None
-            if H is not None:
-                # Si había frames perdidos, interpolar y procesar
-                if self.lost_indices:
-                    self.next_H = H
-                    self.next_idx = index
-                    self.interpolate_and_write()
-                    self.lost_indices = []
-                    self.lost_frames = []
-                    self.last_H = H
-                    self.last_idx = index
-                else:
-                    with self._file_lock:
-                        with open(self.filename, "a") as f:
-                            f.write(f"{index},")
-                            H_flat = H.flatten()
-                            for val in H_flat:
-                                f.write(f"{val},")
-                            f.write("\n")
-                    self.last_H = H
-                    self.last_idx = index
+    def process_frame(self, frame, index):
+        keypoints = self.infer_keypoints(frame)
+        H = self.compute_homography(keypoints) if keypoints is not None else None
+        if H is not None:
+            # Si había frames perdidos, interpolar y procesar
+            if self.lost_indices:
+                self.next_H = H
+                self.next_idx = index
+                self.interpolate_and_write()
+                self.lost_indices = []
+                self.lost_frames = []
+                self.last_H = H
+                self.last_idx = index
             else:
-                # Guardar frame e índice para interpolar después
-                self.lost_indices.append(index)
-                self.lost_frames.append(frame.copy())
+                with self._file_lock:
+                    with open(self.filename, "a") as f:
+                        f.write(f"{index},")
+                        H_flat = H.flatten()
+                        for val in H_flat:
+                            f.write(f"{val},")
+                        f.write("\n")
+                self.last_H = H
+                self.last_idx = index
+        else:
+            # Guardar frame e índice para interpolar después
+            self.lost_indices.append(index)
+            self.lost_frames.append(frame.copy())
 
-    @ThreadingLocked()
-    def infer_keypoints(self, frames, indexes):
-        kp_dict = {}
+    def infer_keypoints(self, frame):
         with torch.no_grad():
-            results = self.model.predict(frames,
+            result = self.model.predict(frame,
                                 conf=self.confidence_threshold,
                                 imgsz=self.img_size,
                                 verbose=self.verbose,
-                                batch=len(frames),
                                 max_det=1,
                                 device=self.device,
-                                half=self.device == 'cuda:0',
-                                # int8=self.device == 'cuda:0',
-                                stream=False)
-        for i, result in enumerate(results):
-            kp_dict[indexes[i]] = None
+                                stream=False)[0]
+        
             kpts = result.keypoints.xy
             kpts_conf = result.keypoints.conf
             if kpts.shape[0] == 0:
-                continue
+                return None
             det_kpts = kpts[0]
             det_conf = kpts_conf[0]
             keypoints = []
@@ -172,10 +163,10 @@ class KeypointProcessor:
                 else:
                     keypoints.append((0, 0, 0))
             num_valid = sum(1 for kp in keypoints if kp[2] > 0)
-            del results
+            del result
             if num_valid >= 4:
-                kp_dict[indexes[i]] = keypoints
-        return kp_dict
+                return keypoints
+            return None
                 
 
     def interpolate_and_write(self):

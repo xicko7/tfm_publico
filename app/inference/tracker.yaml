@@ -1,0 +1,9 @@
+tracker_type: "bytetrack"         
+new_track_thresh: 0.1             # Sube el umbral para crear nuevos tracks, evitando falsos positivos
+track_high_thresh: 0.4            # Aumenta el umbral alto para mantener solo tracks confiables
+track_low_thresh: 0.1             # Baja el umbral bajo para aceptar más detecciones como posibles tracks
+match_thresh: 0.9                # Aumenta el umbral de similitud para mejorar la asociación
+track_buffer: 30                  # Reduce el buffer para eliminar tracks perdidos más rápido
+fuse_score: False                 # Usa la puntuación de la detección para la asociación
+min_box_area: 1                  # Si tus objetos son pequeños y rápidos
+mot20: True                       # Ajusta para escenarios menos congestionados
