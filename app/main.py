@@ -1,4 +1,3 @@
-from dotenv import load_dotenv
 import os
 from view import run_app
 import sys
@@ -6,7 +5,6 @@ from constants import (SEG_CLASSES, SEG_CONFIDENCES, SEG_IMG_SIZE, IOU_THRESHOLD
                            KP_CONFIDENCE, KP_IMG_SIZE, INFERENCE_BATCH, SEG_MAX_DETS,
                            STRIDE, DEVICE, SEG_MODEL_PATH, KP_MODEL_PATH, OUTPUT_DIR)  
 
-load_dotenv()
 
 if __name__ == "__main__":
     if not os.path.isfile(SEG_MODEL_PATH):
@@ -24,6 +22,9 @@ if __name__ == "__main__":
         from inference.inference import InferenceManager
         from types import SimpleNamespace
         def inference_callback(result, idx):
+            import cv2
+            cv2.imshow("Frame", result.plot())
+            cv2.waitKey(1)
             time.sleep(0.05)  # Simula un procesamiento que tarda 50 ms por frame
     
         inference_manager = InferenceManager(args=SimpleNamespace(
@@ -41,7 +42,7 @@ if __name__ == "__main__":
                 device=DEVICE,
                 inference_callback=inference_callback,
         ))
-        inference_manager.inference(video_path)
+        inference_manager.inference(video_path, use_sahi=True)
     else:
         app = run_app()
         sys.exit(app.exec_())

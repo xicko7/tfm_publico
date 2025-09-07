@@ -1,6 +1,8 @@
 # app/view/constants.py
 import os
 import torch
+from dotenv import load_dotenv
+load_dotenv()
 
 PALETTE_PRIMARY = "#" + str(os.getenv("PALETTE_PRIMARY", "11273f"))
 PALETTE_SECONDARY = "#" + str(os.getenv("PALETTE_SECONDARY", "b2c4e4"))
