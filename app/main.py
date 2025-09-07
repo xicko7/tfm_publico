@@ -1,10 +1,6 @@
-import torch
 from dotenv import load_dotenv
 import os
 from view import run_app
-import cv2
-import time
-
 import sys
 
 load_dotenv()
