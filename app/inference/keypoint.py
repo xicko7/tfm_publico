@@ -89,7 +89,7 @@ class KeypointProcessor:
     def compute_homography(self, keypoints):
         valid_indices = [i for i, kp in enumerate(keypoints) if kp[2] != 0]
         ref_pts = np.array([self.ref_points[i] for i in valid_indices], dtype=np.float32)
-        img_pts = np.array([[x, y] for (x, y, v) in keypoints if v != 0], dtype=np.float32)
+        img_pts = np.array([[float(x.cpu()), float(y.cpu())] for (x, y, v) in keypoints if v != 0], dtype=np.float32)
         if len(ref_pts) == len(img_pts) and len(ref_pts) >= 4:
             H, mask = cv2.findHomography(img_pts, ref_pts, cv2.RANSAC)
             if H is not None and self.check_inlier(H):
@@ -152,7 +152,7 @@ class KeypointProcessor:
         
             kpts = result.keypoints.xy
             kpts_conf = result.keypoints.conf
-            if kpts.shape[0] == 0:
+            if kpts.shape[0] == 0 or kpts is None or kpts_conf is None:
                 return None
             det_kpts = kpts[0]
             det_conf = kpts_conf[0]

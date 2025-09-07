@@ -73,6 +73,32 @@ Batch size: 8, Threads: 1, Time taken: 177 segs (2 frames descartados)
 Medir tiempos para T4
 
 
+**tiempos sahi**
+Processing frames: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 36/36 [02:50<00:00,  4.74s/frame]
+Processing frames: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 36/36 [00:17<00:00,  2.05frame/s]
+
+
+**TIEMPOS COLAB**
+213343 frames, 100 frames measurement
+
+NOSAHI STRIDE=1: 6H 10fps
+NOSAHI STRIDE=3: 2H 45MIN 8fps
+NOSAHI STRIDE=5: 1H 30MIN 7.5fps
+
+SAHI3 STRIDE=1: 35H 1.7fps
+SAHI3 STRIDE=3: 11h 1.8fps
+SAHI3 STRIDE=5: 6h 15min 1.9 fps
+
+SAHI4 STRIDE=1: >38h 1.5 fps
+SAHI4 STRIDE=3: 16h 1.5fps
+SAHI4 STRIDE=5: 8H 30MIN 1.4 fps
+
+SAHI6 STRIDE=1: >38h 1.5fps
+SAHI6 STRIDE=3: 15H 1.3fps
+SAHI6 STRIDE=5: 9H 30MIN 1.25fps
+
+
+
 # Líneas futuras
 -  ONNX
 -  Fine tuning

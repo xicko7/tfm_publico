@@ -49,7 +49,7 @@ class SegmentationProcessor:
         self.sahi_model = AutoDetectionModel.from_pretrained(
             model_type="ultralytics",
             model=self.model,
-            confidence_threshold=min(self.confidences),
+            confidence_threshold=max(0.1, min(self.confidences)),
             image_size=img_size,
             device=device,
         )
@@ -81,19 +81,35 @@ class SegmentationProcessor:
         return result
     
     def _sahi_frame_prediction(self, frame):
+        NUM_SLICES=9
         w, h = frame.shape[1], frame.shape[0]
+        if NUM_SLICES > 5: # 6 slices
+            slice_height = int(h//1.5)
+            slice_width = int(w//2)
+            overlap_height_ratio = 0.2
+            overlap_width_ratio = 0.25
+        elif NUM_SLICES > 3: # 4 slices
+            slice_height = int(h // 1.5) 
+            slice_width = int(w // 1.5)
+            overlap_height_ratio = 0.2
+            overlap_width_ratio = 0.2
+        else: # 2 slices
+            slice_height = h
+            slice_width = int(w // 1.5)
+            overlap_height_ratio = 0
+            overlap_width_ratio = 0.2
+
         result = get_sliced_prediction(
                 frame,
                 detection_model=self.sahi_model,
-                slice_height=int(h//2),
-                slice_width=int(w//2),
-                overlap_height_ratio=0.15,
-                overlap_width_ratio=0.25,
+                slice_height=slice_height,
+                slice_width=slice_width,
+                overlap_height_ratio=overlap_height_ratio,
+                overlap_width_ratio=overlap_width_ratio,
                 postprocess_type="NMM",
                 postprocess_match_metric="IOU",
                 postprocess_match_threshold=self.iou_threshold,
-                # verbose=0 if not self.verbose else 2,
-                verbose=1,
+                verbose=0 if not self.verbose else 2,
             )
         result = SegmentationProcessor.sahi_to_ultralytics_result(result, frame)
         result = self.track_detections(result)
@@ -104,9 +120,19 @@ class SegmentationProcessor:
         cls = boxes.cls.cpu().numpy()
         data = boxes.data.cpu().numpy()
 
-        det = Boxes(torch.from_numpy(data[(cls == 2)]), result.boxes.orig_shape)
-        data = SegmentationProcessor.assign_track_ids_to_detections(data, self.tracker.update(det))
+        # Filtrar detecciones de clase (ajusta las clases según tu caso)
+        det_data = data[(cls == 2) | (cls == 0)]
+        # Si no hay detecciones tras el filtrado, saltar el tracking
+        if det_data.size == 0 or det_data.shape[0] < 2:
+            return result
         
+        # Asegurar que det_data sea 2D
+        if det_data.ndim == 1:
+            det_data = det_data[None, :]
+
+        det = Boxes(torch.from_numpy(det_data), result.boxes.orig_shape)
+        tracks = self.tracker.update(det)
+        data = SegmentationProcessor.assign_track_ids_to_detections(data, tracks)
         result.boxes = Boxes(torch.from_numpy(data), result.boxes.orig_shape)
         return result
     
