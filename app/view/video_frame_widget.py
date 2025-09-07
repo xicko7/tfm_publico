@@ -151,6 +151,11 @@ class VideoFrameWidget(QWidget):
         if hasattr(self, 'process_btn') and self.process_btn is not None:
             self.process_btn.show()
 
+    def set_preview(self, pixmap):
+        """Actualiza la previsualización del frame con un QPixmap nuevo."""
+        if hasattr(self, 'label') and self.label:
+            self.label.setPixmap(pixmap)
+
     def start_processing(self):
         self.process_btn.setEnabled(False)
         self.process_btn.hide()

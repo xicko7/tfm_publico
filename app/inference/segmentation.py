@@ -1,10 +1,8 @@
 from ultralytics.trackers.byte_tracker import BYTETracker
-from ultralytics.trackers.track import register_tracker
 from types import SimpleNamespace
 from video_utils import get_video_properties
 import numpy as np
 import torch
-from ultralytics import YOLO
 from dotenv import load_dotenv
 import os
 import yaml
@@ -45,7 +43,6 @@ class SegmentationProcessor:
             for result in predictor.results:
                 if result.boxes is not None and len(result.boxes) > 0:
                     boxes = result.boxes
-                    masks = result.masks
                     cls = boxes.cls.cpu().numpy()
                     data = boxes.data.cpu().numpy()
 
@@ -53,7 +50,6 @@ class SegmentationProcessor:
                     data = assign_track_ids_to_detections(data, self.tracker.update(det))
                     
                     result.boxes = Boxes(torch.from_numpy(data), result.boxes.orig_shape)
-                    result.masks = masks
 
         self.model.add_callback("on_predict_batch_end", postprocess_callback)
     

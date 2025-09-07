@@ -13,8 +13,3 @@ def format_time(seconds):
         time_str += f"{minutes}min "
     time_str += f"{seconds}segs"
     return time_str
-
-def inference_callback(result, idx):
-    import time
-    time.sleep(0.5)
-    # Aquí puedes añadir lógica de callback para la inferencia si es necesario

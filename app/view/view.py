@@ -15,10 +15,10 @@ from .constants import (
     SEG_MODEL_PATH, KP_MODEL_PATH, DEVICE, SEG_IMG_SIZE, KP_IMG_SIZE, IOU_THRESHOLD,
     SEG_CLASSES, INFERENCE_BATCH, STRIDE, SEG_MAX_DETS, SEG_CONFIDENCES, KP_CONFIDENCE, LOGO_ROUTE
 )
-from .utils import format_time, inference_callback
 from .video_select_area import VideoSelectArea
 from .video_frame_widget import VideoFrameWidget
-from .loading_dialog import LoadingDialog
+from PyQt5.QtGui import QImage
+import numpy as np
 
 
 class AVFSMainWindow(QMainWindow):
@@ -39,7 +39,7 @@ class AVFSMainWindow(QMainWindow):
             max_dets=SEG_MAX_DETS,
             stride=STRIDE, # TODO get from user
             device=DEVICE,
-            inference_callback=inference_callback,
+            inference_callback=self.inference_callback,
         ))
 
         self.show()
@@ -102,6 +102,34 @@ class AVFSMainWindow(QMainWindow):
         self.setMinimumSize(min_w, min_h)
         self.centralWidget().setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         self.showMaximized()
+
+    def inference_callback(self, result, idx):
+        if False and hasattr(self, 'frame_widget') and self.frame_widget:
+            # img = result.plot()  # Probablemente BGR uint8
+            img = result.orig_img
+
+            # Convertir BGR -> RGB
+            if img.ndim == 3 and img.shape[2] == 3:
+                img = img[..., ::-1].copy()  # ahora RGB y contiguo
+                h, w, ch = img.shape
+                bytes_per_line = ch * w
+                qimg = QImage(img.data, w, h, bytes_per_line, QImage.Format_RGB888)
+            elif img.ndim == 3 and img.shape[2] == 4:
+                # Si viniera con alfa (RGBA)
+                h, w, ch = img.shape
+                bytes_per_line = ch * w
+                qimg = QImage(img.data, w, h, bytes_per_line, QImage.Format_RGBA8888)
+            elif img.ndim == 2:
+                # Escala de grises
+                h, w = img.shape
+                qimg = QImage(img.data, w, h, w, QImage.Format_Grayscale8)
+            else:
+                raise ValueError(f"Forma de imagen no soportada: {img.shape}")
+
+            # Copia para asegurarnos de que los datos persisten
+            pixmap = QPixmap.fromImage(qimg.copy())
+            self.frame_widget.set_preview(pixmap)
+
 
     def open_file_dialog(self):
         options = QFileDialog.Options()

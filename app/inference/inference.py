@@ -1,7 +1,4 @@
-import numpy as np
-import time
-import torch
-from video_utils import callback_video, get_video_properties
+from video_utils import get_video_properties
 from inference.segmentation import SegmentationProcessor
 from inference.keypoint import KeypointProcessor
 from types import SimpleNamespace
@@ -10,6 +7,13 @@ VERBOSE = False
 
 class InferenceManager:
     def __init__(self, args: SimpleNamespace):
+        required_args = [
+            'seg_model_path', 'seg_classes', 'seg_confidences', 'max_dets', 'seg_img_size',
+            'iou_threshold', 'device', 'stride', 'kp_model_path', 'kp_confidence', 'kp_img_size'
+        ]
+        for arg in required_args:
+            if not hasattr(args, arg):
+                raise ValueError(f"Missing required argument: {arg}")
         self.args = args
         self.inference_callback = args.inference_callback if hasattr(args, 'inference_callback') else None
         self.segmentation_processor: SegmentationProcessor = \
@@ -54,36 +58,11 @@ class InferenceManager:
                 if torch.cuda.is_available() and idx % 30 == 0:
                     torch.cuda.empty_cache()
                     torch.cuda.ipc_collect()
+        
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+            torch.cuda.ipc_collect()
 
     def set_video(self, video_path: str):
         self.segmentation_processor.set_video(video_path)
         self.homography_processor.set_video(video_path)
-
-    def get_processing_time_in_secs(self, video_path: str, stride: int = 3) -> int:
-
-        def process_dummy_frame(frame):
-            self.segmentation_processor.predict(frame)
-            self.homography_processor.infer_keypoints(frame)
-        
-        WARMUP_FRAMES = 10
-        ESTIMATED_TIME_FRAMES = 30
-        total_frames = get_video_properties(video_path)["total_frames"]
-
-        # Warmup
-        warmup_stride = total_frames // WARMUP_FRAMES
-        callback_video(video_path=video_path, callback=process_dummy_frame, stride=warmup_stride)
-
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
-            torch.cuda.ipc_collect()
-        
-        # Compute estimated time remaining
-        etr_stride = total_frames // ESTIMATED_TIME_FRAMES
-        start_time = time.time()
-        callback_video(video_path=video_path, callback=process_dummy_frame, stride=etr_stride)
-        end_time = time.time()
-        print(f"Time for {ESTIMATED_TIME_FRAMES} frames: {end_time - start_time} seconds")
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
-            torch.cuda.ipc_collect()
-        return int((end_time - start_time) * (total_frames / ESTIMATED_TIME_FRAMES) / stride)
