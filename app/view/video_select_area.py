@@ -2,7 +2,7 @@
 from PyQt5.QtWidgets import QWidget, QVBoxLayout, QLabel
 from PyQt5.QtCore import Qt
 import os
-from .constants import PALETTE_ACCENT, PALETTE_PRIMARY, FONT_FAMILY
+from constants import PALETTE_ACCENT, PALETTE_PRIMARY, FONT_FAMILY
 
 class VideoSelectArea(QWidget):
     def __init__(self, parent=None):

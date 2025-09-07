@@ -70,12 +70,17 @@ Batch size: 4, Threads: 1, Time taken: 1min 39segs
 
 Batch size: 8, Threads: 1, Time taken: 177 segs (2 frames descartados)
 
+Medir tiempos para T4
+
+
 # Líneas futuras
 -  ONNX
 -  Fine tuning
 -  Etiquetado homografía
 -  Comunidad
--  SAHI
 -  HPC data analysis
 -  API web
 -  Triton Inference Server with Ultralytics YOLO11
+-  SAHI configurable
+-  AANS?
+-  Recopilación de estadísticas

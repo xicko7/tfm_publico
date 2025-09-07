@@ -10,7 +10,7 @@ from PyQt5.QtGui import QFont, QIcon, QPixmap
 from PyQt5.QtCore import Qt
 
 # Importar constantes y utilidades
-from .constants import (
+from constants import (
     PALETTE_PRIMARY, PALETTE_SECONDARY, PALETTE_ACCENT, PALETTE_BG, FONT_FAMILY,
     SEG_MODEL_PATH, KP_MODEL_PATH, DEVICE, SEG_IMG_SIZE, KP_IMG_SIZE, IOU_THRESHOLD,
     SEG_CLASSES, INFERENCE_BATCH, STRIDE, SEG_MAX_DETS, SEG_CONFIDENCES, KP_CONFIDENCE, LOGO_ROUTE
@@ -29,7 +29,7 @@ class AVFSMainWindow(QMainWindow):
         self.inference_manager = InferenceManager(args=SimpleNamespace(
             seg_model_path=SEG_MODEL_PATH,
             seg_classes=SEG_CLASSES,
-            seg_confidences=SEG_CONFIDENCES, # TODO get from user
+            seg_confidences=SEG_CONFIDENCES,
             seg_img_size=SEG_IMG_SIZE,
             iou_threshold=IOU_THRESHOLD,
             kp_model_path=KP_MODEL_PATH,
@@ -37,7 +37,7 @@ class AVFSMainWindow(QMainWindow):
             kp_img_size=KP_IMG_SIZE,
             batch=INFERENCE_BATCH,
             max_dets=SEG_MAX_DETS,
-            stride=STRIDE, # TODO get from user
+            stride=STRIDE,
             device=DEVICE,
             inference_callback=self.inference_callback,
         ))
@@ -148,9 +148,8 @@ class AVFSMainWindow(QMainWindow):
         if self.video_select_area:
             self.vbox.removeWidget(self.video_select_area)
             self.video_select_area.hide()
-        self.inference_manager.set_video(file_path)
         # Mostrar frame central
-        self.frame_widget = VideoFrameWidget(file_path, self, start_callback=lambda: self.inference_manager.inference(file_path))
+        self.frame_widget = VideoFrameWidget(file_path, self)
         # Insertar justo después del logo y spacing (índice 2)
         self.vbox.insertWidget(2, self.frame_widget, alignment=Qt.AlignCenter)
         self.frame_widget.show_process_btn()
@@ -174,3 +173,6 @@ def run_app():
     window = AVFSMainWindow()
     app._main_window = window
     return app
+
+
+# TODO selección de máscaras

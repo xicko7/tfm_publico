@@ -4,14 +4,13 @@ from PyQt5.QtGui import QFont, QPixmap, QImage, QIcon
 from PyQt5.QtCore import Qt, QSize, QThread, pyqtSignal
 import cv2
 import os
-from .constants import PALETTE_ACCENT, PALETTE_PRIMARY, FONT_FAMILY
+from constants import PALETTE_ACCENT, PALETTE_PRIMARY, FONT_FAMILY
 from .utils import format_time
 
 class VideoFrameWidget(QWidget):
-    def __init__(self, video_path, parent_window, start_callback=None):
+    def __init__(self, video_path, parent_window):
         super().__init__()
         self.parent_window = parent_window
-        self.start_callback = start_callback
         self.setMouseTracking(True)
         self.hover = False
         self.video_path = video_path

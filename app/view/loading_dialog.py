@@ -1,7 +1,7 @@
 # app/view/loading_dialog.py
 from PyQt5.QtWidgets import QDialog, QVBoxLayout, QProgressBar, QDesktopWidget
 from PyQt5.QtCore import Qt
-from .constants import PALETTE_BG, PALETTE_PRIMARY, PALETTE_SECONDARY, PALETTE_ACCENT, FONT_FAMILY
+from constants import PALETTE_BG, PALETTE_PRIMARY, PALETTE_SECONDARY, PALETTE_ACCENT, FONT_FAMILY
 
 class LoadingDialog(QDialog):
     def __init__(self, parent=None):

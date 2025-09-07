@@ -2,6 +2,7 @@ import cv2
 import threading
 import os
 
+
 def get_middle_frame(video_path):
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
@@ -15,7 +16,7 @@ def get_middle_frame(video_path):
         return None
     return frame
 
-def callback_video(video_path, callback, stride=100):
+def video_processing(video_path, callback, stride=100):
     cap = cv2.VideoCapture(video_path)
 
     if not cap.isOpened():
@@ -23,17 +24,28 @@ def callback_video(video_path, callback, stride=100):
     
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
 
-    for frame_idx in range(0, total_frames, stride):
-        cap.set(cv2.CAP_PROP_POS_FRAMES, frame_idx)
-        ret, frame = cap.read()
-        if not ret or frame is None:
-            if frame_idx >= total_frames:
-                print(f"Fin del vídeo alcanzado en el frame {frame_idx}.")
-                break
-            else:
-                print(f"Frame {frame_idx} corrupto o no leído, saltando...")
-                continue
-        callback(frame)
+    if stride > 50:
+        for frame_idx in range(0, total_frames, stride):
+            cap.set(cv2.CAP_PROP_POS_FRAMES, frame_idx)
+            ret, frame = cap.read()
+            if not ret or frame is None:
+                if frame_idx >= total_frames:
+                    break
+                else:
+                    continue
+            yield callback(frame)
+    else:
+        frame_idx = 0
+        while True:
+            ret, frame = cap.read()
+            if not ret or frame is None:
+                if frame_idx >= total_frames:
+                    break
+                else:
+                    continue
+            if frame_idx % stride == 0:
+                yield callback(frame)
+            frame_idx += 1
     cap.release()
 
 

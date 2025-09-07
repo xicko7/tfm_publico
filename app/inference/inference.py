@@ -1,7 +1,11 @@
+from tqdm import tqdm
 from video_utils import get_video_properties
 from inference.segmentation import SegmentationProcessor
 from inference.keypoint import KeypointProcessor
 from types import SimpleNamespace
+import torch
+from constants import CLASS_NAMES
+from ultralytics.engine.results import Results
 
 VERBOSE = False
 
@@ -32,11 +36,12 @@ class InferenceManager:
                                     confidence=args.kp_confidence,
                                     img_size=args.kp_img_size,
                                     verbose=VERBOSE,
-                                    device=args.device)  
+                                    device=args.device)
+        
 
     def inference(self, video_path: str, progress_callback=None):
-        from tqdm import tqdm
-        import torch
+        self.segmentation_processor.set_video(video_path)
+        self.homography_processor.set_video(video_path)
         props = get_video_properties(video_path=video_path)
         total_frames =  props['total_frames'] // self.args.stride
         results = self.segmentation_processor.predict(video_path)
@@ -46,10 +51,7 @@ class InferenceManager:
             for result in results:
                 self.homography_processor.process_frame([result.orig_img], [idx])
                 if self.inference_callback is not None:
-                    self.inference_callback(
-                        result,
-                        idx
-                    )
+                    self.inference_callback(result, idx)
                 if progress_callback is not None:
                     progress_callback(idx, total_frames)
                 idx += 1
@@ -63,6 +65,26 @@ class InferenceManager:
             torch.cuda.empty_cache()
             torch.cuda.ipc_collect()
 
-    def set_video(self, video_path: str):
-        self.segmentation_processor.set_video(video_path)
-        self.homography_processor.set_video(video_path)
+    @staticmethod
+    def sahi_to_ultralytics_result(sahi_result, frame):
+        bboxes = []
+        masks = []
+        for obj in sahi_result.object_prediction_list:
+            x1, y1, x2, y2 = obj.bbox.to_voc_bbox()
+            score = obj.score.value
+            class_id = obj.category.id
+            bboxes.append([x1, y1, x2, y2, score, class_id])
+            if hasattr(obj, "mask") and obj.mask is not None:
+                masks.append(obj.mask.bool_mask)  # numpy array
+
+        boxes_tensor = torch.tensor(bboxes, dtype=torch.float32) if bboxes else None
+        masks_tensor = torch.stack([torch.from_numpy(m) for m in masks]) if masks else None
+
+        result = Results(
+            orig_img=frame,
+            path=None,
+            names={i: name for i, name in enumerate(CLASS_NAMES)},
+            boxes=boxes_tensor,
+            masks=masks_tensor
+        )
+        return result

@@ -4,5 +4,5 @@ __pycache__*
 *csv
 plots/*
 *avi
-.env
+.env*
 homo.py

@@ -1,12 +1,26 @@
-from ultralytics.trackers.byte_tracker import BYTETracker
-from types import SimpleNamespace
-from video_utils import get_video_properties
-import numpy as np
-import torch
-from dotenv import load_dotenv
 import os
+import time
 import yaml
+import cv2
+from types import SimpleNamespace
+from pathlib import Path
+
+import torch
+import numpy as np
+import torchvision
+
+from dotenv import load_dotenv
+
+from typing import Any, Dict, Optional, Union
+
+from ultralytics.models import yolo
+from ultralytics.engine.model import Model
 from ultralytics.engine.results import Boxes
+from ultralytics.nn.tasks import SegmentationModel
+from ultralytics.trackers.byte_tracker import BYTETracker
+from ultralytics.utils.ops import xywh2xyxy, nms_rotated, convert_torch2numpy_batch
+
+from video_utils import get_video_properties, video_processing
 
 load_dotenv()
 
@@ -53,23 +67,29 @@ class SegmentationProcessor:
 
         self.model.add_callback("on_predict_batch_end", postprocess_callback)
     
-    def predict(self, source):
-        is_video = isinstance(source, str)
-        with torch.no_grad():
-            return self.model.predict(
-                source=source,
+    def _frame_prediction(self, frame):
+        return self.model.predict(
+                source=frame,
                 classes=self.classes,
                 conf=min(self.confidences),
                 device=self.device,
                 imgsz=self.img_size,
                 iou=self.iou_threshold,
                 batch=1,
-                vid_stride=self.stride if is_video else 1,
-                stream=is_video,
+                vid_stride=1,
+                stream=False,
                 retina_masks=False,
                 verbose=self.verbose,
-                # show=is_video,
-            )
+            )[0]
+
+    def predict(self, source):
+        is_video = isinstance(source, str)
+        with torch.no_grad():
+            if is_video:              
+                for res in video_processing(source, self._frame_prediction, stride=self.stride):
+                    yield res
+            else:
+                return self._frame_prediction(source)
             
 
 def compute_iou(boxA, boxB):
@@ -106,17 +126,6 @@ def assign_track_ids_to_detections(boxes_data, tracks, iou_threshold=0.5):
         boxes_data[i, 4] = best_track_id
 
     return boxes_data
-
-import torch
-import numpy as np
-from pathlib import Path
-from ultralytics.models import yolo
-from typing import Any, Dict, Optional, Union
-from ultralytics.engine.model import Model
-from ultralytics.nn.tasks import SegmentationModel
-import torchvision  # scope for faster 'import ultralytics'
-from ultralytics.utils.ops import xywh2xyxy, nms_rotated, convert_torch2numpy_batch
-import time
 
 class AVFSSegModel(Model):
     def __init__(self, model: Union[str, Path] = "yolo11n.pt", task: Optional[str] = None, verbose: bool = False, per_class_conf: Optional[list] = None, per_class_max_det: Optional[list] = None):

@@ -20,3 +20,5 @@ SEG_MAX_DETS = eval(os.getenv("SEG_MAX_DETS", "[1, 2, 35, 1]"))
 SEG_CONFIDENCES = eval(os.getenv("SEG_CONFIDENCES", "[0.01, 0.1, 0.2, 0.75]"))
 KP_CONFIDENCE = float(os.getenv("KP_CONFIDENCE", 0.99))
 LOGO_ROUTE = os.getenv("LOGO_ROUTE", "../../assets/logo.png")
+OUTPUT_DIR = os.getenv("OUTPUT_DIR", "./output")
+CLASS_NAMES = ['ball', 'goal', 'player', 'court']
