@@ -1,12 +1,15 @@
+from types import SimpleNamespace
+from inference.inference import InferenceManager
 import cv2
+import torch
 import sys
 import os
 from PyQt5.QtWidgets import (
-    QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QFileDialog, QLabel,
-    QSlider, QSizePolicy, QDesktopWidget, QLineEdit, QDialog, QProgressBar
+    QApplication, QMainWindow, QWidget, QVBoxLayout, QPushButton, QFileDialog, QLabel,
+    QSizePolicy, QDesktopWidget, QDialog, QProgressBar
 )
 from PyQt5.QtGui import QFont, QPixmap, QIcon
-from PyQt5.QtCore import Qt, QThread, pyqtSignal
+from PyQt5.QtCore import Qt, QThread, pyqtSignal, QSize
 
 # Paleta y fuente global
 PALETTE_PRIMARY = "#11273f"
@@ -14,154 +17,87 @@ PALETTE_SECONDARY = "#b2c4e4"
 PALETTE_ACCENT = "#dda11d"
 PALETTE_BG = "#ffffff"
 FONT_FAMILY = "'Inter', 'Segoe UI', 'Arial', sans-serif"
+SEG_MODEL_PATH = os.getenv("SEG_MODEL_PATH")
+KP_MODEL_PATH = os.getenv("KP_MODEL_PATH")
+DEVICE = 'cuda:0' if torch.cuda.is_available() else 'cpu'
+SEG_IMG_SIZE = 1024
+KP_IMG_SIZE = 1024
+IOU_THRESHOLD = 0.1
+SEG_CLASSES = [0, 1, 2, 3]
+INFERENCE_BATCH = 1
+STRIDE = 3
+SEG_MAX_DETS = [1, 2, 35, 1]
+SEG_CONFIDENCES = [0.01, 0.1, 0.2, 0.75]
+KP_CONFIDENCE = 0.99
 
-# AVFS - Análisis de Vídeo de Fútbol Sala
-class ConfigPanel(QWidget):
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self.init_ui()
+def format_time(seconds):
+    days = int(seconds // 86400)
+    hours = int((seconds % 86400) // 3600)
+    minutes = int((seconds % 3600) // 60)
+    seconds = int(seconds % 60)
+    time_str = ""
+    if days > 0:
+        time_str += f"{days}d "
+    if hours > 0 or days > 0:
+        time_str += f"{hours}h "
+    if minutes > 0 or hours > 0 or days > 0:
+        time_str += f"{minutes}min "
+    time_str += f"{seconds}segs"
+    return time_str
 
-    def init_ui(self):
-        self.setStyleSheet('background-color: #f1f1e6;')
-        screen = QDesktopWidget().screenGeometry()
-        sw, sh = screen.width(), screen.height()
-        main_layout = QHBoxLayout()
-        main_layout.setSpacing(int(sw * 0.018))
-        main_layout.setContentsMargins(0, 0, 0, 0)
-        self.params = {}
-        col1 = QVBoxLayout()
-        col1.setSpacing(int(sh * 0.009))
-        col2 = QVBoxLayout()
-        col2.setSpacing(int(sh * 0.009))
-        labels = ['Sensibilidad balón', 'Sensibilidad portería', 'Sensibilidad jugador', 'Sensibilidad pista', 'FPS Procesado', 'Sensibilidad homografía']
-        num_params = len(labels)
-        # Configuración de parámetros: (min, max, default)
-        param_config = [
-            (0, 100, 99),   # Sensibilidad balón
-            (0, 100, 70),   # Sensibilidad portería
-            (0, 100, 60),   # Sensibilidad jugador
-            (0, 100, 10),   # Sensibilidad pista
-            (1, 60, 10),    # FPS Procesado
-            (0, 100, 2),    # Sensibilidad homografía
-        ]
-        font_size = max(10, int(sh * 0.017))
-        slider_width = max(80, int(sw * 0.07))
-        spin_width = max(35, int(sw * 0.032))
-        self.param_defaults = {}
-        for idx, i in enumerate(range(1, num_params + 1)):
-            param_widget = QWidget()
-            param_layout = QVBoxLayout(param_widget)
-            param_layout.setSpacing(2)
-            param_layout.setContentsMargins(0, 0, 0, 0)
-            label = QLabel(labels[idx] if idx < len(labels) else f'Parámetro {i}')
-            label.setFont(QFont('Segoe UI', font_size, QFont.Bold))
-            label.setStyleSheet(f'''
-                color: {PALETTE_PRIMARY};
-                margin-bottom: 2px;
-                font-family: {FONT_FAMILY};
-            ''')
-            param_layout.addWidget(label)
-            h = QHBoxLayout()
-            h.setContentsMargins(0, 0, 0, 0)
-            # Configuración min, max, default
-            min_val, max_val, default_val = param_config[idx] if idx < len(param_config) else (-100, 100, 0)
-            slider = QSlider(Qt.Horizontal)
-            slider.setRange(min_val, max_val)
-            slider.setValue(default_val)
-            slider.setStyleSheet(f'''
-                QSlider::groove:horizontal {{
-                    height: {max(6, int(sh*0.008))}px;
-                    background: {PALETTE_SECONDARY};
-                    border-radius: 4px;
-                }}
-                QSlider::handle:horizontal {{
-                    background: {PALETTE_PRIMARY};
-                    border: 2px solid {PALETTE_PRIMARY};
-                    width: {max(14, int(sw*0.014))}px;
-                    margin: -5px 0;
-                    border-radius: 9px;
-                }}
-                QSlider {{ font-family: {FONT_FAMILY}; }}
-            ''')
-            slider.setFixedWidth(slider_width)
-            spin = QLineEdit()
-            spin.setText(str(default_val))
-            spin.setFixedWidth(spin_width)
-            spin.setAlignment(Qt.AlignRight)
-            spin.setStyleSheet(f'''
-                QLineEdit {{
-                    background: {PALETTE_SECONDARY};
-                    border: 1px solid {PALETTE_PRIMARY};
-                    border-radius: 4px;
-                    padding: 2px 6px;
-                    font-size: {max(11, int(sh*0.015))}px;
-                    color: {PALETTE_PRIMARY};
-                    font-family: {FONT_FAMILY};
-                }}
-            ''')
-            def slider_to_lineedit(val, le=spin):
-                le.setText(str(val))
-            def lineedit_to_slider(le=spin, s=slider, minv=min_val, maxv=max_val):
-                try:
-                    v = int(le.text())
-                    if v < minv: v = minv
-                    if v > maxv: v = maxv
-                    s.setValue(v)
-                except ValueError:
-                    pass
-            slider.valueChanged.connect(slider_to_lineedit)
-            spin.editingFinished.connect(lineedit_to_slider)
-            h.addWidget(slider)
-            h.addSpacing(int(sw * 0.008))
-            h.addWidget(spin)
-            param_layout.addLayout(h)
-            if idx < (num_params // 2) + (num_params % 2):
-                col1.addWidget(param_widget)
-            else:
-                col2.addWidget(param_widget)
-            self.params[f'param_{i}'] = (slider, spin, min_val, max_val, default_val)
-            self.param_defaults[f'param_{i}'] = default_val
-        main_layout.addStretch(1)
-        main_layout.addLayout(col1)
-        main_layout.addSpacing(int(sw * 0.012))
-        main_layout.addLayout(col2)
-        main_layout.addStretch(1)
-        # Botón de reset pequeño y pegado a los parámetros (abajo derecha de col2)
-        reset_btn = QPushButton()
-        reset_btn.setToolTip('Restablecer valores por defecto')
-        icon_size = max(14, int(sh * 0.022))
-        reset_btn.setText('↺')
-        reset_btn.setFont(QFont('Segoe UI', icon_size))
-        reset_btn.setFixedSize(icon_size + 10, icon_size + 10)
-        reset_btn.setStyleSheet(f'''
-            QPushButton {{
-                background: {PALETTE_SECONDARY};
-                border: 1px solid {PALETTE_PRIMARY};
-                border-radius: 6px;
-                padding: 2px;
-                color: {PALETTE_PRIMARY};
-                font-family: {FONT_FAMILY};
-            }}
-            QPushButton:hover {{
-                background: {PALETTE_ACCENT};
-                color: {PALETTE_PRIMARY};
-            }}
-        ''')
-        reset_btn.clicked.connect(self.reset_params)
-        col2.addWidget(reset_btn, alignment=Qt.AlignRight)
-        self.setLayout(main_layout)
-        self.setMinimumWidth(int(sw * 0.28))
 
-    def reset_params(self):
-        for key, (slider, spin, minv, maxv, defaultv) in self.params.items():
-            slider.setValue(defaultv)
-            spin.setText(str(defaultv))
+def inference_callback(result, idx):
+    import time
+    time.sleep(0.5)
+    # self.out.write(
+    # cv2.imshow("Inference", 
+    #         result.plot(
+    #             conf = True, # conf (bool): Whether to plot detection confidence scores.
+    #             line_width = 1, # line_width (float | None): Line width of bounding boxes. If None, scaled to image size.
+    #             font_size = 1, # font_size (float | None): Font size for text. If None, scaled to image size.
+    #             font = "Arial.ttf", # font (str): Font to use for text.
+    #             pil = False, # pil (bool): Whether to return the image as a PIL Image.
+    #             img = None, # img (np.ndarray | None): Image to plot on. If None, uses original image.
+    #             im_gpu = None, # im_gpu (torch.Tensor | None): Normalized image on GPU for faster mask plotting.
+    #             kpt_radius = 5, # kpt_radius (int): Radius of drawn keypoints.
+    #             kpt_line = True, # kpt_line (bool): Whether to draw lines connecting keypoints.
+    #             labels = True, # labels (bool): Whether to plot labels of bounding boxes.
+    #             boxes = True, # boxes (bool): Whether to plot bounding boxes.
+    #             masks = True, # masks (bool): Whether to plot masks.
+    #             probs = True, # probs (bool): Whether to plot classification probabilities.
+    #             show = False, # show (bool): Whether to display the annotated image.
+    #             save = False, # save (bool): Whether to save the annotated image.
+    #             filename = None, # filename (str | None): Filename to save image if save is True.
+    #             color_mode = "class", # color_mode (str): Specify the color mode, e.g., 'instance' or 'class'.          
+    #             txt_color = (255, 255, 255),
+    # ))
+    # cv2.waitKey(1)
+
+
+# Thread to initialize inference manager
 
 class AVFSMainWindow(QMainWindow):
-    def __init__(self, selected_video_callback):
+    def __init__(self):
+        print("Initializing main window...")
         super().__init__()
-        self.selected_video_callback = selected_video_callback
         self.init_ui()
+        self.inference_manager = InferenceManager(args=SimpleNamespace(
+            seg_model_path=SEG_MODEL_PATH,
+            seg_classes=SEG_CLASSES,
+            seg_confidences=SEG_CONFIDENCES, # TODO get from user
+            seg_img_size=SEG_IMG_SIZE,
+            iou_threshold=IOU_THRESHOLD,
+            kp_model_path=KP_MODEL_PATH,
+            kp_confidence=KP_CONFIDENCE,
+            kp_img_size=KP_IMG_SIZE,
+            batch=INFERENCE_BATCH,
+            max_dets=SEG_MAX_DETS,
+            stride=STRIDE, # TODO get from user
+            device=DEVICE,
+            inference_callback=inference_callback,
+        ))
+
+        self.show()
 
     def init_ui(self):
         self.setWindowTitle('AVFS - Análisis de Vídeo de Fútbol Sala')
@@ -194,8 +130,6 @@ class AVFSMainWindow(QMainWindow):
         logo.setAlignment(Qt.AlignCenter)
         self.vbox.addWidget(logo)
 
-        config_panel = ConfigPanel()
-        self.vbox.addWidget(config_panel)
         self.vbox.addSpacing(int(sh * 0.025))
 
         # Widget de selección de vídeo o frame
@@ -228,9 +162,15 @@ class AVFSMainWindow(QMainWindow):
         else:
             self.path_label.setText('No se seleccionó ningún archivo.')
 
+
     def set_video_path(self, file_path):
-        # TODO selected_video_callback
-        self.path_label.setText(f'Vídeo seleccionado:\n{file_path}')
+        self.video_path = file_path
+        class ComputeETAThread(QThread):
+            finished_signal = pyqtSignal(int)
+            def run(self_inner):
+                self.inference_manager.set_video(file_path)
+                self_inner.finished_signal.emit(self.inference_manager.get_processing_time_in_secs(file_path, STRIDE))
+
         # Eliminar área drag&drop si existe
         if self.frame_widget:
             self.vbox.removeWidget(self.frame_widget)
@@ -240,8 +180,16 @@ class AVFSMainWindow(QMainWindow):
             self.vbox.removeWidget(self.video_select_area)
             self.video_select_area.hide()
         # Mostrar frame central
-        self.frame_widget = VideoFrameWidget(file_path, self)
+        self.frame_widget = VideoFrameWidget(file_path, self, start_callback=lambda: self.inference_manager.inference(file_path))
         self.vbox.insertWidget(3, self.frame_widget, alignment=Qt.AlignCenter)
+
+        loading = LoadingDialog(parent=self)
+        self._init_thread = ComputeETAThread()
+        self._init_thread.finished_signal.connect(lambda x: self.path_label.setText("Tiempo estimado: " + format_time(x)))
+        self._init_thread.finished_signal.connect(lambda *_: loading.accept())
+        loading.show()
+        self._init_thread.start()
+        
 
     def discard_video(self):
         # Eliminar widget de frame
@@ -256,9 +204,10 @@ class AVFSMainWindow(QMainWindow):
 
 # Widget para mostrar el frame central del vídeo y botón de descartar
 class VideoFrameWidget(QWidget):
-    def __init__(self, video_path, parent_window):
+    def __init__(self, video_path, parent_window, start_callback=None):
         super().__init__()
         self.parent_window = parent_window
+        self.start_callback = start_callback
         self.setMouseTracking(True)
         self.hover = False
         self.video_path = video_path
@@ -283,6 +232,42 @@ class VideoFrameWidget(QWidget):
             self.label.setStyleSheet(f"border-radius: 18px; border: 2px solid {PALETTE_ACCENT};")
             self.label.setMouseTracking(True)
             layout.addWidget(self.label)
+            # Filtro de eventos para mostrar la cruz solo sobre la imagen
+            self.label.installEventFilter(self)
+
+            # Botón de iniciar procesamiento (play)
+            self.process_btn = QPushButton('  Iniciar procesamiento')
+            self.process_btn.setCursor(Qt.PointingHandCursor)
+            self.process_btn.setFont(QFont('Segoe UI', 18, QFont.Bold))
+            if self.start_callback is not None:
+                self.process_btn.clicked.connect(self.start_callback)
+            self.process_btn.setStyleSheet(f'''
+                QPushButton {{
+                    background: {PALETTE_ACCENT};
+                    color: #fff;
+                    border: none;
+                    border-radius: 12px;
+                    padding: 10px 28px 10px 18px;
+                    font-size: 18px;
+                    font-family: {FONT_FAMILY};
+                    margin-top: 18px;
+                }}
+                QPushButton:hover {{
+                    background: #ffbe3b;
+                    color: {PALETTE_PRIMARY};
+                }}
+            ''')
+            # Icono de play (usa estándar de Qt si está disponible, si no, emoji)
+            try:
+                from PyQt5.QtGui import QIcon
+                from PyQt5.QtWidgets import QStyle
+                style = self.style()
+                play_icon = style.standardIcon(QStyle.SP_MediaPlay)
+                self.process_btn.setIcon(play_icon)
+            except Exception:
+                self.process_btn.setText('▶  Procesar vídeo')
+            self.process_btn.setIconSize(QSize(32, 32))
+            layout.addWidget(self.process_btn, alignment=Qt.AlignCenter)
         else:
             self.label = QLabel("No se pudo cargar el frame del vídeo.")
             self.label.setAlignment(Qt.AlignCenter)
@@ -325,15 +310,14 @@ class VideoFrameWidget(QWidget):
             self.close_btn.move(x, y)
         super().resizeEvent(event)
 
-    def enterEvent(self, event):
-        self.hover = True
-        self.close_btn.show()
-        super().enterEvent(event)
 
-    def leaveEvent(self, event):
-        self.hover = False
-        self.close_btn.hide()
-        super().leaveEvent(event)
+    def eventFilter(self, obj, event):
+        if obj == self.label:
+            if event.type() == event.Enter:
+                self.close_btn.show()
+            elif event.type() == event.Leave:
+                self.close_btn.hide()
+        return super().eventFilter(obj, event)
 
     def on_discard(self):
         if self.parent_window:
@@ -432,11 +416,11 @@ class VideoSelectArea(QWidget):
         return ext in ['.mp4', '.avi', '.mov', '.mkv']
 
 class LoadingDialog(QDialog):
-    def __init__(self, callback=None, parent=None):
+    def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowFlags(Qt.FramelessWindowHint | Qt.Dialog)
         self.setModal(True)
-        self.setStyleSheet(f'background-color: {PALETTE_BG}; border-radius: 20px; font-family: {FONT_FAMILY};')
+        self.setStyleSheet(f'background-color: {PALETTE_BG}; border-radius: 20px; border: 3px solid {PALETTE_PRIMARY}; font-family: {FONT_FAMILY};')
 
         layout = QVBoxLayout(self)
         screen = QDesktopWidget().screenGeometry()
@@ -445,23 +429,14 @@ class LoadingDialog(QDialog):
         margin = int(min(w, h) * 0.13)
         layout.setContentsMargins(margin, margin, margin, margin)
 
-        logo_path = os.path.join(os.path.dirname(__file__), '../assets/logo.png')
-        logo_label = QLabel()
-        logo_height = int(h * 0.45)
-        if os.path.exists(logo_path):
-            pixmap = QPixmap(logo_path)
-            pixmap = pixmap.scaledToHeight(logo_height, Qt.SmoothTransformation)
-            logo_label.setPixmap(pixmap)
-        else:
-            font_size = int(logo_height * 0.6)
-            logo_label.setText('AVFS')
-            logo_label.setFont(QFont('Segoe UI', font_size, QFont.Bold))
-            logo_label.setStyleSheet(f'''
-                color: {PALETTE_PRIMARY};
-                font-family: {FONT_FAMILY};
-            ''')
-        logo_label.setAlignment(Qt.AlignCenter)
-        layout.addWidget(logo_label)
+
+
+        # Mensaje de carga
+        msg_label = QLabel("Calculando tiempo estimado")
+        msg_label.setAlignment(Qt.AlignCenter)
+        msg_label.setFont(QFont('Segoe UI', max(14, int(h * 0.13)), QFont.Bold))
+        msg_label.setStyleSheet(f'color: {PALETTE_PRIMARY}; margin-bottom: 10px; font-family: {FONT_FAMILY}; border: none;')
+        layout.addWidget(msg_label)
 
         spinner = QProgressBar(self)
         spinner.setRange(0, 0)
@@ -469,7 +444,7 @@ class LoadingDialog(QDialog):
         spinner.setFixedHeight(spinner_height)
         spinner.setStyleSheet(f'''
             QProgressBar {{
-                border: 2px solid {PALETTE_PRIMARY};
+                border: none;
                 border-radius: 8px;
                 background: {PALETTE_SECONDARY};
                 font-family: {FONT_FAMILY};
@@ -482,29 +457,10 @@ class LoadingDialog(QDialog):
         self.setFixedSize(w, h)
 
         self._thread = None
-        if callback:
-            self.run_callback(callback)
+        return
 
-    def run_callback(self, callback):
-        class Worker(QThread):
-            finished = pyqtSignal()
-            def run(self):
-                callback()
-                self.finished.emit()
-        self._thread = Worker()
-        self._thread.finished.connect(self.accept)
-        self._thread.start()
-
-def run_app(init_callback, selected_video_callback):
-
+def run_app():
     app = QApplication(sys.argv)
-
-    def show_main_window():
-        window = AVFSMainWindow(selected_video_callback)
-        window.show()
-        app._main_window = window
-
-    loading = LoadingDialog(callback=init_callback)
-    loading.finished.connect(show_main_window)
-    loading.show()
-    sys.exit(app.exec_())
+    window = AVFSMainWindow()
+    app._main_window = window
+    return app

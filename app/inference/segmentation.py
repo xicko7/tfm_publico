@@ -32,8 +32,8 @@ class SegmentationProcessor:
         self.stride = stride
         self.current_res = None
 
-        # Configuración del tracker ByteTrack
-        video_props = get_video_properties()
+    def set_video(self, video_path):
+        video_props = get_video_properties(video_path)
         frame_rate = video_props["fps"]
         
         with open(os.getenv("TRACKER_PATH"), "r") as f:

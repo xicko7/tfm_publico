@@ -68,11 +68,11 @@ class KeypointProcessor:
             [int(3/4*self.w_skel), self.h_skel//2],
         
         ]
-
         self.keys = ['H00','H01','H02','H10','H11','H12','H20','H21','H22']
-        video_props = get_video_properties()
-        self.filename = os.path.join(os.getenv("OUTPUT_DIR"), video_props['path'].replace("\\", "/").split('/')[-1].split('.')[0] + "_homography.csv")
         self._file_lock = threading.Lock()
+
+    def set_video(self, video_path):
+        self.filename = os.path.join(os.getenv("OUTPUT_DIR"), video_path.replace("\\", "/").split('/')[-1].split('.')[0] + "_homography.csv")
         with open(self.filename, "w") as f:
             f.write(f"frame,")
             for k in self.keys:
