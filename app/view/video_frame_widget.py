@@ -1,5 +1,6 @@
 # app/view/video_frame_widget.py
 from PyQt5.QtWidgets import QWidget, QVBoxLayout, QLabel, QPushButton, QSizePolicy, QProgressBar
+from .results_list_dialog import ResultsListDialog
 from PyQt5.QtGui import QFont, QPixmap, QImage, QIcon
 from PyQt5.QtCore import Qt, QSize, QThread, pyqtSignal
 import cv2
@@ -190,6 +191,8 @@ class VideoFrameWidget(QWidget):
     def update_progress(self, idx, total, elapsed):
         if total > 0:
             percent = int(100 * (idx + 1) / total)
+            if percent > 100:
+                percent = 100
             self.progress_bar.setValue(percent)
             self.progress_bar.setFormat(f"{percent}%")
             if idx > 5:
@@ -209,7 +212,12 @@ class VideoFrameWidget(QWidget):
         self.process_btn.setEnabled(True)
         self.close_btn.setEnabled(True)
         self._progress_active = False
-        self.time_label.setText("¡Procesamiento completado!")
+        self.time_label.hide()
+        
+        if hasattr(self, 'frame_widget') and self.frame_widget:
+            self.frame_widget.hide()
+        dlg = ResultsListDialog(self.video_path)
+        dlg.exec_()
 
     def resizeEvent(self, event):
         if self.label and self.label.pixmap():
@@ -252,7 +260,7 @@ class VideoFrameWidget(QWidget):
             if total == 0:
                 cap.release()
                 return None
-            mid = total // 2
+            mid = total // 2.5
             cap.set(cv2.CAP_PROP_POS_FRAMES, mid)
             ret, frame = cap.read()
             cap.release()

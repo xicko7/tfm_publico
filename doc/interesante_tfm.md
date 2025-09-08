@@ -98,6 +98,9 @@ SAHI6 STRIDE=3: 15H 1.3fps
 SAHI6 STRIDE=5: 9H 30MIN 1.25fps
 
 
+### Dependencias
+VLC, versión python
+
 
 # Líneas futuras
 -  ONNX
@@ -110,3 +113,5 @@ SAHI6 STRIDE=5: 9H 30MIN 1.25fps
 -  SAHI configurable
 -  AANS?
 -  Recopilación de estadísticas
+-  API nube
+-  Homografía
