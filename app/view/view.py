@@ -173,6 +173,3 @@ def run_app():
     window = AVFSMainWindow()
     app._main_window = window
     return app
-
-
-# TODO selección de máscaras
