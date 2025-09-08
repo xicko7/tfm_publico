@@ -14,8 +14,9 @@ data.yaml
 test/
 
 *.jpg
-*.png
 *.pt
 *.torchscript
 *.onnx
-!results/pose/*.png
+*.png
+!plots/pose/*
+!plots/seg/*
