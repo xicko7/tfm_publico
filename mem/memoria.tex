@@ -55,13 +55,15 @@
 \listoftables
 
 \chapter{Resumen}
- {\bf Nota:} En este apartado se introducirá un breve resumen en español del trabajo realizado (extensión máxima: 150 palabras). Este resumen debe incluir el objetivo o propósito de la investigación, la metodología, los resultados y las conclusiones.
+\label{capitulo:resumen}
+{\bf Nota:} En este apartado se introducirá un breve resumen en español del trabajo realizado (extensión máxima: 150 palabras). Este resumen debe incluir el objetivo o propósito de la investigación, la metodología, los resultados y las conclusiones.
 
 
     {\bf Palabras Clave:} Se deben incluir de 3 a 5 palabras claves en español
 
 \chapter{Abstract}
- {\bf Nota:} En este apartado se introducirá un breve resumen en español del trabajo realizado (extensión máxima: 150 palabras). Este resumen debe incluir el objetivo o propósito de la investigación, la metodología, los resultados y las conclusiones.
+\label{capitulo:abstract}
+{\bf Nota:} En este apartado se introducirá un breve resumen en español del trabajo realizado (extensión máxima: 150 palabras). Este resumen debe incluir el objetivo o propósito de la investigación, la metodología, los resultados y las conclusiones.
 
 
     {\bf Palabras Clave:} Se deben incluir de 3 a 5 palabras claves en inglés
@@ -71,6 +73,7 @@
 
 \mainmatter
 \chapter{Introducción}
+\label{capitulo:introduccion}
 El vídeo-análisis ha ganado relevancia en el deporte, tanto a nivel profesional como amateur. En el fútbol sala, disciplina caracterizada por su elevada intensidad y la exigencia de decisiones instantáneas, la capacidad de diseccionar y comprender las complejidades tácticas se ha erigido como un pilar fundamental para la consecución del éxito competitivo. El análisis de los partidos es una responsabilidad clave del cuerpo técnico, articulándose en tres fases diferenciadas: el antes, el durante y el después del juego. Este proceso, lejos de ser un mero apéndice del entrenamiento, se revela como un elemento crucial en la planificación estratégica a corto y largo plazo, así como en la preparación integral del equipo. La habilidad del cuerpo técnico para identificar elementos distintivos del estilo de juego rival mediante el proceso denominado scouting será clave para el desempeño del equipo en el momento del encuentro. En este contexto, la destreza para observar con serenidad y claridad a los jugadores de ambos contendientes e identificar aquellos momentos que puedan aportar información de valor estratégico es esencial.
 
 En el contexto del fútbol sala de alto rendimiento, la prioridad fundamental de un analista profesional reside, en parte, en la identificación y el abordaje de las debilidades propias. Por ejemplo, ante la estrategia rival de emplear el portero-jugador, la respuesta defensiva natural implica la disposición de cuatro jugadores de campo especialistas en labores defensivas. Es aquí donde el analista desempeña un papel crítico al asesorar al entrenador en la selección de aquellos jugadores que exhiban mayor solidez e inteligencia defensiva, así como una capacidad superior para anticipar las acciones del adversario. Paralelamente, el analista debe someter al equipo contrario a un escrutinio minucioso, detectando sus posibles puntos débiles, tales como déficits de concentración o la presencia de un jugador con marcadas habilidades de regate, para así formular estrategias específicas destinadas a explotar dichas vulnerabilidades. Esta función de análisis en profundidad puede, en última instancia, determinar la línea divisoria entre el éxito y el fracaso de un equipo.
@@ -90,6 +93,7 @@ El presente trabajo se fundamenta en la necesidad de abordar las limitaciones id
 
 
 \section{Motivación}\label{sec:motivacion}
+\label{seccion:motivacion}
 El análisis deportivo ha experimentado una transformación radical en las últimas décadas, impulsado en gran medida por los avances tecnológicos. La capacidad de recopilar, procesar e interpretar grandes volúmenes de datos ha abierto nuevas vías para comprender el rendimiento de los atletas, optimizar estrategias de equipo y mejorar la experiencia de los espectadores. En este contexto, la visión por computador se ha erigido como una herramienta de enorme potencial, permitiendo la extracción automática de información valiosa a partir de imágenes y vídeos de eventos deportivos \cite{lucey2010sportsvu}.
 
 El fútbol sala se trata de un deporte dinámico y tácticamente complejo, se beneficia enormemente de un análisis detallado. Como se ha comentado en el capítulo anterior, su naturaleza rápida, con transiciones constantes y un espacio de juego reducido, exige una alta capacidad de adaptación y toma de decisiones por parte de los jugadores y entrenadores. Sin embargo, muchas de las herramientas de análisis avanzado desarrolladas para deportes como el fútbol 11 o el baloncesto no son directamente aplicables o accesibles para el fútbol sala, especialmente a niveles no profesionales o en clubes con recursos limitados. Tradicionalmente, el análisis en fútbol sala ha dependido en gran medida de la observación manual y la anotación subjetiva, procesos que son intensivos en tiempo y susceptibles a errores o sesgos.
@@ -99,6 +103,7 @@ La motivación principal de este trabajo radica en la necesidad de democratizar 
 La comunidad deportiva y científica ha mostrado un interés creciente en la aplicación de IA al análisis deportivo \cite{goodfellow2016deep}. La investigación previa en detección de objetos \cite{redmon2016you, ren2015faster} y seguimiento multi-objeto \cite{wojke2017simple} proporciona una base sólida sobre la cual construir soluciones específicas para el fútbol sala. A pesar de la existencia algunos trabajos que ofrecen soluciones centradas en el fútbol sala y basadas en IA \cite{pernetta2019futsalnet}, no proporcionan productos usables haciendo que exista un vacío en cuanto a sistemas integrales y accesibles que aborden las particularidades de este deporte, siendo soluciones cerradas con propósitos comerciales las únicas disponibles. Este proyecto aspira a contribuir a llenar dicho vacío, ofreciendo una solución innovadora, sencilla y económicamente accesible que pueda tener un impacto tangible en la forma en que se analiza y se entiende el fútbol sala.
 
 \section{Planteamiento del trabajo}\label{sec:planteamiento}
+\label{seccion:planteamiento_trabajo}
 El problema fundamental que este trabajo busca abordar es la ausencia de sistemas de análisis de vídeo automáticos diseñados ad-hoc para el fútbol sala. Conociendo que la dependencia actual de métodos manuales limita la profundidad y la eficiencia del análisis; se buscará facilitar a entrenadores y analistas la adquisición de información objetiva y detallada sobre el rendimiento técnico y táctico durante los partidos a nivel individual y colectivo.
 
 La propuesta de este proyecto consiste en el diseño, desarrollo y evaluación de una versión preliminar de sistema basado en tecnologías de visión por computador e inteligencia artificial para el análisis semiautomatizado de partidos de fútbol sala. Se centrará inicialmente en:
@@ -118,6 +123,7 @@ Este trabajo se enmarca claramente dentro del ámbito de la IA, haciendo uso de 
 
 
 \section{Estructura del trabajo}\label{sec:estructura}
+\label{seccion:estructura_trabajo}
 
 El presente documento se organiza en los siguientes capítulos para detallar el desarrollo de este trabajo:
 
@@ -135,12 +141,13 @@ El presente documento se organiza en los siguientes capítulos para detallar el 
 \end{description}
 
 
-\chapter{Contexto y Estado del Arte}
+\chapter{Contexto y estado del arte}
+\label{capitulo:contexto_estado_arte}
 
 Para comprender plenamente el alcance y la relevancia del sistema de visión artificial propuesto, es esencial establecer el contexto del fútbol sala y revisar el estado actual de la aplicación de la visión artificial en el análisis deportivo, con un enfoque particular en el fútbol sala y deportes similares.
 
 \section{Contexto del problema}
-\label{sec:contexto_problema}
+\label{seccion:contexto_problema}
 
 El fútbol sala es un deporte de equipo que se juega entre dos conjuntos de cinco jugadores cada uno, donde cuatro son jugadores de campo y uno es el portero, en una cancha cubierta de dimensiones próximas a 40 metros de largo por 20 metros de ancho, con un balón cuya circunferencia es de 62-64cm en categorías adultas y con una capacidad de rebote reducida. El partido se divide en dos periodos de 20 minutos de juego real, deteniéndose el cronómetro cada vez que el juego se interrumpe. Una de las características distintivas del fútbol sala es la posibilidad de realizar sustituciones ilimitadas, lo que permite mantener una alta intensidad y un ritmo constante durante todo el encuentro. Basándonos en el reglamento de la temporada 2024/2025, los saques de banda pueden ser realizados tanto con la mano como con el pie, desde la línea lateral, no así el saque de esquina en el que solamente se puede emplear el pie. Además, existen normativas específicas para el comportamiento del portero en su propio campo, como la regla de los cuatro segundos de posesión o no poder tocar el balón dos veces en una misma posesión; por otra parte, en un saque de meta, solamente tiene permitido utilizar las manos y, tras el saque, el balón debe tocar el suelo antes de cruzar el medio campo \cite{rfef_reglamentos}. Estas reglas particulares del fútbol sala exigen consideraciones específicas al diseñar un sistema de análisis.
 
@@ -174,11 +181,12 @@ Tradicionalmente, este análisis se ha realizado mediante la observación direct
 Las técnicas basadas en IA de visión por computador ofrecen una oportunidad para superar estas limitaciones, proveyendo herramientas para un análisis más objetivo, detallado y eficiente. La capacidad de detectar y seguir automáticamente a los jugadores y al balón en un vídeo permite generar una gran cantidad de datos espaciales y temporales. Estos datos pueden luego ser procesados para extraer métricas de rendimiento, visualizar patrones tácticos e identificar eventos clave del juego, tal como se ha investigado para otros deportes \cite{pernetta2019futsalnet}. El contexto específico del fútbol sala (practicado en el interior, buena iluminación controlada, solamente 10 jugadores simultáneamente) presenta tanto desafíos (mayor velocidad, más oclusiones por densidad, sustituciones ilimitadas, menor escala del balón y el terreno de juego) como ventajas (fondo más homogéneo, menos variabilidad lumínica que exteriores, menor distancia a la cámara) para la aplicación de estas tecnologías.
 
 \section{Estado del arte}
-\label{sec:estado_arte}
+\label{seccion:estado_arte}
 
 El campo de la visión artificial ofrece las herramientas fundamentales para abordar los desafíos del análisis de vídeo deportivo. El estado del arte en visión por computador aplicada al análisis deportivo es un campo vanguardista que se mantiene en constante evolución, beneficiándose de los avances generales en inteligencia artificial y, en particular, del aprendizaje profundo (\textit{deep learning}) \cite{goodfellow2016deep}. A continuación, se revisan las áreas más relevantes para este proyecto. Debido a que no existen demasiados avances relacionados con el fútbol sala en concreto, se reutilizan referencias a sistemas e investigaciones sobre otros deportes conceptualmente similares, principalmente el fútbol.
 
-\subsection{Detección de Objetos y Eventos en Imágenes Deportivas}
+\subsection{Detección de objetos y eventos en imágenes deportivas}
+\label{subseccion:deteccion_objetos_eventos_imagenes_deportivas}
 
 La detección de objetos, como jugadores y el balón, es el primer paso fundamental en la mayoría de los sistemas de análisis deportivo basados en vídeo. Las redes neuronales convolucionales (Convolutional Neural Network, CNN) han demostrado ser extremadamente efectivas para esta tarea.
 \begin{itemize}
@@ -191,7 +199,8 @@ La aplicación de estos detectores a escenas deportivas requiere a menudo un ree
 
 En el ámbito de la detección de eventos, se ha investigado el uso de modelos ocultos de Markov (HMM) para la detección de eventos de córner en videos de fútbol, analizando tanto pistas de audio como de vídeo. Si bien este enfoque se aplicó al fútbol, el concepto de utilizar modelos temporales como los HMM basados en características multimodales podría ser relevante también para la detección de saques de esquina en el fútbol sala \cite{yang2015detection}. Además, se han empleado modelos de aprendizaje profundo como Faster R-CNN y YOLO para detectar eventos clave en partidos de fútbol, incluyendo los saques de esquina \cite{darapaneni2022detecting}. Un estudio de 2020 propuso un método de visión artificial para analizar partidos de fútbol sala utilizando una única cámara, con el objetivo de ayudar a los entrenadores en el análisis físico y táctico, lo que demuestra la viabilidad del análisis visual específico para el fútbol sala aumentando su simplicidad al uso de una sola cámara, como sucede en la mayoría de casos fuera del ámbito profesional \cite{paulichen2020analysis}. Respecto a la disponibilidad de datos, la plataforma Roboflow Universe alberga tanto datasets como modelos entrenados para facilitar la detección de ciertas situaciones en el fútbol \cite{roboflow_universe}, que deja entrever un interés de la comunidad y un avance en esta área. Esta disponibilidad de modelos y conjuntos de datos preentrenados para la detección de saques de esquina en el fútbol podría potencialmente aprovecharse o adaptarse para el fútbol sala.
 
-\subsection{Seguimiento Multi-Objeto (Multi-Object Trackingm, MOT}
+\subsection{Seguimiento multi-objeto (multi-object tracking, MOT)}
+\label{subseccion:seguimiento_multi_objeto}
 
 El MOT es un área fundamental en visión por computador, especialmente en el análisis deportivo, donde algoritmos como DeepSORT \cite{wojke2017simple} han marcado un antes y un después en la robustez y precisión del tracking de objetos en secuencias de imágenes.
 
@@ -206,7 +215,8 @@ Las principales aproximaciones o paradigmas al MOT incluyen:
 \end{itemize}
 La evaluación del rendimiento del MOT se realiza típicamente con métricas como MOTA (Multi-Object Tracking Accuracy) y MOTP (Multi-Object Tracking Precision) \cite{bernardin2008evaluating}.
 
-\subsection{Estimación de Pose y Reconocimiento de Acciones}
+\subsection{Estimación de pose y reconocimiento de acciones}
+\label{subseccion:estimacion_pose_reconocimiento_acciones}
 
 Más allá de la detección y el seguimiento, existe un interés creciente en comprender las acciones y el comportamiento de los jugadores en entornos deportivos.
 \begin{itemize}
@@ -226,7 +236,8 @@ Más allá de la detección y el seguimiento, existe un interés creciente en co
 \end{itemize}
 El reconocimiento de acciones en deportes de equipo es un área de investigación activa y presenta desafíos significativos debido a la complejidad de las interacciones, la oclusión, la variabilidad en la ejecución de las acciones y la necesidad de modelos eficientes para aplicaciones en tiempo real.
 
-\subsection{Sistemas de Análisis Táctico}
+\subsection{Sistemas de análisis táctico}
+\label{subseccion:sistemas_analisis_tactico}
 
 A partir de la información obtenida sobre las trayectorias de los jugadores y, en su caso, las acciones detectadas, es posible implementar sistemas avanzados de análisis táctico. La visión artificial permite examinar el movimiento colectivo e individual, así como la ejecución táctica, para comprender la estrategia de los equipos y optimizar la coordinación en el juego. En este contexto, el análisis de partidos asistido por IA facilita el desglose del posicionamiento, el desplazamiento del balón y la estructura defensiva, proporcionando datos valiosos para la mejora táctica. Entre las aplicaciones más relevantes se encuentran:
 \begin{itemize}
@@ -241,7 +252,8 @@ Adicionalmente, se han explorado diversas técnicas para la detección automatiz
 
 Existen soluciones comerciales para deportes mayoritarios que ofrecen análisis avanzados (e.g., STATS Perform, Second Spectrum), pero suelen ser costosas y no están adaptadas al fútbol sala. La investigación académica ha propuesto diversos métodos para el análisis táctico, aunque a menudo se centran en aspectos específicos y no en sistemas integrales \cite{sarmento2020tactical}.
 
-\subsection{Desafíos Específicos del Fútbol Sala}
+\subsection{Desafíos específicos del fútbol sala}
+\label{subseccion:desafios_especificos_futbol_sala}
 
 El fútbol sala presenta desafíos particulares para la visión artificial:
 \begin{itemize}
@@ -253,7 +265,7 @@ El fútbol sala presenta desafíos particulares para la visión artificial:
 \end{itemize}
 
 \section{Conclusiones}
-\label{sec:conclusiones_soa}
+\label{seccion:conclusiones_estado_arte}
 
 El análisis del estado del arte revela que, si bien existen avances significativos en la aplicación de la visión por computador al análisis deportivo, hay un nicho importante y una oportunidad clara para el desarrollo de sistemas específicos para deportes minoritarios como el fútbol sala. La evaluación crítica de la literatura revisada y los sistemas existentes revela varias fortalezas y debilidades. Muchos enfoques actuales se basan en la anotación manual o en herramientas desarrolladas para el fútbol, lo que podría no capturar completamente los matices del fútbol sala.
 
@@ -269,9 +281,10 @@ Las principales conclusiones son:
 En este contexto, se identifican varias limitaciones y áreas en las que se necesita más investigación en el contexto del fútbol sala. Es crucial desarrollar soluciones y modelos robustos de detección y seguimiento de objetos entrenados específicamente con datos de fútbol sala. La investigación existente sobre el análisis táctico en el fútbol sala utilizando visión artificial aún es limitada en comparación con el análisis de otras disciplinas deportivas. Partiendo de esta base, este trabajo se justifica por su intención de desarrollar un prototipo de sistema que integre técnicas de detección y seguimiento adaptadas al fútbol sala, con el objetivo de detectar eventos clave y generar métricas o visualizaciones útiles desde el punto de vista del analista deportivo. La novedad radicará en la aplicación y combinación de diferentes técnicas y tecnologías al contexto específico del fútbol sala, buscando una solución sencilla, práctica y accesible que pueda sentar las bases para futuras investigaciones y desarrollos más avanzados en este ámbito.
 
 \chapter{Objetivos concretos y metodología de trabajo}
+\label{capitulo:objetivos_metodologia_trabajo}
 
 \section{Objetivo general}
-\label{sec:objetivo_general}
+\label{seccion:objetivo_general}
 El objetivo general de este trabajo es:
 
 \textbf{Desarrollar e implementar una versión preliminar de sistema de video-análisis semiautomatizado de partidos de fútbol sala, basado en técnicas de visión por computador e inteligencia artificial, capaz de detectar y seguir a jugadores y al balón en secuencias de vídeo, reconocer eventos clave y generar métricas o visualizaciones útiles para el análisis en diferido. El sistema evaluado ante expertos en la materia utilizando grabaciones de partidos reales de fútbol sala.}
@@ -286,8 +299,8 @@ A continuación, analizaremos profundamente las propiedades SMART (Specific, Mea
 \end{itemize}
 
 \section{Objetivos específicos}
-% Objetivo general desgranado
 \label{sec:objetivos_especificos}
+% Objetivo general desgranado
 Para alcanzar el objetivo general, se plantean los siguientes objetivos específicos:
 
 \begin{enumerate}
@@ -300,24 +313,27 @@ Para alcanzar el objetivo general, se plantean los siguientes objetivos específ
 \end{enumerate}
 
 \section{Metodología del trabajo}
-\label{sec:metodologia}
+\label{seccion:metodologia_trabajo}
 La metodología a seguir en este trabajo se estructurará en varias fases, inspirada en modelos de desarrollo de software iterativos y con un fuerte componente de investigación y experimentación:
 
-\subsection{Fase 1: Revisión Bibliográfica y Planificación}
+\subsection{Fase 1: Revisión bibliográfica y planificación}
+\label{subseccion:fase_1_revision_bibliografica_planificacion}
 \begin{itemize}
     \item Revisión detallada de la literatura científica y técnica relacionada con visión por computador en deportes, fútbol sala, detección de objetos, seguimiento, etc.
     \item Definición exhaustiva de los requisitos del sistema, basada en la revisión bibliográfica y en las necesidades potenciales de los usuarios. Elaboración de un \textit{wireframe} para obtener retroalimentación de expertos.
     \item Elaboración de un plan de trabajo detallado.
 \end{itemize}
 
-\subsection{Fase 2: Adquisición y Preparación de Datos}
+\subsection{Fase 2: Adquisición y preparación de datos}
+\label{subseccion:fase_2_adquisicion_preparacion_datos}
 \begin{itemize}
     \item \textbf{Recopilación de vídeos:} Se buscarán fuentes de vídeo de partidos de fútbol sala. Se priorizarán vídeos con buena calidad, vista panorámica y cámara lo más estática posible. Se considerarán tanto fuentes públicas (si existen con calidad adecuada) si se obtienen los permisos necesarios como datasets propietarios.
     \item \textbf{Selección y preprocesamiento:} Se seleccionarán fragmentos de vídeo representativos para el desarrollo y la evaluación. El preprocesamiento podría incluir la estandarización del formato, resolución o la calibración de la cámara si se dispone de información suficiente y se pretende realizar una homografía para mapear las posiciones a un plano del campo.
     \item \textbf{Anotación de datos:} Es habitual que los conjuntos de datos propios no estén etiquetados, lo que obliga a realizar un proceso de anotación previo. Este proceso, especialmente si se lleva a cabo de manera manual, resulta extremadamente laborioso y consume una cantidad significativa de tiempo, ralentizando considerablemente el avance del proyecto. Por ello, se priorizarán estrategias que permitan agilizar la anotación, ya sea recurriendo a métodos automáticos, semiautomáticos o herramientas especializadas como CVAT (Computer Vision Annotation Tool). Las etiquetas generadas constituirán el \textit{ground truth} necesario para la evaluación de los modelos. Un aspecto fundamental será definir con precisión las clases de objetos a etiquetar (jugadores, balón, porterías, etc.) y valorar si es necesario incluir la anotación de eventos.
 \end{itemize}
 
-\subsection{Fase 3: Diseño y Desarrollo del Sistema}
+\subsection{Fase 3: Diseño y desarrollo del sistema}
+\label{subseccion:fase_3_diseno_desarrollo_sistema}
 Esta fase será iterativa.
 \begin{enumerate}
     \item \textbf{Módulo de Detección de Objetos:}
@@ -341,23 +357,50 @@ Esta fase será iterativa.
           \end{itemize}
 \end{enumerate}
 
-\subsection{Fase 4: Pruebas y Evaluación}
+\subsection{Fase 4: Pruebas y evaluación}
+\label{subseccion:fase_4_pruebas_evaluacion}
 \begin{itemize}
     \item \textbf{Evaluación cuantitativa:} Siempre que sea posible, se utilizarán métricas estándar como Precision, Recall, F1-score y mAP (mean Average Precision) para evaluar el módulo de detección. Para el módulo de seguimiento se usarán MOTA (Multi-Object Tracking Accuracy), MOTP (Multi-Object Tracking Precision), IDF1, etc. Estas métricas se calcularán comparando los resultados del sistema con el \textit{ground truth} anotado. Además, se evaluará el rendimiento del sistema en términos de velocidad de procesamiento (frames por segundo) y uso de recursos computacionales. Será importante asegurar que el sistema pueda ejecutarse en hardware accesible, como un ordenador portátil estándar o una estación de trabajo con GPU de gama media.
     \item \textbf{Evaluación cualitativa:} Se analizarán visualmente los resultados en diferentes secuencias de vídeo para identificar fortalezas y debilidades del sistema. Se prepararán casos de uso donde las métricas y visualizaciones generadas aporten \textit{insights} sobre jugadas o el rendimiento de los jugadores. Se incluirá la opinión de entrenadores o analistas de fútbol sala sobre la utilidad y claridad de la información proporcionada.
 \end{itemize}
 
-\subsection{Fase 5: Extracción de Conclusiones y Trabajos Futuros}
+\subsection{Fase 5: Extracción de conclusiones y trabajos futuros}
+\label{subseccion:fase_5_extraccion_conclusiones_trabajos_futuros}
 \begin{itemize}
     \item Análisis crítico de los resultados obtenidos, identificando las principales limitaciones y áreas de mejora.
     \item Reflexión sobre la viabilidad y utilidad del sistema en un entorno real de análisis deportivo.
     \item Propuestas para trabajos futuros que puedan ampliar o mejorar el sistema desarrollado.
 \end{itemize}
 
-\section{Herramientas y Tecnologías Propuestas}
+El sistema estará diseñado para procesar videos grabados de partidos de fútbol sala, lo que permitirá realizar análisis posteriores al partido. Los objetivos específicos de esta tesis de máster se centran en el desarrollo de un sistema de visión artificial capaz de detectar y analizar automáticamente situaciones específicas del juego en partidos de fútbol sala en diferido. Estas situaciones incluyen:
+
+\begin{itemize}
+    \item Situaciones de gol.
+    \item Saques de esquina.
+    \item Saques de banda.
+    \item Saques de portería.
+    \item Situaciones de portero-jugador.
+\end{itemize}
+
+Estas situaciones son de gran interés para los entrenadores y analistas, ya que proporcionan información valiosa sobre el rendimiento del equipo y los jugadores. Suelen ser las que se analizan con mayor detalle debido a su impacto en el desarrollo del partido y la alta frecuencia con la que ocurren.
+
+La metodología general que se seguirá para el desarrollo del sistema incluirá los siguientes pasos:
+\begin{itemize}
+    \item Recopilación y etiquetación de un conjunto de datos de videos de partidos de fútbol sala.
+    \item Preprocesamiento de las imágenes para detectar los límites del terreno de juego y zonas de sustitución.
+    \item Utilización de modelos de detección de objetos para identificar entidades relevantes como los jugadores, los árbitros y el balón.
+    \item Empleo de algoritmos de seguimiento de múltiples objetos para rastrear sus movimientos.
+    \item Desarrollo o adaptación de modelos específicos para detectar las situaciones de juego objetivo basados en pistas visuales, patrones temporales y heurísticas
+    \item Evaluación del rendimiento del sistema desarrollado utilizando métricas apropiadas y retroalimentación de expertos.
+\end{itemize}
+
+
+\section{Herramientas y tecnologías propuestas}
+\label{seccion:herramientas_tecnologias_propuestas}
 En esta sección se describen las herramientas y tecnologías que se consideran adecuadas para el desarrollo del sistema propuesto. La elección de estas herramientas se basa en su capacidad para abordar los desafíos específicos del proyecto, su popularidad en la comunidad de investigación y desarrollo, y su compatibilidad con los objetivos planteados.
 
-\subsection{Dato como Herramienta}
+\subsection{Dato como herramienta}
+\label{subseccion:dato_como_herramienta}
 El dato es un recurso fundamental en cualquier proyecto de inteligencia artificial y visión por computador. La calidad, cantidad y diversidad de los datos disponibles impactan directamente en el rendimiento y la robustez de los modelos desarrollados. En este proyecto, se utilizará un conjunto de datos propio.
 
 El conjunto de datos está formado por 132 vídeos completos de partidos de fútbol sala con una cámara que persigue al balón de forma automática, grabados en diferentes condiciones de iluminación, equipos, canchas y niveles de competición entre masculina y femenina. La resolución de los vídeos es Full HD (1920x1080 píxeles) a 30 fps, la utilizada normalmente en fútbol sala amateur. La diversidad en las condiciones de grabación ayudará a entrenar modelos más robustos y generalizables. Para el desarrollo del proyecto, se seleccionarán fragmentos de estos vídeos que incluyan una variedad de situaciones de juego, oclusiones y movimientos rápidos.
@@ -365,6 +408,7 @@ El conjunto de datos está formado por 132 vídeos completos de partidos de fút
 Respecto a la anotación de datos, un apartado crucial en el proyecto será reducir el tiempo de anotación de los datos, para ello será necesario identificar una herramienta de autoanotación o semiautomatización del proceso. En este caso, utilizaremos Grounded-SAM-2\cite{} para la anotación semiautomática de los vídeos. Este es un modelo basado en transformers que permite localizar y segmentar objetos en una imagen a partir de una indicación textual en lenguaje natural. El principal problema de este modelo es que necesita un hardware potente para funcionar, esta problemática la analizaremos en las siguientes secciones.
 
 \subsection{Hardware}
+\label{subseccion:hardware}
 El hardware es uno de los puntos más críticos en proyectos de visión por computador e inteligencia artificial, especialmente cuando se trabaja con modelos de aprendizaje profundo que requieren una gran cantidad de recursos computacionales. Tanto para el entrenamiento de modelos como para la inferencia en tiempo real, se recomienda el uso de una GPU (Unidad de Procesamiento Gráfico) dedicada. Por ello, analizaremos el hardware personal disponible para contrastarlo con las necesidades del proyecto.
 \begin{itemize}
     \item \textbf{CPU:} Intel(R) Core(TM) i7-7500U (2 núcleos físicos, 4 hilos, frecuencia base 2.70 GHz, turbo hasta 3.50 GHz, 4 MB caché, TDP 15W, litografía 14nm). Fecha de lanzamiento: Q3 2016. Arquitectura Kaby Lake. Fin de soporte: 31 de diciembre de 2024.
@@ -376,6 +420,7 @@ Esta sección hace hincapié en las fechas de lanzamiento y fin de soporte del h
 
 
 \subsection{Computación en la nube}
+\label{subseccion:computacion_nube}
 Dado que el entrenamiento de modelos de aprendizaje profundo puede ser intensivo en recursos, se considera esencial el uso de plataformas de computación en la nube que ofrezcan acceso a GPUs potentes. Plataformas como Google Cloud, AWS (Amazon Web Services) o Microsoft Azure lideran en este ámbito y proporcionan entornos preconfigurados con las librerías necesarias para el desarrollo de proyectos de visión por computador e inteligencia artificial. Estas plataformas permiten escalar los recursos según las necesidades del proyecto, facilitando tanto el entrenamiento de modelos como la experimentación con diferentes arquitecturas y parámetros. Para este proyecto de ha considerado el uso de Google Colab para ejecuciones puntuales en una GPU medianamente potente como la NVIDIA Tesla T4, y Runpod \cite{} para entrenamientos o ejecuciones más largas, ya que permite alquilar GPUs de gama alta sin interrupciones a un coste razonable. Ambos entornos permiten el uso de Jupyter Notebooks, lo que facilita la experimentación y el desarrollo iterativo de modelos de aprendizaje profundo.
 
 En el caso de Runpod, se ha optado por utilizar instancias con una GPU NVIDIA RTX 5090, que ofrece un rendimiento excelente para tareas de visión por computador y aprendizaje profundo. Esta GPU será la encargada de entrenar y ajustar modelos de detección a partir del dataset proporcionado, así como de evaluar su rendimiento en términos de precisión y velocidad de inferencia.
@@ -428,7 +473,8 @@ Para visualizar la distancia en rendimiento entre la GPU disponible localmente (
 Adicionalmente, Runpod ofrece la posibilidad de montar volúmenes de almacenamiento persistente, lo que facilita la gestión y conservación de los datos y modelos entrenados entre sesiones. Esta característica es especialmente útil para proyectos que requieren múltiples iteraciones de entrenamiento y evaluación, ya que permite mantener un entorno de trabajo organizado y accesible. Ofrece volúmenes con API de S3 de AWS, lo que facilita el movimiento de grandes volúmenes de datos entre el entorno local y la nube. Un volumen de 100 GB tiene un coste de 7\$/GB/mes, lo que resulta asequible para almacenar datasets y modelos entrenados durante un intervalo de tiempo acotado, como es este proyecto.
 
 
-\subsection{Lenguajes de Programación, Librerías y Frameworks}
+\subsection{Lenguajes de programación, librerías y frameworks}
+\label{subseccion:lenguajes_librerias_frameworks}
 Una vez analizada la base hardware y las psobilidades de computación en la nube, es fundamental seleccionar los lenguajes de programación, librerías y frameworks adecuados para el desarrollo del sistema. El lenguaje de programación principal será Python (v3.10.11), debido a su amplia adopción en la comunidad de inteligencia artificial y visión por computador\cite{}, así como a la disponibilidad de numerosas librerías y frameworks especializados. Entre las librerías y frameworks más relevantes se incluyen:
 \begin{itemize}
     \item \textbf{OpenCV (opencv-python 4.11.0.86):} Librería fundamental para el procesamiento de imágenes y vídeo, utilizada para lectura/escritura de vídeos, manipulación de imágenes y operaciones de visión por computador.
@@ -437,7 +483,6 @@ Una vez analizada la base hardware y las psobilidades de computación en la nube
     \item \textbf{Matplotlib (3.10.6) y Seaborn (0.13.2):} Herramientas para la visualización avanzada de datos y gráficos estadísticos.
     \item \textbf{Scikit-learn:} Herramientas para aprendizaje automático y evaluación de modelos.
     \item \textbf{Pandas (2.3.2):} Manipulación y análisis eficiente de datos tabulares.
-    \item \textbf{Jupyter Notebooks:} Entorno interactivo para combinar código, visualizaciones y texto, facilitando la experimentación y el desarrollo iterativo. Tiene amplia integración con entornos en la nube como Google Colab y Runpod.
     \item \textbf{PyQt5 (5.15.11):} Desarrollo de interfaces gráficas de usuario.
     \item \textbf{python-dotenv (1.1.1):} Gestión de variables de entorno desde archivos .env.
     \item \textbf{python-vlc (3.0.21203):} Reproducción de vídeo y audio en aplicaciones Python. Útil para integrar funcionalidades de reproducción de vídeo en la interfaz gráfica del sistema.
@@ -445,64 +490,46 @@ Una vez analizada la base hardware y las psobilidades de computación en la nube
     \item \textbf{boto3 (1.40.22):} SDK de Amazon Web Services (AWS) para Python, utilizado para interactuar con servicios de AWS como S3.
     \item \textbf{tqdm (4.67.1):} Barra de progreso para loops en Python, útil para monitorizar el progreso de tareas largas como entrenamientos o procesamiento de datos.
     \item \textbf{supervision (0.26.1):} Anotación, visualización y supervisión de resultados de visión por computador.
-    \item \textbf{Ultralytics (8.3.189):} Framework para modelos YOLO y utilidades de entrenamiento/detección. Permite entrenar, validar y desplegar modelos de detección y segmentación de objetos de forma sencilla y eficiente, ampliamente usado en visión por computador aplicada a vídeo y deporte.
+    \item \textbf{Ultralytics (8.3.189):} Framework para modelos YOLO y utilidades de entrenamiento/detección. Permite entrenar, validar y desplegar modelos de detección y segmentación de objetos de forma sencilla y eficiente, ampliamente usado en visión por computador aplicada a vídeo y deporte. Además ofrece una buena integración con herramientas muy útiles en tareas de detección de imágenes como trackers (ByteTrack y BotSort) y técnicas de slicing (SAHI).
     \item \textbf{SAHI (0.11.34):} Inferencia eficiente en imágenes grandes mediante técnicas de slicing. Divide imágenes de gran tamaño en fragmentos para realizar detección de objetos de alta resolución, útil en escenarios donde los objetos son pequeños respecto al tamaño de la imagen.
-    \item \textbf{Grounded-SAM-2:} Se ha utilizado la versión oficial del repositorio de GitHub (commit 3e1f189c7a8e6a0cc4172c4f45e0dd0496994f55), que integra los últimos avances en segmentación y grounding open-world.
-    \item \textbf{Segment Anything (SAM):} Modelo fundacional de segmentación (Meta), versión original y versión 2.1 (SAM2, hiera large)\cite{kirillov2023sam}. SAM permite segmentar cualquier objeto en una imagen sin entrenamiento específico, siendo útil para tareas de segmentación universal y análisis exploratorio de imágenes.
-    \item \textbf{GroundingDINO:} Detector open-vocabulary, modelo base oficial de Hugging Face ("grounding-dino-base")\cite{liu2023grounding}. Permite detectar objetos en imágenes a partir de descripciones textuales, facilitando la búsqueda y localización de conceptos sin necesidad de clases predefinidas.
+    \item \textbf{Grounded-SAM-2:} Se ha utilizado la versión oficial del repositorio de GitHub (commit 3e1f189c7a8e6a0cc4172c4f45e0dd0496994f55), que integra los últimos avances en segmentación y grounding open-world. Este modelo combina las capacidades de SAM2 par la segmentación con las de GroundingDINO para la detección basada en texto, permitiendo segmentar y localizar objetos en imágenes a partir de descripciones textuales.
+    \item \textbf{Segment Anything (SAM):} Modelo fundacional de segmentación, se utilizará versión 2.1 (SAM2, hiera large)\cite{kirillov2023sam}. SAM permite segmentar cualquier objeto en una imagen sin entrenamiento específico, siendo útil para tareas de segmentación universal y análisis exploratorio de imágenes.
+    \item \textbf{GroundingDINO:} Detector open-vocabulary, permite detectar objetos en imágenes a partir de descripciones textuales, facilitando la búsqueda y localización de conceptos sin necesidad de clases predefinidas.\cite{liu2023grounding} % modelo base oficial de Hugging Face ("grounding-dino-base")
 \end{itemize}
 
-Además de las librerías mencionadas, existen otras secundarias utilizadas de forma indirecta como dependencias de las anteriores.
-
+\subsection{Herramientas complementarias}
+Estas herramientas facilitan la gestión del código, la documentación y el entorno de desarrollo, mejorando la eficiencia, el control y la gestión en el proyecto.
 \begin{itemize}
-    \item \textbf{Lenguaje de programación:} Python, por su amplio ecosistema de librerías para IA y visión por computador.
-    \item \textbf{Librerías principales:} OpenCV (para procesamiento de imágenes y vídeo), TensorFlow/Keras o PyTorch (para los modelos de aprendizaje profundo), NumPy (para cálculo numérico), Matplotlib/Seaborn (para visualizaciones), Scikit-learn (para métricas de evaluación).
-    \item \textbf{Entorno de desarrollo:} Jupyter Notebooks (para experimentación), un IDE como VSCode o PyCharm (para el desarrollo del sistema).
-    \item \textbf{Computación en la nube:} Microsoft Azure, Google Cloud o AWS ofrecen planes gratuitos para fines educativos.
-    \item \textbf{Control de versiones:} GitHub para la gestión del código fuente.
-\end{itemize}
-
-El sistema estará diseñado para procesar videos grabados de partidos de fútbol sala, lo que permitirá realizar análisis posteriores al partido. Los objetivos específicos de esta tesis de máster se centran en el desarrollo de un sistema de visión artificial capaz de detectar y analizar automáticamente situaciones específicas del juego en partidos de fútbol sala en diferido. Estas situaciones incluyen:
-
-\begin{itemize}
-    \item Situaciones de gol.
-    \item Saques de esquina.
-    \item Saques de banda.
-    \item Saques de portería.
-    \item Situaciones de portero-jugador.
-\end{itemize}
-
-Estas situaciones son de gran interés para los entrenadores y analistas, ya que proporcionan información valiosa sobre el rendimiento del equipo y los jugadores. Suelen ser las que se analizan con mayor detalle debido a su impacto en el desarrollo del partido y la alta frecuencia con la que ocurren.
-
-La metodología general que se seguirá para el desarrollo del sistema incluirá los siguientes pasos:
-\begin{itemize}
-    \item Recopilación y posible etiquetación de un conjunto de datos de videos de partidos de fútbol sala.
-    \item Preprocesamiento de las imágenes para detectar los límites del terreno de juego y zonas de sustitución.
-    \item Utilización de modelos de detección de objetos para identificar entidades relevantes como los jugadores, los árbitros y el balón.
-    \item Empleo de algoritmos de seguimiento de múltiples objetos para rastrear sus movimientos.
-    \item Desarrollo o adaptación de modelos específicos para detectar las situaciones de juego objetivo basados en pistas visuales y patrones temporales.
-    \item Exploración de técnicas de reconocimiento de patrones (potencialmente utilizando redes neuronales recurrentes) para identificar estrategias de juego comunes.
-    \item Evaluación del rendimiento del sistema desarrollado utilizando métricas apropiadas y retroalimentación de expertos.
+    \item \textbf{GitHub:} Control de versiones en el desarrollo del código fuente. Permite gestionar el historial de cambios y facilita la colaboración con otros desarrolladores de cara a futuras ampliaciones del proyecto.
+    \item \textbf{Visual Studio Code:} Entorno de desarrollo integrado (IDE) para escribir y depurar código. Cuenta con un amplio catálogo de extensiones que facilitan el trabajo con Python, Jupyter Notebooks y control de versiones con Git.
+    \item \textbf{LaTeX:} Herramienta para la redacción de documentos técnicos y académicos.
+    \item \textbf{Jupyter Notebooks:} Entorno interactivo para combinar código Python, visualizaciones y texto, facilitando la experimentación y el desarrollo iterativo. Tiene amplia integración con entornos en la nube como Google Colab y Runpod.
+    \item \textbf{Draw.io:} Herramienta para la creación de diagramas y esquemas, útil para planificar la arquitectura del sistema y documentar procesos. Tiene una buena integración con Visual Studio Code.
 \end{itemize}
 
 \chapter{Identificación de requisitos}
+\label{chap:identificacion_de_requisitos}
 % En este capítulo se debe indicar el trabajo previo realizado para guiar el desarrollo del software. Esto debería incluir la identificación adecuada del problema a tratar, así como del contexto habitual de uso o funcionamiento de la aplicación. Idealmente, la identificación de requisitos se debería hacer contando con expertos en la materia a tratar.
 El desarrollo de un sistema con las carácterísticas descritas hasta el momento requiere una identificación precisa de los requisitos que debe satisfacer la solución propuesta. Estos requisitos surgen tanto de las limitaciones observadas en los métodos tradicionales de análisis como de las necesidades específicas del fútbol sala y de los objetivos planteados en este trabajo.
 
 
 \section{Implicación de expertos}
+\label{sec:implicacion_de_expertos}
 
 Para la validación y ajuste de los requisitos, se prevé la consulta y colaboración con expertos en la materia, que aportarán su punto de vista para priorizar funcionalidades y evaluar la utilidad real del sistema desarrollado. En concreto, se contará con la colaboración de:
 
 \begin{itemize}
-    \item \textbf{Jesús Castro Castro}: durante la temporada 2024/2025, ha sido analista del ADC Lugo Sala en Segunda División y entrenador del Begonte FS en Tercera División.
-    \item \textbf{Christian Costoya Iglesias}: durante la temporada 2024/2025, ha sido entrenador del IM Galical Rábade FS, en Tercera División.
-    \item \textbf{David Pena Roibás}: durante la temporada 2024/2025, ha sido segundo entrenador y encargado de las porteras del FSF Castro, en Primera División.
+    \item \textbf{Jesús Castro Castro}: Durante la temporada 2024/2025, ha sido analista del ADC Lugo Sala en Segunda División y entrenador del Begonte FS en Tercera División.
+    \item \textbf{Christian Costoya Iglesias}: Durante la temporada 2024/2025, ha sido entrenador del IM Galical Rábade FS, en Tercera División. Ha sido jugador en Primera División.
+    \item \textbf{David Pena Roibás}: Durante la temporada 2024/2025, ha sido segundo entrenador y encargado de las porteras del FSF Castro, en Primera División Iberdrola.
 \end{itemize}
 
 Los tres pefiles cuentan con más de 20 años de experiencia en el contexto del fútbol sala, a nivel amateur como profesional, como jugadores y entrenadores. Todos han mostrado interés en la aplicación de la inteligencia artificial al análisis deportivo. Se les ha consultado en varias fases del proyecto, desde la definición de los requisitos hasta la evaluación del prototipo desarrollado. Su experiencia práctica y conocimiento profundo del deporte son fundamentales para asegurar que el sistema propuesto sea relevante y útil en un entorno real.
 
+En la sección \ref{sec:evaluacion_funcional} se detalla el proceso de evaluación del sistema teniendo en cuenta el punto de vista de estos expertos.
+
 \section{Necesidades a cubrir}
+\label{sec:necesidades_a_cubrir}
 
 Esta sección recoge las necesidades generales detectadas en el análisis del problema y el estado del arte. Son los retos y carencias que el sistema debe abordar para aportar valor real a los usuarios finales.
 
@@ -518,6 +545,7 @@ Tras el análisis del estado del arte y de la problemática expuesta, se identif
 \end{itemize}
 
 \section{Requisitos funcionales}
+\label{sec:requisitos_funcionales}
 
 En este apartado se enumeran las funcionalidades concretas que el sistema debe ofrecer para cumplir con las necesidades identificadas. Son los requisitos que definen lo que el sistema debe ser capaz de hacer desde el punto de vista del usuario.
 
@@ -531,6 +559,7 @@ A partir de las necesidades anteriores, se establecen los siguientes requisitos 
 \end{itemize}
 
 \section{Requisitos no funcionales}
+\label{sec:requisitos_no_funcionales}
 
 Aquí se detallan las condiciones de calidad, usabilidad y restricciones técnicas que debe cumplir el sistema, más allá de sus funciones principales. Incluyen aspectos como facilidad de uso, rendimiento y compatibilidad, son más abstractos que los funcionales.
 
@@ -542,22 +571,95 @@ Aquí se detallan las condiciones de calidad, usabilidad y restricciones técnic
     \item[\textbf{RNF5}:] El tiempo de procesamiento debe ser razonable para permitir el análisis en diferido sin esperas excesivas. Está pensado como una tarea desatendida, por lo que el máximo tiempo de espera aceptable será de alrededor de 10 horas para un vídeo de 90 minutos.
 \end{itemize}
 
-\chapter{Descripción de la herramienta software desarrollada}
+\chapter{Descripción de la Herramienta Software Desarrollada}
+\label{chap:descripcion_de_la_herramienta_software_desarrollada}
 % En el caso de desarrollos de software, deberían aportarse detalles del proceso de desarrollo, incluyendo las fases e hitos del proceso. También deben presentarse diagramas explicativos de la arquitectura o funcionamiento, así como capturas de pantalla que permitan al lector entender el funcionamiento del programa.
+En este capítulo se describirá en detalle la herramienta software desarrollada para el análisis automático de partidos de fútbol sala. Se explicarán las fases del proceso de desarrollo, la arquitectura del sistema, la implementación técnica, la interfaz de usuario y las limitaciones conocidas.
 
-% Google colab
+\section{Arquitectura del sistema}
+\label{sec:arquitectura_del_sistema}
+% Aquí se describirá la arquitectura general del sistema desarrollado, incluyendo diagramas que ilustren la estructura y el flujo de datos entre los diferentes módulos. Se explicarán las decisiones de diseño tomadas para garantizar la modularidad, escalabilidad y mantenibilidad del sistema.
+Esta sección desglosa el sistema en componentes para obtener una visión general y clara de su estructura y funcionamiento.
 
-%25K imgs
+\subsection{Arquitectura en la nube}
+\label{subsec:arquitectura_en_la_nube}
+Para el entrenamiento de modelos y la ejecución de tareas intensivas en recursos, se ha optado por utilizar una arquitectura basada en la nube. Esta arquitectura permite aprovechar la potencia de cómputo de GPUs avanzadas sin las limitaciones del hardware local. Como se ha comentado en el apartado \ref{subseccion:computacion_nube}, se ha optado por utilizar Runpod como plataforma principal, debido a su flexibilidad, coste y facilidad de uso y Google Colab para ejecuciones puntuales en una GPU medianamente potente como la NVIDIA Tesla T4. La arquitectura en la nube se divide en dos instancias principales:
+% #TODO añadir diagrama
+En la imagen anterior se observa que el entorno runpod se compone de una instancia con una GPU potente (NVIDIA RTX 5090) y un volumen de almacenamiento persistente de 200GB para almacenar y manipular el conjunto de datos de partida y los modelos entrenados con sus respectivos checkpoints. La instancia se configura con un entorno basado en Jupyter Notebooks, que facilita la experimentación y el desarrollo iterativo de modelos de aprendizaje profundo. Para la transferencia de datos entre el entorno local y la nube, se utiliza la API de S3 de AWS, que permite mover grandes volúmenes de datos de manera eficiente y segura. Dentro de la instancia se ejecuta Grounding-SAM-2 que será el encargado de generar un dataset de segmentación en formato YOLO Ultralytics a partir de los frames almacenados en el volumen persistente. Este dataset anotado se utilizará para entrenar y exportar el modelo final dentro del mismo entorno.
 
+Por otra parte, la instancia de Google Colab se utiliza para realizar experimentos ocasionales que no requieren una GPU tan potente como la RTX 5090. En este caso, se emplea una GPU NVIDIA Tesla T4, que ofrece un rendimiento adecuado para tareas de inferencia y evaluación con modelos preentrenados a medio camino entre los recursos locales y los recursos alquilados en Runpod. Esta instancia también se configura con un entorno basado en Jupyter Notebooks, lo que facilita la integración con el entorno de Runpod y permite compartir código y resultados entre ambas plataformas. Google Colab ofrece integración con Google Drive por lo que se podrá utilizar de forma análoga al volumen persistente de Runpod para almacenar y manipular datos y modelos, aunque con mayores limitaciones.
 
+La principal diferencia entre ambos entornos es el coste y los recursos disponibles. Runpod permite alquilar GPUs de gama alta sin interrupciones a un coste razonable, lo que es ideal para entrenamientos largos y tareas intensivas en recursos. Por otro lado, Google Colab ofrece una opción gratuita con ciertas limitaciones en cuanto a tiempo de uso y recursos disponibles.
+
+\subsection{Arquitectura de la aplicación}
+\label{subsec:arquitectura_de_la_aplicacion_final}
+Analizando el desarrollo en Python, se ha optado por una arquitectura modular que divide el sistema en componentes independientes pero interconectados. Esta modularidad facilita la mantenibilidad, escalabilidad y reutilización del código. La arquitectura general del sistema se compone de los siguientes módulos principales:
+\begin{itemize}
+    \item \textbf{Módulo principal:} Típicamente \textit{main}, encargada de iniciar la aplicación y todos los módulos necesarios, es el punto de entrada del sistema.
+    \item \textbf{Módulo HMI (Human-Machine Interface):} Gestiona la interfaz gráfica del usuario, permitiendo la interacción con el sistema, la carga de vídeos y la visualización de resultados. Se basa en la librería PyQt5.
+    \item \textbf{Módulo de IA:} Se encarga de iniciar la inferencia para la detección y segmentación mediante la librería Ultralytics, además de gestionar el seguimiento de objetos co el tracker basado en ByteTrack. Se comunica con el módulo HMI para recibir el vídeo a procesar y devolver los resultados.
+    \item \textbf{Módulo de procesamiento de vídeo:} Utiliza OpenCV para recorrer el vídeo bajo un stride o salto de frames configurable, devolviendo los resultados al módulo de IA para su análisis.
+    \item \textbf{Módulo de lógica de decisiones:} Implementa las reglas y heurísticas necesarias para identificar eventos clave del juego (goles, saques de esquina, etc.) basándose en los datos proporcionados por el módulo de IA. Debe trabajar en paralelo con el módulo de IA para procesar los datos de forma asíncrona. Devuelve los resultados al módulo HMI a través del módulo IA.
+\end{itemize}
+
+En el siguiente diagrama podemos ver las interacciones entre los diferentes módulos del sistema y cómo fluyen los datos entre ellos:
+% #TODO añadir diagrama
+
+\section{Implementación}
+\label{sec:implementacion}
+% Aquí se describirá la implementación concreta del sistema, incluyendo detalles técnicos sobre los algoritmos y modelos utilizados para la detección y seguimiento de objetos, así como para la extracción de estadísticas. Se explicarán las decisiones de diseño tomadas durante el desarrollo y cómo se integraron los diferentes módulos del sistema.
+
+\section{Interfaz de usuario}
+\label{sec:interfaz_de_usuario}
+% Aquí se describirá la interfaz gráfica del sistema, incluyendo capturas de pantalla y explicaciones de las diferentes funcionalidades disponibles para el usuario. Se detallará cómo se interactúa con el sistema, desde la carga de vídeos hasta la visualización de resultados y estadísticas.
+
+\section{Limitaciones conocidas}
+\label{sec:limitaciones_conocidas}
+% Aquí se discutirán las limitaciones actuales del sistema desarrollado, incluyendo aspectos técnicos, de rendimiento y de usabilidad. Se identificarán las áreas donde el sistema no cumple completamente con los requisitos planteados y se explicarán las razones detrás de estas limitaciones.
 
 
 \chapter{Evaluación}
+\label{chap:evaluacion}
 % La evaluación debería cubrir por lo menos una mínima evaluación de la usabilidad de la herramienta, así como de su aplicabilidad para resolver el problema propuesto. Estas evaluaciones suelen realizarse con usuarios expertos.
+\section{Evaluación técnica}
+\label{sec:evaluacion_tecnica}
+% En esta sección se presentarán los resultados de las pruebas técnicas realizadas para evaluar el rendimiento del sistema en términos de precisión, velocidad y robustez. Se describirán los datasets utilizados para la evaluación, las métricas empleadas y los resultados obtenidos en diferentes escenarios de prueba.
+\section{Evaluación funcional}
+\label{sec:evaluacion_funcional}
+% Aquí se detallarán los resultados de las pruebas funcionales realizadas con usuarios finales, como entrenadores y analistas de fútbol sala. Se incluirán sus opiniones sobre la usabilidad del sistema, la utilidad de las estadísticas generadas y las visualizaciones proporcionadas. También se discutirán las mejoras sugeridas por los usuarios y cómo estas podrían integrarse en futuras versiones del sistema.
+
+% A idea da aplicación é unha maneira sinxela de e automatizar os cortes dos partidos. Ves no vídeo que che pasei simplemente habería que elexir un vídeo, esperar a que se procese e visualizar os resultados. Detecta SE, SB, SP, goles e situacións de porteiro xogador (PX) con 30 segundos antes e despois de cada evento (o PX tómao como un intervalo variable de tempo, o resto son clips dun minuto, esto deberías ser configurable pero non o é). Permite gardar cada clip das situacións detectadas.
+
+% A idea é que se garden os resultados de maneira transparente ao usuario para que non se teña que procesar o mesmo vídeo dúas veces se se queren volver a visualizar os resultados.
+
+% Problemas? Para darche contexto técnico, o hardware que fai falta para que estos se execute nun tempo decente. No meu PC (2015), tarda como 8-9h en procesar un vídeo de 2 minutos, é o normal cando tes que aplicar técnicas de IA a un vídeo tan longo cun equipo convencional. A clave é buscar un equilibrio entre calidade de resultados e tempo de procesamento. Por exemplo, se procesamos a 10fps en lugar de 30, o tempo redúcese /3 pero a perdemos o triple de información, esto pode dar lugar a erros de detección e non acadar os resultados esperados. Hai solución, pero non é gratis... Probei a executar o 'core' da aplicación na nube nun entorno cunha GPU que vale sobre 1200€ nova e 700€ reacondicionada (este elemento é a clave para executar modelos IA nun tempo decente). A diferencia é abismal, coa mesma configuración que usei no meu PC, baixa de 8-9h a 2:45. Aínda así, esto está tomado como unha tarefa desatendida, por exemplo, deixalo executándose pola noite; entón, podemos aproveitar esas 6h que temos de marxe para aumentar a calidade dos resultados e minimizar erros. Noutras palabras, un equipo debería facer un desembolso de entre 1000 e 2000€ para implementar este sistema ou alquilar hardware, esto pode ir ben para clubes de certo nivel que estén dispostos a asumir este gasto. Por este motivo non conseguín unha app funcional, senon máis ben un prototipo conceptual, por eso non che podo compartir nada que sexa útil para ti. Básicamente, o vídeo é cine jajaja
+
+% Deixándome de rollos técnicos, paso a comentarche ideas que non están implementadas pero si me gustaría incluir nalgún futuro (algunhas delas intenteino pero quedóuseme fóra de alcance). Déixoche sobre as que comentar por se non che ocurre ningunha:
+% - Vista cenital: Esta quedeime a medias, pero parecíame interesante sobre todo para enviar o vídeo aos xogadores ou facer o análisis desde un punto de vista máis táctico. A idea sería ofrecer a posibilidade de exportar os clips vistos desde arriba como se fose o mapa do FIFA.
+% - Recompilación de estatísticas: disparos, pases posesión, mapas de calor, gráficos de barras.
+% - O que si que é prácticamente imposible para o enfoque que tomei é identificar a cada un dos xogadores, eso xa está forísima de alcance deste traballo. Pero sería brutal.
+% - Está entrenado con vídeos de tiivii, polo que, a priori, non ten soporte para vídeos con cámara fixa. Non se comporta mal pero habería que refinalo.
+% - Gustaríame ter soporte para anotacións, manexar recortes, etc. Pero eso tb para futuras versións.
+
+% E remato con algunhas preguntas para que contestes e ter un concepto claro da túa opinión:
+% - Como describes facilidades que aporta no teu traballo? Canto tempo leva este traballo habitualmente?
+% - Que importancia lle dás ao tempo de procesamento e ao dilema calidade vs tempo?
+% - Consideras que esta automatización pode substituir 100% á revisión manual? Ou cres que sempre será necesario un repaso humano?
+
+% - Cres que a solución ten cabida no fs amateur? E no profesional?
+% - Como valoras o custo estimado da instalación? (1000-2000€) Que tipo de equipos cres que poderían asumir este gasto?
+% - Como valorarías o modelo por suscripción mensual usando GPUs na nube? Mellor que un pago único?
+
+% - Que funcionalidades engadirías en futuras versións si ou si? (Podes repetir as de arriba)
+% - Como valorarías a facilidade de uso da aplicación? Que mellorarías?
+
 
 \chapter{Conclusiones y Trabajo Futuro}
+\label{chap:conclusiones_y_trabajo_futuro}
 \section{Conclusiones}
+\label{sec:conclusiones}
 \section{Líneas de trabajo futuras}
+\label{sec:lineas_de_trabajo_futuras}
 
 \bibliographystyle{apacite}
 \bibliography{bibliografia}
