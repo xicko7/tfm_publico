@@ -1,0 +1,93 @@
+<mxfile host="65bd71144e">
+    <diagram id="MjJtcejsavJ8a2aXtWbH" name="Página-1">
+        <mxGraphModel dx="947" dy="914" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="119" style="edgeStyle=none;html=1;startArrow=classic;startFill=1;" edge="1" parent="1" source="108" target="109">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="108" value="Módulo IA" style="whiteSpace=wrap;html=1;fillColor=#1ba1e2;strokeColor=#006EAF;fontColor=#ffffff;" vertex="1" parent="1">
+                    <mxGeometry x="173" y="337" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="109" value="Módulo LD" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="173" y="475" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="116" style="edgeStyle=none;html=1;rounded=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;startArrow=classic;startFill=1;endArrow=classic;" edge="1" parent="1" source="110" target="108">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="118" style="edgeStyle=none;html=1;rounded=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;startArrow=classic;startFill=1;endArrow=classic;" edge="1" parent="1" source="110" target="111">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="121" style="edgeStyle=none;html=1;" edge="1" parent="1" source="110" target="120">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="110" value="Módulo HMI" style="whiteSpace=wrap;html=1;fillColor=#f0a30a;strokeColor=#BD7000;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="355" y="337" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="111" value="Módulo Vídeo" style="whiteSpace=wrap;html=1;fillColor=#a0522d;strokeColor=#6D1F00;fontColor=#ffffff;" vertex="1" parent="1">
+                    <mxGeometry x="557" y="337" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="113" style="edgeStyle=none;html=1;" edge="1" parent="1" source="112" target="110">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="112" value="Módulo Principal" style="whiteSpace=wrap;html=1;fillColor=#6a00ff;fontColor=#ffffff;strokeColor=#3700CC;" vertex="1" parent="1">
+                    <mxGeometry x="324" y="190" width="181" height="91" as="geometry"/>
+                </mxCell>
+                <mxCell id="115" style="edgeStyle=none;html=1;" edge="1" parent="1" source="114" target="112">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="114" value="Configuración" style="whiteSpace=wrap;html=1;dashed=1;" vertex="1" parent="1">
+                    <mxGeometry x="354" y="81" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="120" value="VLC" style="whiteSpace=wrap;html=1;dashed=1;" vertex="1" parent="1">
+                    <mxGeometry x="355" y="480" width="120" height="60" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="OOc5mOGHHqcJChELcAKj" name="Página-2">
+        <mxGraphModel dx="947" dy="914" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="Bw-e6dymV3YE2l_NC7Pg-4" value="Runpod" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;labelPosition=center;verticalLabelPosition=top;align=center;verticalAlign=bottom;spacing=-79;fontSize=17;fontStyle=1;fillColor=#6a00ff;fontColor=#ffffff;strokeColor=#3700CC;" vertex="1" parent="1">
+                    <mxGeometry x="30" y="30" width="630" height="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="Bw-e6dymV3YE2l_NC7Pg-2" value="S3&lt;div&gt;volume&lt;/div&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="1">
+                    <mxGeometry x="270" y="200" width="60" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="Bw-e6dymV3YE2l_NC7Pg-5" value="Jupyter" style="whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                    <mxGeometry x="150" y="130" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="Bw-e6dymV3YE2l_NC7Pg-7" value="Grounded-SAM-2" style="whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                    <mxGeometry x="293.5" y="130" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="Bw-e6dymV3YE2l_NC7Pg-8" value="Ultralytics" style="whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                    <mxGeometry x="440" y="130" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="Bw-e6dymV3YE2l_NC7Pg-11" value="NVIDIA RTX 5090" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                    <mxGeometry x="380" y="200" width="140" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="Bw-e6dymV3YE2l_NC7Pg-23" value="" style="group" vertex="1" connectable="0" parent="1">
+                    <mxGeometry x="30" y="320" width="630" height="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="Bw-e6dymV3YE2l_NC7Pg-17" value="Google Colab" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;labelPosition=center;verticalLabelPosition=top;align=center;verticalAlign=bottom;spacing=-79;fontSize=17;fontStyle=1;fillColor=#76608a;fontColor=#ffffff;strokeColor=#432D57;" vertex="1" parent="Bw-e6dymV3YE2l_NC7Pg-23">
+                    <mxGeometry width="630" height="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="Bw-e6dymV3YE2l_NC7Pg-18" value="Google&lt;div&gt;Drive&lt;/div&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="Bw-e6dymV3YE2l_NC7Pg-23">
+                    <mxGeometry x="300" y="90" width="60" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="Bw-e6dymV3YE2l_NC7Pg-19" value="Jupyter" style="whiteSpace=wrap;html=1;" vertex="1" parent="Bw-e6dymV3YE2l_NC7Pg-23">
+                    <mxGeometry x="130" y="100" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="Bw-e6dymV3YE2l_NC7Pg-21" value="Ultralytics" style="whiteSpace=wrap;html=1;" vertex="1" parent="Bw-e6dymV3YE2l_NC7Pg-23">
+                    <mxGeometry x="410" y="100" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="Bw-e6dymV3YE2l_NC7Pg-22" value="NVIDIA T4" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="Bw-e6dymV3YE2l_NC7Pg-23">
+                    <mxGeometry x="260" y="180" width="140" height="80" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

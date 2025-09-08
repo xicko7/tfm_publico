@@ -1,0 +1,11 @@
+# YOLO dataset config
+path: /workspace/dataset # raiz del dataset
+train: ./images/train
+val: ./images/val
+
+# Classes
+names:
+  0: sportsball
+  1: goal
+  2: player
+  3: futsalcourt
