@@ -1,6 +1,7 @@
 \documentclass[11pt,a4paper,spanish]{book}
 \usepackage{estilo_unir-1}
 
+\usepackage{graphicx}
 \usepackage{listings}
 
 \definecolor{mGreen}{rgb}{0,0.6,0}
@@ -10,7 +11,7 @@
 
 \lstdefinestyle{python}{
     language=Python,
-    basicstyle=\ttfamily\small,
+    basicstyle=\ttfamily\small\linespread{1},
     commentstyle=\color{gray},
     keywordstyle=\color{blue},
     stringstyle=\color{red}
@@ -39,7 +40,7 @@
 }
 
 \lstdefinestyle{yaml}{
-    basicstyle=\color{blue}\footnotesize,
+    basicstyle=\scriptsize\linespread{0.9}\selectfont\color{blue},
     rulecolor=\color{black},
     string=[s]{'}{'},
     stringstyle=\color{blue},
@@ -64,7 +65,6 @@
 }
 
 \usepackage[T1]{fontenc}     % Better font encoding for accented characters
-\usepackage{listings}
 \usepackage{xcolor}          % Optional: for syntax highlighting
 
 \lstset{
@@ -754,11 +754,11 @@ Este script ha tardado un total de 13h en generar las etiquetas para el dataset 
 
 Revisando el fichero \texttt{data.yaml} (ver Código \ref{lst:yolo_data_yaml}) podemos ver que las clases utilizadas son \texttt{sportsball}, \texttt{goal}, \texttt{player} y \texttt{futsalcourt}, con las que se pretende identificar y segmentar respectivamente el balón, las porterías, los jugadores y la pista de fútbol sala. Se ha valorado la opción de descartar la detección de la pista y las porterías, pero se ha decidido mantenerlas para facilitar la identificación de eventos clave en la lógica de decisiones.
 
-Para el entrenamiento, se ha utilizado transfer learning partiendo de todos los tamaños de modelo YOLOv11 de segmentación preentrenados en COCO disponibles en la librería Ultralytics (nano, small, medium, large y xlarge) para evaluar su rendimiento en el conjunto de datos específico de fútbol sala. Se ha optado por esta estrategia debido a la limitada cantidad de datos disponibles para el entrenamiento desde cero y a la eficacia demostrada de los modelos preentrenados en tareas similares. Se utiliza YOLOv11 debido a su equilibrio entre precisión y velocidad, siendo adecuado para aplicaciones en tiempo real y análisis de vídeo, esta versión muestra mejores resultados que versiones anteriores como YOLOv5 o YOLOv8 en términos de precisión y velocidad de inferencia.
-
+Para el entrenamiento, se ha utilizado transfer learning partiendo de todos los tamaños de modelo YOLOv11 de segmentación preentrenados en COCO disponibles en la librería Ultralytics (nano, small, medium, large y xlarge) para evaluar su rendimiento en el conjunto de datos específico de fútbol sala. La técnica de transfer learning permite reutilizar el conocimiento adquirido por estos modelos especialmente en las primeras capas, que son las que extraen características más generales de las imágenes, estos modelos serán de gran utilidad sabiendo que los modelos preentrenados en COCO son capaces de reconocer ya personas genéricas (clase 0) y balones (clase 32).
+Se ha optado por esta estrategia debido a la limitada cantidad de datos disponibles para el entrenamiento desde cero y a la eficacia demostrada de los modelos preentrenados en tareas similares. Se utiliza YOLOv11 debido a su equilibrio entre precisión y velocidad, siendo adecuado para aplicaciones en tiempo real y análisis de vídeo, esta versión muestra mejores resultados que versiones anteriores como YOLOv5 o YOLOv8 en términos de precisión y velocidad de inferencia.
 \cite{https://docs.ultralytics.com/es/models/yolo11/}
 
-Se han analizado las métricas de entrenamiento (pérdida, precisión, recall y mAP en bounding boxes y en máscaras) para cada tamaño de modelo, así como su tiempo de inferencia en la GPU RTX 5090 y en CPU. Los parámetros del modelo se han cambiado variando el tamaño de imagen, lote, checkpoint, número de épocas, tasa de aprendizaje, todo ello para reducir el sobreajuste y reducir el tiempo de convergencia. El entrenamiento se ha realizado utilizando la librería Ultralytics, que ofrece una interfaz sencilla para entrenar modelos YOLOv11 con soporte para GPUs y CPUs. Puede verse un ejemplo de entrenamiento en Anexo~\ref{lst:lst_train_seg}). Tras varias ejecuciones triviales se han detectado dos hiperparámetros clave, el propio modelo preentrando y el tamaño de la imagen de entrada al modelo. Ambos hiperparámeros comprometen la precisión y el tiempo de inferencia, por lo que se ha realizado un análisis exhaustivo para encontrar el equilibrio óptimo entre ambos. Se ha probado con todos los tamaños de modelo con el tamaño de imagen de 640x640, siendo el tamaño por defecto. Para alguno de ellos (nano y large) se ha probado con tamaños mayores (1024x1024) para intentar evitar el uso de de SAHI en un futuro y reducir así el tiempo de inferencia. Los modelos evaluados han sido los siguientes:
+Se han analizado las métricas de entrenamiento (pérdida, precisión, recall y mAP en bounding boxes y en máscaras) para cada tamaño de modelo, así como su tiempo de inferencia en la GPU RTX 5090 y en CPU. Los parámetros del modelo se han cambiado variando el tamaño de imagen, lote, checkpoint, número de épocas, tasa de aprendizaje, todo ello para reducir el sobreajuste y reducir el tiempo de convergencia. El entrenamiento se ha realizado utilizando la librería Ultralytics, que ofrece una interfaz sencilla para entrenar modelos YOLOv11 con soporte para GPUs y CPUs. Puede verse un ejemplo de entrenamiento en Anexo~\ref{lst:lst_train_seg}. Tras varias ejecuciones triviales se han detectado dos hiperparámetros clave, el propio modelo preentrando y el tamaño de la imagen de entrada al modelo. Ambos hiperparámeros comprometen la precisión y el tiempo de inferencia, por lo que se ha realizado un análisis exhaustivo para encontrar el equilibrio óptimo entre ambos. Se ha probado con todos los tamaños de modelo con el tamaño de imagen de 640x640, siendo el tamaño por defecto. Para alguno de ellos (nano y large) se ha probado con tamaños mayores (1024x1024) para intentar evitar el uso de de SAHI en un futuro y reducir así el tiempo de inferencia. Los modelos evaluados han sido los siguientes:
 \begin{table}[H]
     \begin{tabularx}{\textwidth}{|X|X|X|X|}
         \hline
@@ -779,21 +779,25 @@ Se han analizado las métricas de entrenamiento (pérdida, precisión, recall y 
     \label{tab:modelos_yolov11}
 \end{table}
 
+Con la configuración utilizada, el modelo se valida en cada época generando gráficas duales de entrenamiento y validación. Para visualizar la convergencia de todos los modelos pueden consultarse las gráficas en la subsección \ref{subsec:graficas_entrenamiento_modelo_segmentacion}. En ellas se aprecian como hay modelos estables que reducen su pérdida (seg-n-1024 y seg-l-1024) y otros con un comportamiento inestable (seg-x-640) que incluso divergen haciendo que su precisión caiga a casi 0. Este comportamiento ha conseguido ser mitigado durante otros entrenamiientos ajustando la tasa de aprendizaje o learning rate.
+
+Para la exportación del modelo final se ha optado por el formato \texttt{.pt} nativo de PyTorch, que es compatible con la librería Ultralytics y permite una fácil integración en la aplicación local. Este formato facilita la carga y uso del modelo entrenado para la inferencia en tiempo real o en diferido, adaptándose a las necesidades del sistema desarrollado. Ultralytics se encarga de guardar el modelo con el mejor rendimiento en el conjunto de validación automáticamente en un fichero \texttt{best.pt} a lo largo de las épocas.
+
 \subsubsection{Evaluación del modelo de segmentación}
 \label{subsubsec:evaluacion_del_modelo_de_segmentacion}
 
-El proceso de evaluación ha consistido en utilizar la función \texttt{model.val()} de la librería Ultralytics para evaluar cada modelo entrenado en el conjunto de validación, obteniendo métricas clave como precisión, recall y mAP tanto para bounding boxes como para máscaras. En la subsección \ref{subsec:graficas_de_validacion} se encuentran todas las imágenes de las gráficas de validación generadas automáticamente por Ultralytics para cada modelo evaluado. Algunas gráficas son derivadas de métricas obtenidas durante la validación y permiten ver desde un punto de vista global una comparación entre modelos (ver subsección \ref{subsubsec:graficas_generales_validacion}). Para las gráficas individuales generadas por Ultralytics de forma detallada, ver la subsección \ref{subsubsec:graficas_individuales_validacion}.
+El proceso de evaluación ha consistido en utilizar la función \texttt{model.val()} de la librería Ultralytics para evaluar cada modelo entrenado en el conjunto de validación, obteniendo métricas clave como precisión, recall y mAP tanto para bounding boxes como para máscaras. En la subsección \ref{subsec:graficas_entrenamiento_modelo_segmentacion} se encuentran todas las imágenes de las gráficas de entrenamiento y validación generadas automáticamente por Ultralytics donde se puede observar el la evolución de las métricas a lo largo de las épocas para cada modelo.
 
 A continuación se presenta un análisis exhaustivo y metódico de los resultados obtenidos en la evaluación de distintos modelos YOLO aplicados a la detección y segmentación de objetos en el contexto de vídeo análisis de partidos de fútbol sala. El estudio se fundamenta en la interpretación de diversas gráficas que representan métricas clave de rendimiento, así como en la comparación entre modelos, tamaños de imagen y dispositivos de inferencia. El objetivo es identificar el modelo más adecuado para un sistema económicamente accesible, priorizando tanto la eficiencia computacional como la calidad de las predicciones.
 
-A partir del análisis detallado de las gráficas generales de validación (ver subsección \ref{subsubsec:graficas_generales_validacion}) y evaluación de los modelos YOLO entrenados, se puede extraer una visión integral sobre la idoneidad de cada arquitectura en el contexto específico del vídeo-análisis de fútbol sala. Las gráficas comparan métricas clave como el fitness, la precisión, el recall, el mAP y los tiempos de inferencia, tanto en CPU como en GPU, así como la eficiencia relativa en función del número de parámetros.
+A partir del análisis detallado de las gráficas generales de validación (ver subsección \ref{subsec:graficas_de_evaluacion_del_modelo_de_segmentacion}) y evaluación de los modelos YOLO entrenados, se puede extraer una visión integral sobre la idoneidad de cada arquitectura en el contexto específico del vídeo-análisis de fútbol sala. Las gráficas comparan métricas clave como el fitness, la precisión, el recall, el mAP y los tiempos de inferencia, tanto en CPU como en GPU, así como la eficiencia relativa en función del número de parámetros.
 
 Cualquier dato mencionado en el siguiente análisis puede consultarse en las gráficas generales son las siguientes:
 \begin{itemize}
     \setlength\itemsep{0.5em}
     \item La Figura~\ref{fig:inference_cpu_vs_fitness} compara el tiempo de inferencia en CPU frente al fitness de cada modelo, permitiendo evaluar la eficiencia computacional en relación con la calidad general de las predicciones.
     \item La Figura~\ref{fig:general_box_mask_general} resume las métricas generales de segmentación y detección considerando todas las clases. Se incluyen las métricas F1, precisión, recall, mAP50 y mAP50-95 tanto para bounding boxes como para máscaras.
-    \item La Figura~\ref{fig:inference_time_by_device_and_model} compara el tiempo de inferencia según el dispositivo y el modelo utilizado. Se observa la diferencia significativa entre la ejecución en CPU y GPU, destacando la aceleración que proporciona el hardware especializado.
+    \item La Figura~\ref{fig:inference_time_by_device_and_model} compara el tiempo de inferencia según el dispositivo y el modelo utilizado. Se observa la diferencia significativa entre la ejecución en CPU y GPU, destacando la aceleración que proporciona el hardware especializado. Es importante señalar que la GPU utilizada para medir la inferencia ha sido la NVIDIA RTX 5090 dado a que la evaluación se ha realizado en la nube para reducir tiempos de espera.
     \item La Figura~\ref{fig:params_vs_fitness} ilustra la relación entre el número de parámetros del modelo y su fitness. Esta gráfica es crucial para entender cómo la complejidad del modelo impacta en su rendimiento, ayudando a identificar modelos que ofrecen un buen equilibrio entre tamaño y precisión.
     \item Gráficas por clase:
           \begin{itemize}
@@ -804,15 +808,52 @@ Cualquier dato mencionado en el siguiente análisis puede consultarse en las gr�
           \end{itemize}
 \end{itemize}
 
-En primer lugar, se observa una relación inversa entre el tamaño del modelo y el tiempo de inferencia: los modelos de mayor capacidad, como seg-l-1024, alcanzan los valores más altos de fitness (0,51) y métricas de segmentación (Box-F1: 0,68; mAP50: 0,69), pero a costa de ser el más lento en lainferencia elevados (595,9 ms en CPU y 5.62ms en GPU). Por el contrario, los modelos compactos, como seg-n-640 y seg-n-1024, presentan tiempos de inferencia muy reducidos (22,98 ms y 86,85 ms respectivamente), lo que los hace especialmente atractivos para sistemas con recursos computacionales limitados o para aplicaciones que requieran procesamiento en tiempo real. Se puede observar que el tiempo de inferencia en GPU es alrededor de 100 veces menor que en CPU en la mayotía de casos.
+En primer lugar, se observa una relación inversa entre el tamaño del modelo y el tiempo de inferencia: los modelos de mayor capacidad, como seg-l-1024, alcanzan los valores más altos de fitness (0,51) y métricas de segmentación (Box-F1: 0,68; mAP50: 0,69), pero a costa de ser el más lento en lainferencia elevados (595,9 ms en CPU y 5.62ms en GPU). Por el contrario, los modelos compactos, como seg-n-640 y seg-n-1024, presentan tiempos de inferencia muy reducidos (22,98 ms y 86,85 ms respectivamente), lo que los hace especialmente atractivos para sistemas con recursos computacionales limitados o para aplicaciones que requieran procesamiento en tiempo real. Se puede observar que el tiempo de inferencia en GPU es alrededor de 100 veces menor que en CPU en la mayoría de casos.
 
 La comparación entre dispositivos revela que la aceleración por GPU permite ejecutar incluso los modelos más grandes en tiempos muy bajos (inferiores a 6 ms por imagen), pero en ausencia de GPU, la viabilidad práctica se restringe a modelos pequeños o medianos. En este sentido, seg-n-1024 destaca por ofrecer un equilibrio óptimo: su fitness es competitivo (0,41) y su tiempo de inferencia en CPU es de 86,85 ms, mientras que en GPU es inferior a 2 ms por imagen, lo que lo sitúa como una opción preferente para sistemas económicamente accesibles y escalables.
 
-Por otro lado, el análisis de las métricas por clase evidencia que la detección de objetos minoritarios o de pequeña escala, como el balón o las porterías, sigue siendo un reto transversal a todos los modelos. Las métricas de recall y mAP para estas clases son sensiblemente inferiores a las obtenidas para la clase player, lo que sugiere la necesidad de estrategias adicionales para mejorar la sensibilidad en estos casos.
+Por otro lado, el análisis de las métricas por clase evidencia que la detección de objetos minoritarios o de pequeña escala, como el balón o las porterías, sigue siendo un reto transversal a todos los modelos. Por ejemplo, para el modelo seg-l-1024, el Box-F1 para la clase player es de 0,68 y el mAP50 de 0,69, mientras que para el balón y las porterías estos valores son notablemente inferiores en todos los modelos evaluados. Esta diferencia en las métricas sugiere la necesidad de estrategias adicionales para mejorar la sensibilidad en estos casos.
 
-En este contexto, la integración de técnicas como SAHI (Slicing Aided Hyper Inference) se revela especialmente relevante. SAHI permite aplicar modelos compactos sobre imágenes de alta resolución mediante un procesamiento por ventanas, incrementando la capacidad de detección de objetos pequeños sin incurrir en los elevados costes computacionales de los modelos grandes. Esta aproximación es particularmente adecuada para el fútbol sala, donde la detección precisa y rápida de objetos pequeños y en movimiento, como el balón, es fundamental para el análisis táctico y la extracción de eventos clave.
+El análisis de los resultados muestra que los modelos entrenados con imágenes de 1024x1024 píxeles, como seg-l-1024 y seg-n-1024, alcanzan muy buenps valores para todas las métricas en general. El modelo seg-l-1024, por ejemplo, tiene un fitness de 0,51 y Box-F1 de 0,68 para. Sin embargo, estos modelos presentan tiempos de inferencia elevados en CPU (595,9 ms para seg-l-1024 y 86,9 ms para seg-n-1024), lo que puede limitar su uso en sistemas convencionales o en aplicaciones que requieran procesamiento en tiempo real.
 
-En síntesis, el análisis metódico de los resultados experimentales respalda la elección de seg-n-1024 como modelo base para el sistema desarrollado. Su excelente relación entre precisión, velocidad y coste computacional, junto con la posibilidad de potenciar su rendimiento mediante SAHI, lo consolidan como la alternativa más adecuada para un sistema de vídeo-análisis de fútbol sala orientado a la accesibilidad y la eficiencia. Se recomienda, además, continuar optimizando el dataset y los umbrales de inferencia, así como explorar técnicas de post-procesado y ensemble, para seguir mejorando la robustez y la sensibilidad del sistema ante clases minoritarias o situaciones complejas del juego.
+Por este motivo, y considerando la posibilidad de aplicar técnicas como SAHI para mejorar la detección de objetos pequeños en imágenes de alta resolución, resulta más recomendable optar por el modelo nano (seg-n-640). Este modelo, aunque tiene una precisión algo menor (fitness de 0,30 y Box-F1 de 0,63), ofrece un tiempo de inferencia muy reducido (23 ms en CPU), lo que lo hace mucho más adecuado para entornos con recursos limitados y permite aprovechar el potencial de SAHI para compensar la menor resolución. Así, \textbf{el modelo seg-n-1024 representa la mejor alternativa práctica para un sistema de vídeo-análisis de fútbol sala eficiente y accesible, equilibrando precisión y velocidad de procesamiento}.
+
+Más allá de las comparativas generales, se encuentran las gráficas de entrenamiento individuales que permiten analizar el comportamiento de cada modelo durante el proceso de aprendizaje. Estas gráficas proporcionan una visión detallada de cómo se comporta cada modelo. No serán analizadas para respetar la extensión del documento, pero pueden consultarse en el Anexo~\ref{subsubsec:graficas_individuales_validacion}. \#TODO añadir
+
+
+\subsubsection{Modelo de puntos clave}
+\label{subsubsec:modelo_de_puntos_clave}
+Los modelos de puntos clave (keypoint) permiten detectar y localizar puntos específicos en una imagen. En el marco de este proyecto, este modelo nos servirá para identificar los puntos claves de la cancha para canar consciencia situacional y poder identificar eventos clave como saques de esquina o goles. Porm motivos de alcance no se ha podido refinar este modelo de la misma manera que el modelo de segmentación, pero se ha conseguido entrenar un modelo funcional con un dataset reducido de 120 imágenes de un solo partido anotadas manualmente con ayuda de un script de anotación en Python. El proceso de generación de dataset, entrenamiento y evaluación es análogo al del modelo de segmentación, pero utilizando un modelo YOLOv11-pose nano como base del aprendizaje. Se ha decidido utilizar el tamaño de imagen 1024 para mantener la línea de trabajo iniciada con el modelo de segmentación.
+
+Se han utilizado 21 puntos clave que pueden ser consultados en el fichero de configuración del dataset en el Anexo~\ref{lst:kp_yaml}. Se ha intentado utilizar puntos obligatorios dentro de una pista reglamentaria de fútbol sala para asegurar su presencia en cualquier partido.
+
+En la sección \ref{subsubsec:graficas_modelo_puntos_clave} puede verse el resultado y el progreso del entrenamiento en Runpod con una NVIDIA RTX 5090 con los hiperparámetros del Anexo~\ref{lst:lst_train_params_keypoints}. Visualizando las métricas de precisión, recall, mAP-50 y mAP50-95 se observa que el modelo ha aprendido a detectar los puntos clave con unas métricas muy buenas, por lo que ha conseguido generalizar. Para ello, se ha probado a calcular homografías de manera automática para representar una vista cenital a partir de los puntos clave detectados en la inferencia del modelo YOLO, los resultados pueden verse como se puede ver en la Figura \ref{fig:homo_result}.
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/homo1.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/homo2.png}
+    \end{minipage}
+    \caption{Ejemplos de homografías con el modelo de puntos clave.}
+    \label{fig:homo_result}
+\end{figure}
+
+La falta de pares de puntos no colineales en la imagen provoca que la homografía falle, especialmente en el centro del campo, donde las esquinas no son visibles. Aunque se han intentado técnicas como la interpolación de homografías consideradas como válidas, ya que se trata de un análisis en diferido, a veces se obtienen resultados inesperados como el siguiente de la Figura \ref{fig:keypoints_fail}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/bad_homo.png}
+    \caption{Ejemplo de homografía fallida con el modelo de detección de puntos clave.}
+    \label{fig:keypoints_fail}
+\end{figure}
+
+Es importante destacar que el tiempo de inferencia de este modelo es 10 veces menor que el del modelo de segmentación, por lo que no se ha considerado necesario generar gráficas detalladas al ser considerado despreciable.
+
+En siguientes secciones (ver sección \ref{sec:limitaciones_conocidas}, capítulo \ref{chap:evaluacion} y sección \ref{sec:lineas_de_trabajo_futuras}), se volverá a tratar la integración de esta funcionalidad.
 
 \subsection{Implementación local}
 \label{subsec:implementacion_local}
@@ -882,7 +923,7 @@ En síntesis, el análisis metódico de los resultados experimentales respalda l
 \appendix
 \chapter{Anexos}
 
-\section{Anexo A: Código fuente relevante}
+\section{Código fuente relevante}
 \lstinputlisting[style=bash,caption={Estructura de directorios para un dataset en formato YOLO Ultralytics},label=lst:yolo_dataset_structure]{code/lst_yolo_dataset_structure.bash}
 
 \vspace{4em}
@@ -897,6 +938,9 @@ En síntesis, el análisis metódico de los resultados experimentales respalda l
 
 \vspace{4em}
 \lstinputlisting[style=python,caption={Ejemplo de entrenamiento con Ultralytics a partir de un modelo YOLO},label=lst:lst_train_seg]{code/lst_train_seg.py}
+
+\vspace{4em}
+\lstinputlisting[style=yaml,caption={Configuración de dataset de puntos clave.},label=lst:kp_yaml]{code/lst_data_keypoints.yaml}
 
 \subsection{Hiperparámetros de entrenamiento}
 
@@ -940,11 +984,107 @@ En síntesis, el análisis metódico de los resultados experimentales respalda l
     label=lst:lst_train_params_seg-x-640]
 {../train/results/seg-x-640/args.yaml}
 
+
+\vspace{4em}
+\lstinputlisting[style=yaml,
+    caption={Hiperparámetros de entrenamiento para el modelo de puntos clave.},
+    label=lst:lst_train_params_keypoints]
+{../train/results/pose/args.yaml}
+
 \section{Imágenes}
-\subsection{Gráficas de valdiación}
-\label{subsec:graficas_de_validacion}
-\subsubsection{Gráficas generales}
-\label{subsubsec:graficas_generales_validacion}
+\subsection{Gráficas de entrenamiento del modelo de segmentación}
+\label{subsec:graficas_entrenamiento_modelo_segmentacion}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{../train/plots/seg/comparativa_tiempo_por_epoca.png}
+    \caption{Comparativa de tiempo por época para los diferentes modelos.}
+    \label{fig:comparativa_tiempo_por_epoca_seg}
+\end{figure}
+
+% Matriz 2x4: train/val losses
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_train_box_loss.png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_train_seg_loss.png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_train_cls_loss.png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_train_dfl_loss.png}
+    \end{minipage}
+    \vspace{0.5em}
+    \\
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_val_box_loss.png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_val_seg_loss.png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_val_cls_loss.png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_val_dfl_loss.png}
+    \end{minipage}
+    \caption{Comparativa de pérdidas (losses) de entrenamiento (arriba) y validación (abajo) para los diferentes modelos.}
+    \label{fig:comparativa_losses_seg}
+\end{figure}
+
+% Matriz 2x4: metrics B / metrics M
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_precision(B).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_recall(B).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_mAP50-95(B).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_mAP50(B).png}
+    \end{minipage}
+    \vspace{0.5em}
+    \\
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_precision(M).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_recall(M).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_mAP50(M).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_mAP50-95(M).png}
+    \end{minipage}
+    \caption{Comparativa de métricas de precisión, recall y mAP para bounding boxes (B, arriba) y máscaras (M, abajo) en los diferentes modelos.}
+    \label{fig:comparativa_metrics_seg}
+\end{figure}
+
+\subsection{Gráficas de evaluación del modelo de segmentación}
+\label{subsec:graficas_de_evaluacion_del_modelo_de_segmentacion}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\linewidth]{../val/analysis/inference_cpu_vs_fitness.png}
@@ -994,7 +1134,64 @@ En síntesis, el análisis metódico de los resultados experimentales respalda l
     \label{fig:class_box_mask_court}
 \end{figure}
 
-\subsubsection{Gráficas individuales}
-\label{subsubsec:graficas_individuales_validacion}
+\subsection{Gráficas del modelo de puntos clave}
+\label{subsubsec:graficas_modelo_puntos_clave}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{../train/plots/pose/tiempo_por_epoca.png}
+    \caption{Tiempo por época para el modelo de puntos clave.}
+    \label{fig:pose_tiempo_por_epoca}
+\end{figure}
 
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/train_dfl_loss.png}
+    \end{minipage}
+    \begin{minipage}{0.4\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/val_dfl_loss.png}
+    \end{minipage}
+    \\
+    \vspace{0.5em}
+    \begin{minipage}{0.4\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/losses_train_val.png}
+    \end{minipage}
+    \begin{minipage}{0.4\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/precision_recall.png}
+    \end{minipage}
+    \caption{Pérdidas de entrenamiento y validación, y precisión/recall para el modelo de puntos clave.}
+    \label{fig:pose_losses_metrics}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/metrics_precision(B).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/metrics_recall(B).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/metrics_mAP50(B).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/metrics_mAP50-95(B).png}
+    \end{minipage}
+    \caption{Métricas de precisión, recall y mAP para bounding boxes del modelo de puntos clave.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../train/results/pose/results.png}
+    \caption{Resultados del modelo de puntos clave (keypoint) entrenado con YOLOv11 pose tamaño nano.}
+    \label{fig:keypoints_results}
+\end{figure}
 \end{document}

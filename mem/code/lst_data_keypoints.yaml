@@ -1,0 +1,28 @@
+path: /workspace/keypoints_dataset/
+train: train/images
+val: val/images
+kpt_shape: [21, 3]
+names: 
+  0: 'court'
+
+# KEYPOINTS:
+#     'left_far_area',
+#     'left_far_post',
+#     'left_near_post',
+#     'left_near_area',
+#     'left_near_corner',
+#     'left_penalty',
+#     'left_double_penalty',
+#     'far_mid',
+#     'far_circle',
+#     'mid',
+#     'near_circle',
+#     'near_mid',
+#     'right_far_corner',
+#     'right_far_area',
+#     'right_far_post',
+#     'right_near_post',
+#     'right_near_area',
+#     'right_near_corner',
+#     'right_penalty',
+#     'right_double_penalty',
