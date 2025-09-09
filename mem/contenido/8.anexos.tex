@@ -1,0 +1,273 @@
+\chapter{Anexos}
+
+\section{Código fuente relevante}
+\lstinputlisting[style=bash,caption={Estructura de directorios para un dataset en formato YOLO Ultralytics},label=lst:yolo_dataset_structure]{code/lst_yolo_dataset_structure.bash}
+
+\vspace{4em}
+\lstinputlisting[style=yaml,caption={Ejemplo de archivo data.yaml para un dataset en formato YOLO Ultralytics},label=lst:yolo_data_yaml]{code/lst_yolo_data_yaml.yaml}
+
+
+\vspace{4em}
+\lstinputlisting[style=bash,caption={Script para instalar las dependencias en un pod basado en pytorch 2.8},label=lst:install_script]{code/lst_install_script.bash}
+
+\vspace{4em}
+\lstinputlisting[style=python,caption={Código ejecutado para autoetiquetar el dataset},label=lst:auto_label_script]{code/lst_auto_label_script.py}
+
+\vspace{4em}
+\lstinputlisting[style=python,caption={Ejemplo de entrenamiento con Ultralytics a partir de un modelo YOLO},label=lst:lst_train_seg]{code/lst_train_seg.py}
+
+\vspace{4em}
+\lstinputlisting[style=yaml,caption={Configuración de dataset de puntos clave.},label=lst:kp_yaml]{code/lst_data_keypoints.yaml}
+
+\subsection{Hiperparámetros de entrenamiento}
+
+\lstinputlisting[style=yaml,
+    caption={Hiperparámetros de entrenamiento para el modelo seg-n-640},
+    label=lst:lst_train_params_seg-n-640]
+{../train/results/seg-n-640/args.yaml}
+
+\lstinputlisting[style=yaml,
+    caption={Hiperparámetros de entrenamiento para el modelo seg-n-1024},
+    label=lst:lst_train_params_seg-n-1024]
+{../train/results/seg-n-1024/args.yaml}
+
+\lstinputlisting[style=yaml,
+    caption={Hiperparámetros de entrenamiento para el modelo seg-s-640},
+    label=lst:lst_train_params_seg-s-640]
+{../train/results/seg-s-640/args.yaml}
+
+\lstinputlisting[style=yaml,
+    caption={Hiperparámetros de entrenamiento para el modelo seg-l-640},
+    label=lst:lst_train_params_seg-l-640]
+{../train/results/seg-l-640/args.yaml}
+
+\lstinputlisting[style=yaml,
+    caption={Hiperparámetros de entrenamiento para el modelo seg-m-640},
+    label=lst:lst_train_params_seg-m-640]
+{../train/results/seg-m-640/args.yaml}
+
+\lstinputlisting[style=yaml,
+    caption={Hiperparámetros de entrenamiento para el modelo seg-l-640},
+    label=lst:lst_train_params_seg-l-640]
+{../train/results/seg-l-640/args.yaml}
+
+\lstinputlisting[style=yaml,
+    caption={Hiperparámetros de entrenamiento para el modelo seg-l-1024},
+    label=lst:lst_train_params_seg-l-1024]
+{../train/results/seg-l-1024/args.yaml}
+
+\lstinputlisting[style=yaml,
+    caption={Hiperparámetros de entrenamiento para el modelo seg-x-640},
+    label=lst:lst_train_params_seg-x-640]
+{../train/results/seg-x-640/args.yaml}
+
+
+\vspace{4em}
+\lstinputlisting[style=yaml,
+    caption={Hiperparámetros de entrenamiento para el modelo de puntos clave.},
+    label=lst:lst_train_params_keypoints]
+{../train/results/pose/args.yaml}
+
+\section{Imágenes}
+\subsection{Gráficas de entrenamiento del modelo de segmentación}
+\label{ann:graficas_entrenamiento_modelo_segmentacion}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{../train/plots/seg/comparativa_tiempo_por_epoca.png}
+    \caption{Comparativa de tiempo por época para los diferentes modelos.}
+    \label{fig:comparativa_tiempo_por_epoca_seg}
+\end{figure}
+
+% Matriz 2x4: train/val losses
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_train_box_loss.png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_train_seg_loss.png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_train_cls_loss.png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_train_dfl_loss.png}
+    \end{minipage}
+    \vspace{0.5em}
+    \\
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_val_box_loss.png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_val_seg_loss.png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_val_cls_loss.png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_val_dfl_loss.png}
+    \end{minipage}
+    \caption{Comparativa de pérdidas (losses) de entrenamiento (arriba) y validación (abajo) para los diferentes modelos.}
+    \label{fig:comparativa_losses_seg}
+\end{figure}
+
+% Matriz 2x4: metrics B / metrics M
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_precision(B).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_recall(B).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_mAP50-95(B).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_mAP50(B).png}
+    \end{minipage}
+    \vspace{0.5em}
+    \\
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_precision(M).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_recall(M).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_mAP50(M).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/seg/comparativa_metrics_mAP50-95(M).png}
+    \end{minipage}
+    \caption{Comparativa de métricas de precisión, recall y mAP para bounding boxes (B, arriba) y máscaras (M, abajo) en los diferentes modelos.}
+    \label{fig:comparativa_metrics_seg}
+\end{figure}
+
+\subsection{Gráficas de evaluación del modelo de segmentación}
+\label{ann:graficas_de_evaluacion_del_modelo_de_segmentacion}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{../val/analysis/inference_cpu_vs_fitness.png}
+    \caption{Comparativa de tiempo de inferencia en CPU frente a fitness del modelo.}
+    \label{fig:inference_cpu_vs_fitness}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{../val/analysis/general_box_mask_general.png}
+    \caption{Métricas generales de segmentación y detección para todas las clases.}
+    \label{fig:general_box_mask_general}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{../val/analysis/inference_time_by_device_and_model.png}
+    \caption{Comparativa de tiempo de inferencia por dispositivo y modelo.}
+    \label{fig:inference_time_by_device_and_model}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{../val/analysis/params_vs_fitness.png}
+    \caption{Relación entre número de parámetros del modelo y fitness.}
+    \label{fig:params_vs_fitness}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{../val/analysis/class_box_mask_ball.png}
+    \caption{Métricas de segmentación y detección para la clase balón (ball).}
+    \label{fig:class_box_mask_ball}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{../val/analysis/class_box_mask_goal.png}
+    \caption{Métricas de segmentación y detección para la clase portería (goal).}
+    \label{fig:class_box_mask_goal}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{../val/analysis/class_box_mask_player.png}
+    \caption{Métricas de segmentación y detección para la clase jugador (player).}
+    \label{fig:class_box_mask_player}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{../val/analysis/class_box_mask_court.png}
+    \caption{Métricas de segmentación y detección para la clase pista (court).}
+    \label{fig:class_box_mask_court}
+\end{figure}
+
+\subsection{Gráficas del modelo de puntos clave}
+\label{ann:graficas_modelo_puntos_clave}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{../train/plots/pose/tiempo_por_epoca.png}
+    \caption{Tiempo por época para el modelo de puntos clave.}
+    \label{fig:pose_tiempo_por_epoca}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/train_dfl_loss.png}
+    \end{minipage}
+    \begin{minipage}{0.4\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/val_dfl_loss.png}
+    \end{minipage}
+    \\
+    \vspace{0.5em}
+    \begin{minipage}{0.4\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/losses_train_val.png}
+    \end{minipage}
+    \begin{minipage}{0.4\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/precision_recall.png}
+    \end{minipage}
+    \caption{Pérdidas de entrenamiento y validación, y precisión/recall para el modelo de puntos clave.}
+    \label{fig:pose_losses_metrics}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/metrics_precision(B).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/metrics_recall(B).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/metrics_mAP50(B).png}
+    \end{minipage}
+    \begin{minipage}{0.24\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../train/plots/pose/metrics_mAP50-95(B).png}
+    \end{minipage}
+    \caption{Métricas de precisión, recall y mAP para bounding boxes del modelo de puntos clave.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../train/results/pose/results.png}
+    \caption{Resultados del modelo de puntos clave (keypoint) entrenado con YOLOv11 pose tamaño nano.}
+    \label{fig:keypoints_results}
+\end{figure}

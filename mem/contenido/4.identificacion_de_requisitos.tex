@@ -1,0 +1,75 @@
+
+\chapter{Identificación de requisitos}
+\label{chap:identificacion_de_requisitos}
+
+Este capítulo recoge de forma rigurosa y estructurada el trabajo previo realizado para guiar el desarrollo del software, incluyendo la identificación precisa del problema, el contexto de uso y la colaboración con expertos. Se busca garantizar que los requisitos definidos respondan a necesidades reales, sean completos y estén alineados con los objetivos y el estado del arte.
+
+El desarrollo de un sistema con las características descritas requiere una identificación exhaustiva y justificada de los requisitos que debe satisfacer la solución propuesta. Estos requisitos derivan tanto de las limitaciones de los métodos tradicionales como de las necesidades específicas del fútbol sala y de los objetivos planteados en este trabajo.
+
+
+
+\section{Implicación de expertos}
+\label{sec:implicacion_de_expertos}
+
+La identificación y validación de requisitos se ha realizado en colaboración con expertos de reconocido prestigio en fútbol sala, garantizando la relevancia y aplicabilidad de la solución. Su participación ha permitido priorizar funcionalidades, ajustar expectativas y asegurar la utilidad real del sistema en contextos profesionales y amateur. En concreto, se ha contado con la colaboración de:
+
+\begin{itemize}
+    \item \textbf{Jesús Castro Castro}: Durante la temporada 2024/2025, ha sido analista de vídeo del ADC Lugo Sala en Segunda División y entrenador del Begonte FS en Tercera División.
+    \item \textbf{Christian Costoya Iglesias}: Durante la temporada 2024/2025, ha sido entrenador del IM Galical Rábade FS, en Tercera División. Ha sido jugador en Primera División con el Azkar Lugo FS.
+    \item \textbf{David Pena Roibás}: Durante la temporada 2024/2025, ha sido segundo entrenador, analista de vídeo y encargado de las porteras del FSF Castro, en Primera División Iberdrola.
+\end{itemize}
+
+
+Estos perfiles suman más de 20 años de experiencia en fútbol sala, tanto a nivel amateur como profesional, y han mostrado interés en la aplicación de IA al análisis deportivo. Han participado en distintas fases del proyecto, desde la definición de requisitos hasta la evaluación del prototipo, aportando una visión práctica y crítica que asegura la relevancia y aplicabilidad del sistema.
+
+
+En la sección \ref{sec:evaluacion_cualitativa} se detalla el proceso de evaluación del sistema desde la perspectiva de estos expertos.
+
+
+\section{Necesidades a cubrir}
+\label{sec:necesidades_a_cubrir}
+
+Se identifican las necesidades generales a partir del análisis crítico del problema y del estado del arte. Estas necesidades representan los retos y carencias que el sistema debe abordar para aportar valor real y diferencial a los usuarios finales.
+
+Tras el análisis del estado del arte y la consulta a expertos, se identifican las siguientes necesidades principales:
+
+\begin{itemize}
+
+    \item[\textbf{N1}:] Identificación automática de eventos clave del juego (goles, saques de esquina, portero-jugador, etc.) y recopilación de estadísticas objetivas, eliminando la revisión manual exhaustiva.
+    \item[\textbf{N2}:] Automatización de la extracción de estadísticas relevantes, suprimiendo la anotación manual, costosa y propensa a errores.
+    \item[\textbf{N3}:] Herramienta accesible y adaptable a diferentes niveles (profesional y amateur), superando la dependencia de soluciones comerciales costosas y poco flexibles.
+    \item[\textbf{N4}:] Detección y seguimiento precisos de jugadores y balón, incluso en condiciones de oclusión, alta velocidad y calidad variable de grabación.
+    \item[\textbf{N5}:] Visualizaciones comprensibles y útiles para la toma de decisiones (por ejemplo, vista cenital para análisis colectivo).
+    \item[\textbf{N6}:] Normalización de métricas de rendimiento en función del tiempo efectivo de juego, permitiendo evaluaciones justas y comparables entre jugadores, especialmente relevante en fútbol sala por la variabilidad del tiempo real de juego.
+\end{itemize}
+
+
+\section{Requisitos funcionales}
+\label{sec:requisitos_funcionales}
+
+Se enumeran las funcionalidades concretas que el sistema debe ofrecer para satisfacer las necesidades identificadas. Estos requisitos definen el alcance funcional desde la perspectiva del usuario final.
+
+A partir de las necesidades anteriores, se establecen los siguientes requisitos funcionales:
+
+\begin{itemize}
+
+    \item[\textbf{RF1}:] Permitir la carga y procesamiento de vídeos de partidos de fútbol sala grabados con una única cámara, reflejando la realidad habitual en el deporte.
+    \item[\textbf{RF2}:] Detección y seguimiento automáticos de jugadores y balón visibles en cámara durante el partido.
+    \item[\textbf{RF3}:] Identificación de eventos clave y generación de estadísticas relevantes (posesión, tiros, goles, etc.).
+    \item[\textbf{RF4}:] Visualizaciones comprensibles y útiles para el usuario final (tablas, gráficos, vistas cenitales).
+\end{itemize}
+
+
+\section{Requisitos no funcionales}
+\label{sec:requisitos_no_funcionales}
+
+Se detallan las condiciones de calidad, usabilidad y restricciones técnicas que debe cumplir el sistema, más allá de sus funciones principales. Estos requisitos aseguran la viabilidad, accesibilidad y utilidad práctica de la solución.
+
+\begin{itemize}
+    \item[\textbf{RNF1}:] Facilidad de uso para entrenadores y analistas sin conocimientos técnicos avanzados.
+    \item[\textbf{RNF2}:] Funcionamiento en equipos convencionales con GPU de gama media, sin requerir hardware profesional ni computación en la nube. Se valorará la compatibilidad con CPU.
+    \item[\textbf{RNF3}:] Adaptabilidad a diferentes resoluciones y calidades de vídeo.
+    \item[\textbf{RNF4}:] Precisión de detección y seguimiento suficiente para su uso en análisis deportivo real.
+    \item[\textbf{RNF5}:] Tiempo de procesamiento razonable para análisis en diferido (máximo 10 horas para un vídeo de 90 minutos en modo desatendido).
+\end{itemize}
+

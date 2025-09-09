@@ -1,0 +1,86 @@
+\chapter{Conclusiones y Trabajo Futuro}
+\label{chap:conclusiones_y_trabajo_futuro}
+
+El presente capítulo ofrece una reflexión crítica y estructurada sobre el grado de cumplimiento de los objetivos planteados, la relevancia de los resultados obtenidos y su adecuación a las necesidades de los usuarios finales. Se identifican áreas clave para el desarrollo futuro, tanto desde la perspectiva técnica como funcional, que contribuyen a orientar la evolución del sistema hacia una solución más robusta, escalable y alineada con las demandas del análisis deportivo moderno.
+
+Se propone asimismo un plan de trabajo futuro que abarca mejoras técnicas concretas, automatización de procesos, ampliación del conjunto de datos y la exploración de nuevas funcionalidades e integraciones tecnológicas. El objetivo del plan es superar limitaciones actuales y anticipar las necesidades emergentes en el campo del video-análisis deportivo, con especial atención al fútbol sala.
+
+Además, se propone un plan de trabajo futuro que abarca desde mejoras técnicas específicas hasta la exploración de nuevas funcionalidades y la integración con otras tecnologías emergentes. Este plan busca no solo superar las limitaciones actuales, sino también anticipar y responder a las tendencias y necesidades futuras en el ámbito del video-análisis deportivo y la inteligencia artificial aplicada al deporte, en concreto, al fútbol sala.
+
+\section{Conclusiones}
+\label{sec:conclusiones}
+Como valoración global, el proyecto ha conseguido definir un sistema de video-análisis semiautomático basado en técnicas de visión por computador e inteligencia artificial, adaptado a las particularidades del fútbol sala y validado mediante la colaboración con expertos en el deporte. Pese a las limitaciones encontradas, los resultados obtenidos demuestran la viabilidad y el potencial de la solución propuesta, que, aunque actualmente sea muy conceptual, ayuda a sentar una base importante para futuros desarrollos en este ámbito.
+
+Se ha definido una metodología de autoetiquetado dirigida a transferir conocimiento desde modelos de gran escala (por ejemplo, Grounded-SAM-2) hacia modelos más ligeros de detección (por ejemplo, YOLO). Esta aproximación ha reducido la necesidad de etiquetado manual, uno de los principales cuellos de botella en proyectos de visión por computador, y ha permitido generar un conjunto de datos específico para fútbol sala susceptible de uso en investigaciones posteriores.
+
+
+
+\subsection{Cumplimiento de objetivos}
+\label{sec:cumplimiento_de_objetivos}
+Esta sección toma como base los objetivos planteados en las secciones \ref{sec:objetivo_general}  y \ref{sec:objetivos_especificos}. La valoración del cumplimiento de los mismos es la siguiente:
+
+\begin{itemize}
+    \item \textbf{Objetivo general:} Se ha desarrollado una versión preliminar funcional de un sistema de video-análisis semiautomático para fútbol sala, basado en visión por computador e inteligencia artificial, capaz de detectar y seguir jugadores y balón, y de generar visualizaciones útiles para el análisis en diferido. El sistema ha sido validado por expertos sobre grabaciones reales que exponen su funcionamiento, aunque se reconoce que el prototipo es parcialmente conceptual y existen limitaciones debido a la falta de recursos y al alcance del proyecto.
+    \item \textbf{Objetivo 1 (estado del arte):} Cumplido. Se ha realizado una revisión exhaustiva de técnicas y soluciones existentes en visión por computador aplicada al análisis deportivo.
+    \item \textbf{Objetivo 2 (requisitos):} Cumplido. Se han identificado y justificado los requisitos del sistema en base a las necesidades de los usuarios y el estado del arte.
+    \item \textbf{Objetivo 3 (datos):} Cumplido. Se ha recopilado y preparado un conjunto de datos propio de fútbol sala, incluyendo procesos de autoetiquetado y anotación.
+    \item \textbf{Objetivo 4 (detección y seguimiento):} Parcialmente cumplido. Se han implementado módulos de detección y seguimiento adaptados a las particularidades del fútbol sala; no obstante, persisten limitaciones en el rendimiento y en la capacidad de generalización de los modelos, en especial del módulo de puntos clave.
+    \item \textbf{Objetivo 5 (métricas y visualizaciones):} Parcialmente cumplido. Aunque se han desarrollado visualizaciones tácticas con la extracción de clips, no se han conseguido extraer métricas valiosas de manera robusta, por lo que este objetivo queda pendiente de mejora en futuros desarrollos.
+    \item \textbf{Objetivo 6 (evaluación):} Cumplido. El sistema ha sido evaluado cuantitativa y cualitativamente, presentando resultados y recogiendo la opinión de expertos.
+\end{itemize}
+
+
+El trabajo cumple la mayoría de los objetivos planteados y proporciona una base técnica y metodológica sólida para futuros desarrollos, especialmente en la extracción de métricas avanzadas y en la mejora de la robustez del sistema. No obstante, se identifican debilidades relevantes que conviene abordar:
+
+- Capacidad de generalización limitada de los modelos actuales, especialmente en situaciones poco representadas en los datos de entrenamiento.
+- Dependencia de procesos manuales en etapas críticas (etiquetado, obtención de homografías y validación cualitativa).
+- Recursos computacionales limitados, que han acotado la complejidad y alcance de los experimentos.
+- Falta de una infraestructura de despliegue e interoperabilidad que facilite la integración y escalabilidad de los modelos.
+- Escasez de bases de datos masivas y específicas de fútbol sala que permitan entrenar modelos con mayor cobertura del dominio.
+
+El apartado siguiente propone líneas de trabajo dirigidas a mitigar estas debilidades mediante acciones concretas —fine-tuning, automatización del etiquetado y homografías, uso de infraestructuras HPC, apertura colaborativa de datasets y adopción de estándares de despliegue—, garantizando asimismo consideraciones éticas y de privacidad.
+
+\subsection{Limitaciones}
+\label{sec:limitaciones}
+Se destacan las siguientes limitaciones del estudio y del prototipo desarrollado:
+
+- Cobertura limitada del dataset frente a la variabilidad real del deporte (iluminación, cámaras, perspectivas y equipaciones).
+- Evaluaciones cuantitativas cuya significancia estadística está condicionada por el tamaño reducido de algunas subdivisiones del conjunto de pruebas.
+- Dependencia en heurísticas y parámetros manuales en fases de postprocesado, lo que puede reducir la reproducibilidad.
+
+Estas limitaciones deben considerarse al interpretar los resultados y planificar trabajos futuros.
+
+\subsection{Recomendaciones}
+\label{sec:recomendaciones}
+Se proponen las siguientes acciones concretas para mitigar las limitaciones identificadas y mejorar la calidad académica y técnica del proyecto:
+
+- Ampliar y diversificar el conjunto de datos mediante campañas de captura y la incorporación de grabaciones con condiciones variadas (diferentes cámaras, iluminaciones y escenarios).
+- Automatizar la obtención de homografías y partes del etiquetado mediante pipelines reproducibles y documentados para reducir la intervención manual.
+- Planificar experimentos de fine-tuning con particiones de validación cruzada y métricas estadísticamente justificadas para aumentar la validez de las conclusiones.
+- Adoptar un flujo de despliegue basado en estándares (ONNX, servidores de inferencia) y documentar la API con ejemplos reproducibles.
+- Incorporar controles de privacidad y trazabilidad de datos (anónimización, consentimiento, registro de versiones de dataset) para cumplir requisitos éticos y legales.
+
+Estas recomendaciones están pensadas para priorizar acciones de alto impacto y facilitar la transición del prototipo hacia soluciones de producción y de investigación reproducible.
+
+Entre las principales debilidades detectadas se encuentran la limitada capacidad de generalización de los modelos actuales, especialmente en situaciones poco representadas en los datos de entrenamiento, y la dependencia de procesos manuales en etapas clave como el etiquetado y la obtención de homografías. Además, la falta de recursos computacionales ha condicionado el alcance de los experimentos y la complejidad de los modelos empleados, lo que limita el rendimiento y la escalabilidad del sistema.
+
+Por otro lado, la ausencia de una infraestructura robusta para el despliegue y la interoperabilidad de los modelos dificulta la integración con otras herramientas y plataformas, restringiendo el potencial de adopción y evolución del sistema. Asimismo, la escasez de bases de datos masivas y específicas de fútbol sala limita la capacidad de entrenar modelos más precisos y adaptados a las necesidades reales del análisis deportivo.
+
+A pesar de estas limitaciones, el trabajo realizado sienta las bases para abordar estas debilidades en el futuro. Las líneas de trabajo propuestas en el apartado siguiente abordan de manera directa estos retos, proponiendo acciones concretas como el fine tuning de modelos, la automatización de procesos, el uso de infraestructuras de computación de alto rendimiento, la creación de comunidades colaborativas y la integración de estándares y servicios en la nube. Todo ello permitirá evolucionar hacia un sistema más robusto, escalable y alineado con las necesidades del análisis deportivo moderno, garantizando además aspectos fundamentales como la privacidad, la ética y la explicabilidad de la inteligencia artificial aplicada.
+
+\section{Líneas de trabajo futuras}
+\label{sec:lineas_de_trabajo_futuras}
+A continuación se detallan posibles líneas de trabajo que permitirán evolucionar y robustecer el sistema desarrollado:
+
+\begin{itemize}
+    \item \textbf{Fine tuning y mejora de modelos:} Profundizar en el ajuste fino de modelos preentrenados con datos específicos de fútbol sala permitirá mejorar la precisión y adaptabilidad de las detecciones, especialmente en escenarios complejos o poco representados en los datasets originales. Dentro de la solución propuesta encontramos el primer ejemplo de mejora de modelos con el modelo de puntos clave, que ha tenido que ser entrenado con un dataset controlado para verificar su viabilidad. Por otro lado, los expertos han coincidido en que una de las funcionalidades más atractivas de estos sistemas es el reconocimiento indivdual de jugadores, el estudio y desarrollo de esta capacidad es una línea de trabajo futura muy interesante.
+    \item \textbf{Computación de alto rendimiento (HPC):} El uso de infraestructuras HPC permitirá abordar tareas de entrenamiento y análisis de datos a gran escala, acelerando el desarrollo y la experimentación con modelos más complejos.
+    \item \textbf{Automatización y mejora del etiquetado:} La automatización del proceso de obtención de homografías y el desarrollo de herramientas de autoetiquetado reducirán la carga manual y mejorarán la calidad y cantidad de datos disponibles para el entrenamiento de modelos.
+    \item \textbf{Comunidad y colaboración abierta:} Fomentar la creación de una comunidad de usuarios y desarrolladores permitirá compartir recursos, recibir feedback y acelerar la evolución del sistema mediante la colaboración abierta. Especialmente para la creación de datasets anotados.
+    \item \textbf{API web y servicios en la nube:} La exposición de las funcionalidades del sistema mediante APIs RESTful y su despliegue en la nube permitirá el acceso remoto, la integración con otras aplicaciones y la escalabilidad del servicio.
+    \item \textbf{Interoperabilidad y despliegue de modelos:} La adopción de estándares como ONNX y el despliegue mediante servidores de inferencia como Triton permitirán una integración más sencilla con diferentes plataformas y facilitarán la escalabilidad y el mantenimiento del sistema.
+    \item \textbf{Creación y uso de bases de datos masivas específicas:} La recopilación y curación de grandes volúmenes de datos específicos de fútbol sala, como la base de datos que mencionaba Pena Roibás en la sección \ref{sec:evaluacion_cualitativa}, permitirá que esta solución permita generar valor desde otro enfoque basado en big data y la ingeniería de datos.
+    \item \textbf{Integración con sistemas de análisis táctico y visualizaciones de estadísticas avanzadas:} La integración con herramientas de análisis táctico existentes mediante importación y exportación de análisis y el desarrollo de visualizaciones interactivas, como mapas de calor, diagramas de pases y secuencias de jugadas, enriquecerán la experiencia del usuario y facilitarán la toma de decisiones. Además, el desarrollo de módulos para la extracción automática de métricas, como el recuento de disparos, minutos jugados, precisión de pases, posesión y cálculo de expected goals (xG), siguiendo propuestas como las mencionadas por Castro Castro, permitirá generar informes detallados que aporten un valor añadido a entrenadores y analistas, contribuyendo así a un análisis táctico y estratégico más profundo y fundamentado.
+    \item \textbf{Privacidad, ética y explicabilidad de la IA:} Abordar aspectos relacionados con la privacidad de los datos, la ética en el uso de la inteligencia artificial y la explicabilidad de los modelos será fundamental para garantizar la confianza y la adopción del sistema en entornos reales.
+\end{itemize}
+

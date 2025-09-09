@@ -1,0 +1,152 @@
+
+\chapter{Contexto y estado del arte}
+\label{capitulo:contexto_estado_arte}
+
+Para comprender en profundidad el alcance y la relevancia del sistema de visión artificial propuesto, es imprescindible contextualizar el fútbol sala y analizar críticamente el estado actual de la aplicación de la visión artificial en el análisis deportivo, con especial atención al fútbol sala y deportes afines. Este capítulo busca no solo describir, sino también evaluar las fortalezas, limitaciones y oportunidades de la literatura y las tecnologías existentes, justificando así la necesidad y originalidad del presente trabajo.
+
+
+\section{Contexto del problema}
+\label{sec:contexto_problema}
+
+El fútbol sala es un deporte de equipo que enfrenta a dos conjuntos de cinco jugadores (cuatro de campo y un portero) en una cancha cubierta de dimensiones reducidas (aprox. 40x20 metros). El balón, de menor rebote y circunferencia (62-64 cm en adultos), y la duración del partido (dos periodos de 20 minutos de juego real) configuran un entorno de alta intensidad y ritmo constante. La posibilidad de sustituciones ilimitadas, junto con reglas específicas para el portero y los saques, introduce particularidades tácticas y técnicas que deben ser consideradas al diseñar sistemas de análisis \cite{rfef_reglamentos}. Estas características diferencian al fútbol sala de otros deportes colectivos y condicionan tanto el desarrollo del juego como los requisitos tecnológicos para su análisis.
+
+
+La alta densidad de jugadores por metro cuadrado y el contacto frecuente con el balón exigen habilidades técnicas, velocidad de decisión y cohesión táctica superiores. Las formaciones tácticas habituales (ver imagen \ref{fig:formacion}) se estructuran en torno a posiciones como cierre, alas y pívot, cada una con funciones específicas en ataque y defensa. Esta complejidad táctica refuerza la necesidad de herramientas avanzadas para el análisis objetivo y detallado del juego.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/formacion.png}
+    \caption{Formación 1-2-1 en fútbol sala. (Fuente: \url{https://juventudestadio.es/las-posiciones-en-futbol-sala/})}
+    \label{fig:formacion}
+\end{figure}
+
+El análisis del rendimiento en fútbol sala es fundamental para la mejora continua de jugadores y entrenadores. Los aspectos clave a analizar incluyen:
+\begin{itemize}
+    \item \textbf{Rendimiento técnico individual:} Eficacia en pases, regates, disparos, controles, recuperaciones, etc.
+    \item \textbf{Rendimiento físico:} Distancias recorridas, velocidades máximas, sprints, cambios de ritmo.
+    \item \textbf{Comportamiento táctico individual y colectivo:} Posicionamiento adecuado en ataque y defensa, cumplimiento de roles tácticos, participación en jugadas ensayadas, movimientos sin balón, presión al rival, coberturas y repliegues.
+    \item \textbf{Eficacia de sistemas de juego:} Identificación de fortalezas y debilidades de las formaciones y estrategias empleadas (e.g., 3-1, 4-0, defensa en media pista, presión alta).
+\end{itemize}
+
+
+El análisis de situaciones específicas, como saques de esquina, portero-jugador y sustituciones, es clave para obtener ventajas estratégicas. Los saques de esquina pueden revelar oportunidades tácticas, mientras que la táctica del portero-jugador (incorporar un jugador de pista como portero para crear superioridad numérica) requiere un análisis detallado de riesgos y beneficios. El estudio de las sustituciones permite comprender la gestión de la fatiga, los ajustes tácticos y la influencia en el resultado, aportando información sobre la toma de decisiones de los entrenadores.
+
+Tradicionalmente, el análisis se ha basado en la observación directa y la anotación manual, apoyada en la revisión de vídeos. Sin embargo, estos métodos presentan limitaciones importantes:
+\begin{itemize}
+    \item \textbf{Subjetividad:} La interpretación de las acciones puede variar entre observadores debido a sesgos imprecisos.
+    \item \textbf{Consumo de tiempo:} El visionado y anotación manual de un partido completo es una tarea tediosa y prolongada.
+    \item \textbf{Limitación en la cantidad de datos:} Es difícil capturar todos los detalles y cuantificar de forma precisa ciertos aspectos del juego (e.g., trayectorias exactas, mapas de calor).
+    \item \textbf{Dificultad para el análisis comparativo y longitudinal:} Comparar el rendimiento entre varios partidos o a lo largo de una temporada de forma consistente es complejo.
+\end{itemize}
+
+
+Las técnicas de visión por computador basadas en IA permiten superar estas limitaciones, proporcionando análisis más objetivos, detallados y eficientes. La detección y seguimiento automáticos de jugadores y balón generan grandes volúmenes de datos espaciales y temporales, que pueden procesarse para extraer métricas, visualizar patrones tácticos e identificar eventos clave \cite{pernetta2019futsalnet}. El contexto del fútbol sala (interior, iluminación controlada, 10 jugadores simultáneos) presenta desafíos (velocidad, oclusiones, sustituciones ilimitadas, escala reducida) y ventajas (fondo homogéneo, menor variabilidad lumínica, proximidad a la cámara) para la aplicación de estas tecnologías.
+
+
+\section{Estado del arte}
+\label{sec:estado_arte}
+
+La visión artificial constituye la base tecnológica para abordar los retos del análisis de vídeo deportivo. El estado del arte en visión por computador aplicada al deporte es un campo dinámico, impulsado por los avances en inteligencia artificial y aprendizaje profundo (\textit{deep learning}) \cite{goodfellow2016deep}. Este apartado revisa críticamente las áreas más relevantes para el proyecto, destacando tanto los logros como las carencias de la literatura, y justificando la reutilización de referencias de deportes afines ante la escasez de trabajos específicos en fútbol sala.
+
+\subsection{Detección de objetos y eventos en imágenes deportivas}
+\label{subseccion:deteccion_objetos_eventos_imagenes_deportivas}
+
+La detección de objetos, como jugadores y el balón, es el primer paso fundamental en la mayoría de los sistemas de análisis deportivo basados en vídeo. Las redes neuronales convolucionales (Convolutional Neural Network, CNN) han demostrado ser extremadamente efectivas para esta tarea.
+\begin{itemize}
+    \item \textbf{Detectores de una etapa (One-Stage Detectors):} Algoritmos como YOLO (You Only Look Once) \cite{redmon2016you}, SSD (Single Shot MultiBox Detector) y RetinaNet \cite{lin2017focal} son ampliamente utilizados por su rapidez, lo que los hace adecuados para aplicaciones en tiempo real. Las versiones más recientes de YOLO (YOLOv8, YOLOv11, YOLOv12) han mejorado tanto la precisión como la eficiencia \cite{ultralytics_docs}, incorporando técnicas avanzadas como mecanismos de atención, anclajes automáticos y arquitecturas ligeras. Además, desde YOLOv8, se ofrece soporte para segmentación de instancias, permitiendo identificar la silueta precisa de los objetos detectados, lo que resulta útil en aplicaciones deportivas donde la separación exacta de jugadores y balón es relevante.
+    \item \textbf{Detectores de dos etapas (Two-Stage Detectors):} Modelos como R-CNN, Fast R-CNN, Faster R-CNN \cite{ren2015faster} y Mask R-CNN \cite{he2017mask} funcionan en dos fases: primero generan propuestas de regiones de interés (RoIs) y luego clasifican y refinan estas propuestas. Mask R-CNN añade la segmentación de instancias, permitiendo identificar la silueta exacta de los objetos. Detectores más recientes como Cascade R-CNN \cite{cai2018cascade} mejoran la precisión mediante una arquitectura en cascada de múltiples etapas.
+    \item \textbf{Detectores basados en Transformers:} Modelos como DETR (DEtection TRansformers) \cite{carion2020end} y sus variantes (Deformable DETR, DINO \cite{zhang2022dino}) han incorporado Transformers a la detección de objetos, logrando alta precisión y robustez en escenas complejas. Estos modelos eliminan etapas tradicionales como la generación de propuestas y abordan la detección como una predicción directa de cajas y clases mediante autoatención. Su capacidad para modelar relaciones globales permite manejar mejor oclusiones y variabilidad de escala, lo que es útil en deportes donde los objetos pueden estar próximos o parcialmente ocultos. Además, facilitan la integración de información contextual y la extensión a tareas como segmentación o seguimiento multi-objeto.
+    \item \textbf{Modelos de segmentación universal:} El Segment Anything Model (SAM) de Meta \cite{kirillov2023sam} representa un enfoque diferente, ya que está diseñado para segmentar cualquier objeto en una imagen sin necesidad de entrenamiento específico para cada clase. Recientemente, se ha presentado SAM2, una evolución de SAM que mejora la precisión y la eficiencia en la segmentación de instancias, permitiendo una adaptación más sencilla a nuevos dominios y tareas. Aunque SAM y SAM2 son más flexibles y generalistas, pueden ser menos eficientes en escenarios en tiempo real en comparación con modelos como YOLO, que están optimizados para tareas rápidas y específicas. Por tanto, la elección entre modelos como YOLO con segmentación y SAM/SAM2 dependerá de los requisitos concretos de precisión, velocidad y generalidad de la aplicación.
+\end{itemize}
+
+La aplicación de estos detectores a escenas deportivas exige habitualmente reentrenamiento y ajuste fino (\textit{fine-tuning}) con datos específicos del deporte, para abordar la variabilidad en la apariencia de los jugadores, condiciones de iluminación y la pequeña escala del balón. Trabajos como FutsalNet \cite{pernetta2019futsalnet} han demostrado la viabilidad de estas técnicas en fútbol sala, aunque aún existen retos pendientes en robustez y generalización.
+
+
+En la detección de eventos, se han explorado modelos ocultos de Markov (HMM) y aprendizaje profundo (Faster R-CNN, YOLO) para identificar eventos clave como saques de esquina \cite{yang2015detection, darapaneni2022detecting}. Estudios recientes han demostrado la viabilidad de analizar partidos de fútbol sala con una sola cámara \cite{paulichen2020analysis}, lo que facilita la adopción en contextos no profesionales. La disponibilidad de datasets y modelos preentrenados en plataformas como Roboflow Universe \cite{roboflow_universe} evidencia el interés y el avance de la comunidad, aunque la adaptación a fútbol sala requiere validación y ajuste.
+
+\subsection{Seguimiento multi-objeto (multi-object tracking, MOT)}
+\label{subseccion:seguimiento_multi_objeto}
+
+El MOT es un área fundamental en visión por computador, especialmente en el análisis deportivo, donde algoritmos como DeepSORT \cite{wojke2017simple} han marcado un antes y un después en la robustez y precisión del tracking de objetos en secuencias de imágenes.
+
+Una vez que los jugadores y el balón son detectados en cada fotograma, es necesario seguir sus trayectorias a lo largo del tiempo. El MOT en escenas deportivas es un problema complejo debido a las oclusiones frecuentes (jugadores que se tapan entre sí o tapan el balón), la apariencia similar de los jugadores del mismo equipo, y los movimientos rápidos y erráticos.
+En cuanto al seguimiento e identificación de jugadores dentro de las grabaciones deportivas, se han utilizado filtros de partículas para el seguimiento predictivo de jugadores de fútbol sala a partir de una única cámara estacionaria, logrando errores de seguimiento bajos \cite{de2017vision}. También se han explorado metodologías que combinan la técnica anterior con múltiples cámaras, para el mismo objetivo \cite{de2015particle}. El uso de múltiples cámaras podría mejorar la precisión y la robustez del seguimiento, especialmente en escenarios con oclusiones frecuentes, pero se trata de una infraestructura poco accesible para clubes amateur. Los métodos de seguimiento de múltiples objetos (MOT) basados en aprendizaje profundo, a menudo entrenados con videos de fútbol, podrían adaptarse para rastrear jugadores en fútbol sala. El aprendizaje por transferencia a partir de conjuntos de datos de fútbol puede ser una estrategia efectiva para desarrollar sistemas robustos de seguimiento de jugadores para fútbol sala. Se han utilizado métodos que combinan YOLO \cite{redmon2016you} para la detección de jugadores y StrongSORT para el seguimiento en el análisis deportivo \cite{pan2024soccer}. La combinación de un detector de objetos de última generación con un algoritmo de seguimiento robusto es un enfoque común y eficaz en el análisis de vídeo deportivo.
+
+Las principales aproximaciones o paradigmas al MOT incluyen:
+\begin{itemize}
+    \item \textbf{Seguimiento por Detección: Tracking-by-Detection (TBD):} Este es el paradigma dominante y más tradicional. Consiste en un proceso de dos etapas: primero, los objetos son detectados de forma independiente en cada fotograma; segundo, se utilizan algoritmos de asociación para vincular estas detecciones a lo largo de fotogramas consecutivos, formando así trayectorias coherentes. Algoritmos populares como SORT (Simple Online and Realtime Tracking), DeepSORT \cite{wojke2017simple} y ByteTrack \cite{zhang2022bytetrack} ejemplifican este enfoque. ByteTrack, en particular, mejora la robustez del seguimiento al asociar tanto detecciones de alta como de baja confianza, lo que resulta especialmente útil en escenarios con oclusiones o detecciones poco fiables. Estos algoritmos suelen emplear filtros de Kalman para predecir las posiciones y métricas de similitud (como la distancia de Mahalanobis o \textit{embeddings} de apariencia basados en \textit{deep learning}) para la asociación de datos. Técnicas como el flujo óptico \cite{horn2012optical} pueden ser empleadas como componentes auxiliares para mejorar la estimación del movimiento dentro de este paradigma.
+    \item \textbf{Detección y Seguimiento Conjunto: Joint Detection and Tracking (JDT):} Este es un paradigma más reciente que busca realizar la detección y el seguimiento simultáneamente dentro de un único modelo, a menudo una red neuronal profunda. En lugar de procesar la detección y la asociación de forma secuencial y separada, los modelos JDT aprenden a generar directamente las trayectorias de los objetos. Esto permite al modelo explotar la información temporal y contextual desde el principio, mejorando la coherencia entre detección y seguimiento. Las arquitecturas basadas en Transformers, como TrackFormer \cite{meinhardt2022trackformer}, son ejemplos prominentes de este enfoque, ya que permiten modelar inherentemente las interacciones espaciales y temporales entre objetos.
+    \item \textbf{Estrategias Avanzadas de Modelado de Interacción:} Más allá de la clasificación por paradigma (TBD o JDT), una tendencia clave en el MOT moderno es el desarrollo de estrategias que modelan explícitamente las interacciones entre múltiples objetos. En lugar de tratar cada objeto como una entidad aislada, estos enfoques reconocen que las interacciones (proximidad, oclusión, movimientos coordinados, etc.) proporcionan información crucial para un seguimiento robusto. Arquitecturas como las Redes Neuronales Gráficas (GNNs) \cite{scarselli2008graph} o los ya mencionados Transformers con mecanismos de atención son fundamentales para implementar estas estrategias, ya que permiten que la información fluya y sea compartida entre las representaciones de los objetos, lo que resulta en una asignación de identidad más fiable y un seguimiento más preciso en escenas complejas.
+\end{itemize}
+
+La evaluación del rendimiento del MOT se realiza típicamente con métricas como MOTA (Multi-Object Tracking Accuracy) y MOTP (Multi-Object Tracking Precision) \cite{bernardin2008evaluating}. Sin embargo, la falta de benchmarks específicos para fútbol sala limita la comparabilidad y la transferencia directa de resultados.
+
+\subsection{Estimación de pose y reconocimiento de acciones}
+\label{subseccion:estimacion_pose_reconocimiento_acciones}
+
+Más allá de la detección y el seguimiento, existe un interés creciente en comprender las acciones y el comportamiento de los jugadores en entornos deportivos.
+\begin{itemize}
+    \item \textbf{Estimación de pose humana (Human Pose Estimation):} Consiste en localizar los puntos clave del cuerpo humano (articulaciones) en imágenes o secuencias de vídeo. Modelos avanzados como OpenPose \cite{cao2017realtime}, HRNet \cite{sun2019deep} o AlphaPose \cite{fang2017rmpe} pueden proporcionar información detallada sobre la postura y el movimiento de los jugadores, lo que es invaluable para analizar la biomecánica de los movimientos específicos del deporte, evaluar el rendimiento o incluso inferir acciones complejas. Estos modelos pueden ser adaptados para deportes específicos mediante el reentrenamiento con conjuntos de datos relevantes, mejorando s precisión en la detección de puntos clave (keypoints) en contextos deportivos.
+    \item \textbf{Reconocimiento de acciones deportivas:} Identificar acciones específicas como pases, tiros, regates, faltas, celebraciones, etc., es un objetivo más ambicioso y de gran interés en el análisis deportivo. Se han explorado y desarrollado diversas técnicas:
+          \begin{itemize}
+              \item \textbf{Modelos basados en secuencias y características:} Inicialmente, se utilizaron enfoques que analizaban secuencias de fotogramas, como LSTMs (Long Short-Term Memory) aplicadas sobre características extraídas por CNN.
+              \item \textbf{Redes Neuronales Convolucionales 3D (3D CNN):} Un avance significativo fue el uso de redes neuronales convolucionales 3D, que procesan directamente el vídeo incorporando dimensiones espaciales y temporales simultáneamente \cite{carreira2017quo}.
+              \item \textbf{Arquitecturas de CNN 3D Avanzadas:} Más recientemente, han surgido arquitecturas optimizadas para una mejor captura de la información espacio-temporal y una mayor eficiencia computacional. Ejemplos notables incluyen:
+                    \begin{itemize}
+                        \item \textbf{SlowFast Networks \cite{feichtenhofer2019slowfast}:} Un enfoque innovador que utiliza dos ramas paralelas: una "lenta" para capturar características espaciales de alta resolución y una "rápida" para capturar la dinámica del movimiento a una mayor tasa de fotogramas, permitiendo una representación rica y completa de la acción.
+                        \item \textbf{X3D \cite{feichtenhofer2020x3d}:} Una arquitectura que busca la eficiencia extrema expandiendo un modelo base a través de múltiples dimensiones (espacial, temporal, profundidad, anchura y cardinalidad) para lograr un rendimiento de vanguardia con un coste computacional reducido.
+                    \end{itemize}
+              \item \textbf{Transformers para Vídeo:} Con el auge de los Transformers en la visión artificial, modelos como \textbf{TimeSformer \cite{bertasius2021space}} han adaptado los mecanismos de autoatención para procesar directamente secuencias de parches de vídeo lo que les permite capturar relaciones espacio-temporales complejas a largo alcance y lograr resultados de vanguardia en tareas de reconocimiento de acciones.
+              \item \textbf{Modelos basados en grafos:} También se han explorado enfoques que explotan las relaciones espaciotemporales entre los jugadores, el balón y el entorno, modelándolas como grafos dinámicos para inferir acciones colectivas o interacciones.
+          \end{itemize}
+\end{itemize}
+
+El reconocimiento de acciones en deportes de equipo es un área de investigación activa y desafiante, debido a la complejidad de las interacciones, la oclusión, la variabilidad en la ejecución y la necesidad de modelos eficientes para aplicaciones en tiempo real. La escasez de datasets etiquetados y la dificultad para generalizar entre deportes son retos aún no resueltos.
+
+\subsection{Sistemas de análisis táctico}
+\label{subseccion:sistemas_analisis_tactico}
+
+A partir de la información obtenida sobre las trayectorias de los jugadores y, en su caso, las acciones detectadas, es posible implementar sistemas avanzados de análisis táctico. La visión artificial permite examinar el movimiento colectivo e individual, así como la ejecución táctica, para comprender la estrategia de los equipos y optimizar la coordinación en el juego. En este contexto, el análisis de partidos asistido por IA facilita el desglose del posicionamiento, el desplazamiento del balón y la estructura defensiva, proporcionando datos valiosos para la mejora táctica. Entre las aplicaciones más relevantes se encuentran:
+\begin{itemize}
+    \item \textbf{Métricas de rendimiento:} Incluyen distancias recorridas, velocidades, mapas de calor y redes de pases, útiles para analizar patrones tácticos y ocupación del espacio \cite{de2017vision}.
+    \item \textbf{Análisis de formaciones:} Identificación automática de formaciones tácticas (e.g., 1-2-1, 3-1).
+    \item \textbf{Eventos clave:} Detección automática de goles, oportunidades de tiro u otros eventos clave.
+    \item \textbf{Modelos de visión-lenguaje (VLM):} Útiles para generar descripciones textuales automáticas y recomendaciones tácticas a partir de vídeo, así como búsquedas semánticas en grandes volúmenes de partidos \cite{lumenalta_computer_vision_sports}.
+\end{itemize}
+
+La identificación y análisis de situaciones específicas del portero pueden beneficiarse de técnicas de estimación de pose y modelos de detección entrenados ad hoc. Aunque la eficiencia de los porteros en fútbol sala se ha estudiado tradicionalmente mediante observación manual \cite{szwarc2021efficiency}, la visión artificial permitiría automatizar y objetivar este análisis. La existencia de aplicaciones móviles como Stopper \cite{akiyama2019video} evidencia la demanda y el potencial de soluciones automatizadas adaptadas a fútbol sala.
+
+Adicionalmente, se han explorado diversas técnicas para la detección automatizada de sustituciones de jugadores en videos deportivos. Se ha investigado la detección en tiempo real de eventos en videos de fútbol, incluyendo las sustituciones de jugadores, utilizando redes neuronales convolucionales (CNN) 3D \cite{rongved2020real}. Las CNN 3D, que consideran la información temporal, podrían ser adecuadas para detectar el evento de una sustitución en videos de fútbol sala. El aprendizaje automático se puede utilizar para predecir el jugador más efectivo para ser sustituido en un momento dado. Si bien no es una detección directa, muestra el papel de la IA en el análisis de sustituciones. Aunque el enfoque principal de esta tesis es la detección, comprender el contexto más amplio de la IA en el análisis de sustituciones pertenece a líneas de trabajo futuras cuya base será este proyecto.
+
+
+Existen soluciones comerciales avanzadas (e.g., STATS Perform, Second Spectrum), pero suelen ser costosas y no adaptadas al fútbol sala. La investigación académica ha propuesto métodos para el análisis táctico, aunque a menudo se centran en aspectos parciales y no en sistemas integrales \cite{sarmento2020tactical}. Esta carencia justifica la necesidad de propuestas abiertas, accesibles y específicas para este deporte.
+
+\subsection{Desafíos específicos del fútbol sala}
+\label{subseccion:desafios_especificos_futbol_sala}
+
+El fútbol sala presenta desafíos particulares para la visión artificial:
+\begin{itemize}
+    \item \textbf{Velocidad y oclusiones:} La alta densidad de jugadores en un área pequeña aumenta la probabilidad de que los jugadores se tapen entre sí, dificultando la detección y el seguimiento. Además, la velocidad del juego exige algoritmos eficientes capaces de procesar rápidamente las imágenes para mantener el seguimiento en tiempo real. Por otra parte, el balón es pequeño, se mueve muy rápido y a menudo está ocluido por los jugadores.
+          \textbf{Variedad de cámaras y calidad de vídeo:} Las grabaciones pueden provenir de una única cámara fija, a menudo con calidad y ángulos no ideales, especialmente en niveles amateur.
+    \item \textbf{Datos de entrenamiento limitados:} La falta de conjuntos de datos a gran escala y disponibles públicamente, específicamente para el fútbol sala, dificulta el desarrollo y la evaluación de modelos robustos de IA.
+    \item \textbf{Variabilidad en las condiciones de grabación:} Las grabaciones pueden variar significativamente en términos de iluminación, ángulo de cámara y calidad, especialmente en entornos no profesionales. Incluso la pista sobre la que se juega (madera, parqué, sintético) puede afectar la apariencia visual y el contraste de los objetos, complicando en ajuste de los modelos de detección y seguimiento.
+    \item \textbf{Sustituciones ilimitadas:} La posibilidad de realizar sustituciones ilimitadas durante el partido introduce complejidades adicionales en el seguimiento de jugadores, ya que la identidad y el número de jugadores en el campo pueden cambiar con frecuencia.
+\end{itemize}
+
+
+\section{Conclusiones}
+\label{sec:conclusiones_estado_arte}
+
+El análisis crítico del estado del arte muestra que, pese a los avances en visión por computador aplicada al deporte, existe un nicho claro y una oportunidad relevante para el desarrollo de sistemas específicos y accesibles para fútbol sala. Muchos enfoques actuales dependen de la anotación manual o de herramientas diseñadas para otros deportes, lo que limita su aplicabilidad y precisión en este contexto.
+
+Las principales conclusiones son:
+\begin{enumerate}
+    \item \textbf{Madurez tecnológica:} Las técnicas de detección y seguimiento basadas en aprendizaje profundo (YOLO, Faster R-CNN, DeepSORT) han alcanzado un grado de madurez suficiente para su aplicación en deporte, pero requieren adaptación específica.
+    \item \textbf{Necesidad de personalización:} Las soluciones genéricas deben ser reentrenadas y ajustadas para abordar los retos particulares del fútbol sala (velocidad, oclusiones, escala, condiciones de grabación).
+    \item \textbf{Falta de sistemas integrales y abiertos:} La literatura y el mercado muestran una carencia de sistemas completos, accesibles y transparentes para fútbol sala. Las soluciones comerciales existentes suelen ser cerradas, costosas y poco adaptadas a las necesidades reales de clubes y analistas.
+    \item \textbf{Potencial de la IA avanzada:} Más allá de la detección y el seguimiento, la IA puede revolucionar el análisis táctico, la prevención de lesiones y la extracción de conocimiento, abriendo nuevas líneas de investigación y aplicación.
+    \item \textbf{Importancia de los datos:} La calidad y cantidad de datos específicos de fútbol sala es crítica para el éxito de los modelos. La creación y compartición de datasets anotados es una tarea prioritaria para la comunidad.
+\end{enumerate}
+
+En este contexto, se identifican limitaciones y áreas de investigación abiertas. Es fundamental desarrollar soluciones robustas y adaptadas, entrenadas con datos de fútbol sala, que permitan detectar eventos clave y generar métricas útiles para el análisis. La novedad de este trabajo reside en la integración y adaptación de técnicas avanzadas al contexto específico del fútbol sala, buscando una solución práctica, accesible y que siente las bases para futuros desarrollos e investigaciones en el área.
+

@@ -1,0 +1,72 @@
+
+\chapter{Introducción}
+\label{capitulo:introduccion}
+El vídeo-análisis ha adquirido una importancia creciente en el ámbito deportivo, tanto profesional como amateur, al permitir una comprensión más profunda y objetiva de los factores que inciden en el rendimiento. En el caso del fútbol sala, deporte de alta intensidad y toma de decisiones instantáneas, la capacidad de analizar y descomponer las complejidades tácticas se ha convertido en un elemento esencial para alcanzar el éxito competitivo \cite{sarmento2020tactical}. El análisis de partidos, responsabilidad central del cuerpo técnico, se estructura en tres fases: antes, durante y después del juego. Este proceso, lejos de ser accesorio, resulta fundamental para la planificación estratégica y la preparación integral del equipo. La identificación de patrones y elementos distintivos del estilo de juego rival, mediante el denominado \textit{scouting} (proceso de observación y análisis sistemático de los oponentes), es clave para el rendimiento en competición. En este contexto, la capacidad de observar e identificar situaciones relevantes que aporten valor estratégico se vuelve imprescindible.
+
+
+En el alto rendimiento, el analista profesional debe identificar tanto las debilidades propias como las del rival. Por ejemplo, ante la estrategia de portero-jugador, la respuesta defensiva requiere seleccionar a los jugadores más sólidos e inteligentes tácticamente. El analista asesora al entrenador en esta selección y, a la vez, examina minuciosamente al adversario para detectar puntos débiles, como déficits de concentración o jugadores con habilidades diferenciales. Este análisis detallado puede marcar la diferencia entre el éxito y el fracaso.
+
+
+La irrupción del análisis en tiempo real ha transformado la dinámica de los partidos, permitiendo ajustes tácticos inmediatos, identificación de jugadores con bajo rendimiento y prevención de lesiones. El análisis en vivo posibilita la revisión instantánea de situaciones clave y la adaptación táctica sobre la marcha, mientras que el análisis en diferido permite un estudio más profundo y reflexivo. Surge así el dilema entre inmediatez y profundidad, que debe ser gestionado en función de los objetivos del cuerpo técnico.
+
+
+Los métodos tradicionales de análisis, basados en la observación directa y la notación manual, resultan laboriosos, subjetivos y propensos a errores humanos \cite{de2017vision, paulichen2020analysis}. Estas limitaciones restringen la profundidad y objetividad del análisis, pudiendo omitir detalles tácticos relevantes. Aunque existen herramientas automatizadas, suelen estar diseñadas para otros deportes y presentan dificultades de adaptación al fútbol sala. La velocidad y dinamismo del juego, junto con el espacio reducido y las frecuentes oclusiones, complican el seguimiento manual. Además, la falta de normalización de métricas respecto al tiempo efectivo de juego puede distorsionar la valoración del rendimiento individual y colectivo.
+
+
+Ante estas limitaciones, la visión por computador (también denominada visión artificial), rama de la inteligencia artificial (IA), emerge como una solución prometedora para automatizar y mejorar la precisión del análisis en fútbol sala \cite{lumenalta_computer_vision_sports, de2017vision}. Esta tecnología permite interpretar datos visuales mediante algoritmos avanzados, optimizando el rendimiento, previniendo lesiones y refinando la planificación estratégica. Automatiza tareas tradicionalmente manuales, como el seguimiento de movimientos y la evaluación biomecánica, e identifica patrones ocultos que escapan al ojo humano. La retroalimentación inmediata basada en datos acelera el aprendizaje y la mejora técnica, permitiendo ajustes durante el entrenamiento. Además, los sistemas de IA pueden comparar movimientos con referencias biomecánicas, asistiendo al cuerpo técnico en la optimización táctica y focalizando la mejora en áreas concretas.
+
+
+Más allá del rendimiento individual, la visión por computador permite analizar el juego colectivo, el posicionamiento y las tendencias tácticas de los equipos, optimizando la coordinación y la toma de decisiones \cite{lucey2010sportsvu, pernetta2019futsalnet}. Entrenadores y analistas pueden refinar formaciones, ajustar estrategias y mejorar la precisión de los pases a partir de datos objetivos. En fútbol sala, la IA facilita la identificación de líneas de pase y huecos defensivos, y sus aplicaciones pueden extenderse incluso al arbitraje, contribuyendo a la reducción del error humano y a la equidad en la toma de decisiones.
+
+
+
+El ritmo acelerado y la superficie reducida del fútbol sala, junto con las frecuentes interacciones y oclusiones, hacen que el análisis manual sea especialmente complejo \cite{de2017vision, pernetta2019futsalnet}. La visión por computador puede rastrear el balón y los jugadores incluso ante cambios bruscos de dirección y velocidad, y gestionar oclusiones en entornos congestionados. Un sistema basado en una única cámara puede ofrecer una solución eficiente y accesible para el análisis táctico y físico, democratizando el acceso a estas tecnologías.
+
+
+Este trabajo surge de la necesidad de superar las limitaciones de las técnicas actuales de análisis en fútbol sala. El objetivo principal es desarrollar un sistema automatizado, basado en visión por computador, específicamente adaptado a las particularidades de este deporte, en contraste con herramientas genéricas o pensadas para otros deportes. El sistema abordará el reto de identificar y rastrear objetos a alta velocidad y gestionar oclusiones frecuentes, así como la normalización de métricas en función del tiempo efectivo de juego. Se pretende contribuir al escaso corpus de investigación sobre IA en deportes minoritarios, con énfasis en la detección automática de eventos clave (saques de esquina, situaciones de portero-jugador, goles, etc.), aportando una herramienta objetiva y accesible para entrenadores y jugadores.
+
+
+
+\section{Motivación}
+\label{sec:motivacion}
+El análisis deportivo ha experimentado una transformación radical gracias a los avances tecnológicos, que han permitido recopilar, procesar e interpretar grandes volúmenes de datos para optimizar el rendimiento y la estrategia. La visión por computador se ha consolidado como una herramienta de gran potencial para extraer información relevante de imágenes y vídeos deportivos \cite{lucey2010sportsvu}.
+
+El fútbol sala, por su dinamismo y complejidad táctica, requiere un análisis detallado. Sin embargo, la mayoría de herramientas avanzadas desarrolladas para otros deportes no son aplicables ni accesibles para el fútbol sala, especialmente en contextos no profesionales. El análisis tradicional depende de la observación manual y la anotación subjetiva, procesos intensivos en tiempo y susceptibles a errores.
+
+La motivación principal de este trabajo es democratizar el acceso a herramientas avanzadas de análisis en fútbol sala, desarrollando un sistema que automatice la extracción de datos relevantes mediante IA y visión por computador. Esto incluye la detección y seguimiento de jugadores y balón, así como la identificación de eventos clave y patrones tácticos. Un sistema así proporcionará una base objetiva para evaluar el rendimiento, diseñar entrenamientos, preparar estrategias y facilitar el scouting.
+
+La comunidad científica ha mostrado un interés creciente en la aplicación de IA al análisis deportivo \cite{goodfellow2016deep}. Los avances en detección de objetos \cite{redmon2016you, ren2015faster} y seguimiento multi-objeto \cite{wojke2017simple} sientan las bases para soluciones específicas en fútbol sala. Sin embargo, la literatura sobre sistemas abiertos y accesibles para este deporte es escasa, existiendo principalmente soluciones comerciales cerradas \cite{pernetta2019futsalnet}. Este proyecto pretende cubrir ese vacío, aportando una solución innovadora, sencilla y económicamente viable, con impacto real en la forma de analizar y entender el fútbol sala.
+
+
+\section{Planteamiento del trabajo}
+\label{sec:planteamiento_trabajo}
+El principal problema abordado en este trabajo es la ausencia de sistemas automáticos de análisis de vídeo diseñados específicamente para fútbol sala. La dependencia de métodos manuales limita la profundidad y eficiencia del análisis, dificultando la obtención de información objetiva y detallada sobre el rendimiento técnico y táctico. Es importante diferenciar entre semiautomático y automático: el análisis como tal se pretende que se automático ya que esta herramienta necesitará la complementación de un analista deportivo que interprete los resultados obtenidos, esta vez sí, de forma automática.
+
+La propuesta consiste en diseñar, desarrollar y evaluar un sistema basado en visión por computador e inteligencia artificial para el análisis semiautomático de partidos de fútbol sala. El proyecto se centra en:
+\begin{enumerate}
+    \item Detección y seguimiento de jugadores y balón a partir de grabaciones de vídeo.
+    \item Extracción de datos y eventos clave (disparos, saques de esquina, situaciones de superioridad/inferioridad, etc.).
+    \item Generación de métricas y visualizaciones útiles para el análisis táctico y técnico (por ejemplo, radar cenital).
+\end{enumerate}
+
+El objetivo es doble: por un lado, explorar la viabilidad técnica de aplicar algoritmos de visión por computador y aprendizaje profundo a los retos específicos del fútbol sala (alta velocidad, oclusiones frecuentes); por otro, crear una herramienta funcional que demuestre el valor añadido de esta tecnología para la comunidad. El trabajo se enmarca en la IA, empleando técnicas de aprendizaje profundo para modelos de detección de objetos (jugadores, porterías, balón, área), algoritmos de seguimiento (\textit{tracking}) y reconocimiento de acciones o eventos \cite{carreira2017quo}. La ingeniería de software será clave para desarrollar una aplicación coherente, usable y atractiva.
+
+
+
+\section{Estructura del trabajo}
+\label{sec:estructura_trabajo}
+
+El documento se organiza en los siguientes capítulos, cada uno con un objetivo concreto:
+\begin{description}
+    \item[Capítulo 1: Introducción.] Expone la motivación, el problema, los objetivos y la justificación, y presenta la estructura general de la memoria.
+    \item[Capítulo 2: Contexto y estado del arte.] Analiza el contexto del fútbol sala y revisa la literatura científica y técnica sobre visión por computador aplicada al análisis deportivo, identificando vacíos y oportunidades.
+    \item[Capítulo 3: Objetivos y metodología.] Define el objetivo general y los específicos (siguiendo el enfoque SMART), y detalla la metodología empleada, desde la revisión bibliográfica hasta la evaluación experimental.
+    \item[Capítulo 4: Identificación de requisitos.] Traduce las necesidades detectadas en requisitos funcionales y no funcionales que guían el desarrollo del sistema.
+    \item[Capítulo 5: Descripción de la herramienta.] Detalla la arquitectura, el desarrollo, la implementación técnica, la interfaz de usuario y las limitaciones, apoyándose en diagramas y capturas.
+    \item[Capítulo 6: Evaluación.] Presenta la evaluación funcional y de usabilidad, recoge valoraciones de expertos y analiza el impacto y aplicabilidad de la herramienta.
+    \item[Capítulo 7: Conclusiones y trabajo futuro.] Resume las aportaciones y resultados, discute limitaciones y propone líneas de investigación y desarrollo futuras.
+    \item[Anexos.] Incluye material complementario relevante: código, scripts, configuraciones, ejemplos de datos y gráficas de resultados.
+\end{description}
+
+En conjunto, este trabajo aspira a definir e implementar un sistema de análisis semiautomático para fútbol sala, contribuyendo tanto al avance científico como a la mejora práctica en el ámbito deportivo.
+

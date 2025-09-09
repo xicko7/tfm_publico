@@ -257,7 +257,7 @@ def process_image_yolo(img_path, processor, grounding_model, sam2_predictor, cla
                 continue
             class_id = class_name_to_id[class_name]
             for poly in polygons:
-                # YOLOv8: class_id x1 y1 x2 y2 ... xn yn (todos normalizados)
+                # YOLO: class_id x1 y1 x2 y2 ... xn yn (todos normalizados)
                 line = f"{class_id} " + " ".join(f"{v:.6f}" for v in poly)
                 f.write(line + "\n")
 
