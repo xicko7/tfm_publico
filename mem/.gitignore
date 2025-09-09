@@ -1,2 +1,3 @@
-texbuild/
+!./texbuild/memoria.pdf
+texbuild/*
 *.zip*

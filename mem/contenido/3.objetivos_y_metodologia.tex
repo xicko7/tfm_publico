@@ -1,6 +1,6 @@
 
 \chapter{Objetivos concretos y metodología de trabajo}
-\label{capitulo:objetivos_metodologia_trabajo}
+\label{chap:objetivos_metodologia_trabajo}
 
 Este capítulo define de manera precisa y estructurada los objetivos generales y específicos del trabajo, así como la metodología empleada para alcanzarlos. Se busca garantizar la máxima claridad, coherencia y rigor científico, alineando cada objetivo con la problemática identificada y justificando la elección de métodos y herramientas.
 
@@ -158,8 +158,8 @@ Para visualizar la distancia en rendimiento entre la GPU disponible localmente (
         Uso típico        & Portátiles     & Gaming, IA        & Centros de datos     & Inferencia, Cloud \\
         \hline
     \end{tabularx}
-    \label{tab:gpu_comparativa}
     \caption{Comparativa de GPUs utilizadas y de referencia para IA y visión por computador}
+    \label{tab:gpu_comparativa}
 \end{table}
 \vspace{0.5em}
 \noindent\textit{Fuente: TechPowerUp. NVIDIA GeForce RTX 5090. Recuperado el 8 de septiembre de 2025, de https://www.techpowerup.com/gpu-specs/geforce-rtx-5090.c4216}
@@ -191,7 +191,7 @@ Python (v3.10.11) es el lenguaje principal por su adopción en IA y visión por 
     \item \textbf{SAHI (0.11.34):} Inferencia eficiente en imágenes grandes mediante técnicas de slicing. Divide imágenes de gran tamaño en fragmentos para realizar detección de objetos de alta resolución, útil en escenarios donde los objetos son pequeños respecto al tamaño de la imagen.
     \item \textbf{Grounded-SAM-2:} Se ha utilizado la versión oficial del repositorio de GitHub (commit 3e1f189c7a8e6a0cc4172c4f45e0dd0496994f55), que integra los últimos avances en segmentación y grounding open-world. Este modelo combina las capacidades de SAM2 par la segmentación con las de GroundingDINO para la detección basada en texto, permitiendo segmentar y localizar objetos en imágenes a partir de descripciones textuales.
     \item \textbf{Segment Anything (SAM):} Modelo fundacional de segmentación, se utilizará versión 2.1 (SAM2, hiera large)\cite{kirillov2023sam}. SAM permite segmentar cualquier objeto en una imagen sin entrenamiento específico, siendo útil para tareas de segmentación universal y análisis exploratorio de imágenes.
-    \item \textbf{GroundingDINO:} Detector open-vocabulary, permite detectar objetos en imágenes a partir de descripciones textuales, facilitando la búsqueda y localización de conceptos sin necesidad de clases predefinidas.\cite{liu2023grounding} % modelo base oficial de Hugging Face ("grounding-dino-base")
+    \item \textbf{GroundingDINO:} Detector open-vocabulary, permite detectar objetos en imágenes a partir de descripciones textuales, facilitando la búsqueda y localización de conceptos sin necesidad de clases predefinidas.\cite{liu2023grounding}
 \end{itemize}
 
 \subsection{Herramientas complementarias}
