@@ -29,13 +29,13 @@ Este trabajo surge de la necesidad de superar las limitaciones de las técnicas 
 
 \section{Motivación}
 \label{sec:motivacion}
-El análisis deportivo ha experimentado una transformación radical gracias a los avances tecnológicos, que han permitido recopilar, procesar e interpretar grandes volúmenes de datos para optimizar el rendimiento y la estrategia. La visión por computador se ha consolidado como una herramienta de gran potencial para extraer información relevante de imágenes y vídeos deportivos \cite{lucey2010sportsvu}.
+El análisis deportivo ha experimentado una transformación radical gracias a los avances tecnológicos, que han permitido recopilar, procesar e interpretar grandes volúmenes de datos para optimizar el rendimiento y la estrategia. La visión por computador se ha consolidado como una herramienta de gran potencial para extraer información relevante de imágenes y vídeos deportivos \cite{lucey2010sportsvu, lumenalta_computer_vision_sports}.
 
-El fútbol sala, por su dinamismo y complejidad táctica, requiere un análisis detallado. Sin embargo, la mayoría de herramientas avanzadas desarrolladas para otros deportes no son aplicables ni accesibles para el fútbol sala, especialmente en contextos no profesionales. El análisis tradicional depende de la observación manual y la anotación subjetiva, procesos intensivos en tiempo y susceptibles a errores.
+El fútbol sala, por su dinamismo y complejidad táctica, requiere un análisis detallado. Sin embargo, la mayoría de herramientas avanzadas desarrolladas para otros deportes no son aplicables ni accesibles para el fútbol sala, especialmente en contextos no profesionales. El análisis tradicional depende de la observación manual y la anotación subjetiva, procesos intensivos en tiempo y susceptibles a errores \cite{paulichen2020analysis, de2017vision}.
 
 La motivación principal de este trabajo es democratizar el acceso a herramientas avanzadas de análisis en fútbol sala, desarrollando un sistema que automatice la extracción de datos relevantes mediante IA y visión por computador. Esto incluye la detección y seguimiento de jugadores y balón, así como la identificación de eventos clave y patrones tácticos. Un sistema así proporcionará una base objetiva para evaluar el rendimiento, diseñar entrenamientos, preparar estrategias y facilitar el scouting.
 
-La comunidad científica ha mostrado un interés creciente en la aplicación de IA al análisis deportivo \cite{goodfellow2016deep}. Los avances en detección de objetos \cite{redmon2016you, ren2015faster} y seguimiento multi-objeto \cite{wojke2017simple} sientan las bases para soluciones específicas en fútbol sala. Sin embargo, la literatura sobre sistemas abiertos y accesibles para este deporte es escasa, existiendo principalmente soluciones comerciales cerradas \cite{pernetta2019futsalnet}. Este proyecto pretende cubrir ese vacío, aportando una solución innovadora, sencilla y económicamente viable, con impacto real en la forma de analizar y entender el fútbol sala.
+La comunidad científica ha mostrado un interés creciente en la aplicación de IA al análisis deportivo \cite{goodfellow2016deep}. Los avances en detección de objetos \cite{redmon2016you, ren2015faster, lin2017focal} y seguimiento multi-objeto \cite{wojke2017simple, zhang2022bytetrack} sientan las bases para soluciones específicas en fútbol sala. Sin embargo, la literatura sobre sistemas abiertos y accesibles para este deporte es escasa, existiendo principalmente soluciones comerciales cerradas \cite{pernetta2019futsalnet, paulichen2020analysis}. Este proyecto pretende cubrir ese vacío, aportando una solución innovadora, sencilla y económicamente viable, con impacto real en la forma de analizar y entender el fútbol sala.
 
 
 \section{Planteamiento del trabajo}
@@ -44,12 +44,12 @@ El principal problema abordado en este trabajo es la ausencia de sistemas autom�
 
 La propuesta consiste en diseñar, desarrollar y evaluar un sistema basado en visión por computador e inteligencia artificial para el análisis semiautomático de partidos de fútbol sala. El proyecto se centra en:
 \begin{enumerate}
-    \item Detección y seguimiento de jugadores y balón a partir de grabaciones de vídeo.
-    \item Extracción de datos y eventos clave (disparos, saques de esquina, situaciones de superioridad/inferioridad, etc.).
-    \item Generación de métricas y visualizaciones útiles para el análisis táctico y técnico (por ejemplo, radar cenital).
+  \item Detección y seguimiento de jugadores y balón a partir de grabaciones de vídeo.
+  \item Extracción de datos y eventos clave (disparos, saques de esquina, situaciones de superioridad/inferioridad, etc.).
+  \item Generación de métricas y visualizaciones útiles para el análisis táctico y técnico (por ejemplo, radar cenital).
 \end{enumerate}
 
-El objetivo es doble: por un lado, explorar la viabilidad técnica de aplicar algoritmos de visión por computador y aprendizaje profundo a los retos específicos del fútbol sala (alta velocidad, oclusiones frecuentes); por otro, crear una herramienta funcional que demuestre el valor añadido de esta tecnología para la comunidad. El trabajo se enmarca en la IA, empleando técnicas de aprendizaje profundo para modelos de detección de objetos (jugadores, porterías, balón, área), algoritmos de seguimiento (\textit{tracking}) y reconocimiento de acciones o eventos \cite{carreira2017quo}. La ingeniería de software será clave para desarrollar una aplicación coherente, usable y atractiva.
+El objetivo es doble: por un lado, explorar la viabilidad técnica de aplicar algoritmos de visión por computador y aprendizaje profundo a los retos específicos del fútbol sala (alta velocidad, oclusiones frecuentes); por otro, crear una herramienta funcional que demuestre el valor añadido de esta tecnología para la comunidad. El trabajo se enmarca en la IA, empleando técnicas de aprendizaje profundo para modelos de detección de objetos (jugadores, porterías, balón, área), algoritmos de seguimiento (\textit{tracking}) y reconocimiento de acciones o eventos \cite{carreira2017quo, feichtenhofer2019slowfast, bertasius2021space}. La ingeniería de software será clave para desarrollar una aplicación coherente, usable y atractiva.
 
 
 
@@ -58,14 +58,14 @@ El objetivo es doble: por un lado, explorar la viabilidad técnica de aplicar al
 
 El documento se organiza en los siguientes capítulos, cada uno con un objetivo concreto:
 \begin{description}
-    \item[Capítulo 1: Introducción.] Expone la motivación, el problema, los objetivos y la justificación, y presenta la estructura general de la memoria.
-    \item[Capítulo 2: Contexto y estado del arte.] Analiza el contexto del fútbol sala y revisa la literatura científica y técnica sobre visión por computador aplicada al análisis deportivo, identificando vacíos y oportunidades.
-    \item[Capítulo 3: Objetivos y metodología.] Define el objetivo general y los específicos (siguiendo el enfoque SMART), y detalla la metodología empleada, desde la revisión bibliográfica hasta la evaluación experimental.
-    \item[Capítulo 4: Identificación de requisitos.] Traduce las necesidades detectadas en requisitos funcionales y no funcionales que guían el desarrollo del sistema.
-    \item[Capítulo 5: Descripción de la herramienta.] Detalla la arquitectura, el desarrollo, la implementación técnica, la interfaz de usuario y las limitaciones, apoyándose en diagramas y capturas.
-    \item[Capítulo 6: Evaluación.] Presenta la evaluación funcional y de usabilidad, recoge valoraciones de expertos y analiza el impacto y aplicabilidad de la herramienta.
-    \item[Capítulo 7: Conclusiones y trabajo futuro.] Resume las aportaciones y resultados, discute limitaciones y propone líneas de investigación y desarrollo futuras.
-    \item[Anexos.] Incluye material complementario relevante: código, scripts, configuraciones, ejemplos de datos y gráficas de resultados.
+  \item[Capítulo 1: Introducción.] Expone la motivación, el problema, los objetivos y la justificación, y presenta la estructura general de la memoria.
+  \item[Capítulo 2: Contexto y estado del arte.] Analiza el contexto del fútbol sala y revisa la literatura científica y técnica sobre visión por computador aplicada al análisis deportivo, identificando vacíos y oportunidades.
+  \item[Capítulo 3: Objetivos y metodología.] Define el objetivo general y los específicos (siguiendo el enfoque SMART), y detalla la metodología empleada, desde la revisión bibliográfica hasta la evaluación experimental.
+  \item[Capítulo 4: Identificación de requisitos.] Traduce las necesidades detectadas en requisitos funcionales y no funcionales que guían el desarrollo del sistema.
+  \item[Capítulo 5: Descripción de la herramienta.] Detalla la arquitectura, el desarrollo, la implementación técnica, la interfaz de usuario y las limitaciones, apoyándose en diagramas y capturas.
+  \item[Capítulo 6: Evaluación.] Presenta la evaluación funcional y de usabilidad, recoge valoraciones de expertos y analiza el impacto y aplicabilidad de la herramienta.
+  \item[Capítulo 7: Conclusiones y trabajo futuro.] Resume las aportaciones y resultados, discute limitaciones y propone líneas de investigación y desarrollo futuras.
+  \item[Anexos.] Incluye material complementario relevante: código, scripts, configuraciones, ejemplos de datos y gráficas de resultados.
 \end{description}
 
 En conjunto, este trabajo aspira a definir e implementar un sistema de análisis semiautomático para fútbol sala, contribuyendo tanto al avance científico como a la mejora práctica en el ámbito deportivo.

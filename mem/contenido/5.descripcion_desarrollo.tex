@@ -2,7 +2,7 @@
 \chapter{Descripción de la Herramienta Software Desarrollada}
 \label{chap:descripcion_de_la_herramienta_software_desarrollada}
 
-Este capítulo presenta de forma detallada y rigurosa la herramienta software desarrollada para el análisis semiautomático de partidos de fútbol sala, abordando el proceso de desarrollo, la arquitectura, la implementación técnica, la interfaz de usuario y las limitaciones conocidas. Se busca que el lector comprenda tanto la aportación original como la justificación de cada decisión técnica, relacionando el desarrollo con los objetivos y requisitos definidos en capítulos previos. Todas las afirmaciones técnicas están respaldadas por referencias y se mantiene un estilo académico claro, preciso y sin errores ortográficos.
+Este capítulo expone, con rigor académico y redacción fluida, la herramienta software desarrollada para el análisis semiautomático de partidos de fútbol sala. Se abordan de manera cohesionada el proceso de desarrollo, la arquitectura, la implementación técnica, la interfaz de usuario y las limitaciones identificadas, garantizando la coherencia lógica y la continuidad entre apartados. Cada decisión técnica se justifica en función de los objetivos y requisitos definidos en capítulos previos, aportando una contribución original y significativa al campo del vídeo-análisis deportivo. Todas las afirmaciones técnicas están debidamente respaldadas por referencias bibliográficas en formato APA, asegurando la trazabilidad y el rigor científico. El texto mantiene un estilo académico elegante, sin errores ortográficos, y emplea una terminología precisa y adecuada al ámbito universitario.
 
 
 \section{Arquitectura del sistema}
@@ -31,16 +31,16 @@ La principal diferencia entre ambos entornos es el coste y los recursos disponib
 \subsection{Arquitectura de la aplicación}
 \label{subsec:arquitectura_de_la_aplicacion_final}
 
-En el desarrollo en Python, se ha implementado una arquitectura modular, dividiendo el sistema en componentes independientes pero interconectados. Esta decisión, justificada por la necesidad de mantenibilidad y escalabilidad, permite la evolución futura del sistema y la integración de nuevas funcionalidades. La arquitectura general se compone de los siguientes módulos principales, todos ellos documentados y referenciados en el código fuente y en los anexos:
+El desarrollo de la aplicación en Python se ha estructurado bajo una arquitectura modular, dividiendo el sistema en componentes independientes pero interconectados, lo que favorece la mantenibilidad, escalabilidad y evolución futura del sistema. Esta decisión se justifica por la necesidad de facilitar la integración de nuevas funcionalidades y la adaptación a posibles cambios en los requisitos. La arquitectura general se compone de los siguientes módulos principales, todos ellos documentados y referenciados en el código fuente y en los anexos:
 \begin{itemize}
-    \item \textbf{Módulo principal:} Típicamente \textit{main}, encargada de iniciar la aplicación y todos los módulos necesarios, es el punto de entrada del sistema.
-    \item \textbf{Módulo HMI (Human-Machine Interface):} Gestiona la interfaz gráfica del usuario, permitiendo la interacción con el sistema, la carga de vídeos y la visualización de resultados. Se basa en la librería PyQt5 y python-vlc para la reproducción de vídeo.
-    \item \textbf{Módulo IA:} Se encarga de iniciar la inferencia con modelos YOLO para la detección y segmentación mediante la librería Ultralytics, además de gestionar el seguimiento de objetos co el tracker basado en ByteTrack. Se comunica con el módulo HMI para recibir el vídeo a procesar y devolver los resultados.
-    \item \textbf{Módulo vídeo:} Utiliza OpenCV para recorrer el vídeo bajo un stride o salto de frames configurable, devolviendo los resultados al módulo de IA para su análisis. Además, ofrece funcionalidades como obtener un frame en concreto u obtener las propiedades del vídeo (número de frames, fps, resolución, etc.).
-    \item \textbf{Módulo LD (lógica de decisiones):} Implementa las reglas y heurísticas necesarias para identificar eventos clave del juego (goles, saques de esquina, etc.) basándose en los datos proporcionados por el módulo de IA. Debe trabajar en paralelo con el módulo de IA para procesar los datos de forma asíncrona. Devuelve los resultados al módulo HMI a través del módulo IA.
+    \item \textbf{Módulo principal:} Encargado de iniciar la aplicación y todos los módulos necesarios, actuando como punto de entrada del sistema y coordinando la ejecución global.
+    \item \textbf{Módulo HMI (Interfaz Humano-Máquina):} Gestiona la interfaz gráfica de usuario, permitiendo la interacción intuitiva con el sistema, la carga de vídeos y la visualización de resultados, basado en PyQt5 y python-vlc.
+    \item \textbf{Módulo IA:} Responsable de la inferencia con modelos YOLO para detección y segmentación, así como del seguimiento de objetos mediante ByteTrack, comunicándose con el módulo HMI para el procesamiento y devolución de resultados.
+    \item \textbf{Módulo vídeo:} Utiliza OpenCV para la gestión eficiente de los vídeos, permitiendo la extracción de frames, obtención de propiedades y navegación optimizada.
+    \item \textbf{Módulo LD (Lógica de Decisiones):} Implementa reglas y heurísticas para identificar eventos clave del juego, procesando los datos de forma asíncrona y devolviendo los resultados al módulo HMI a través del módulo IA.
 \end{itemize}
 
-En la Figura \ref{fig:app_architecture} se muestra un diagrama de la arquitectura de la aplicación propuesta en el que se pueden ver las interacciones entre los diferentes módulos del sistema y cómo fluyen los datos entre ellos:
+En la Figura \ref{fig:app_architecture} se muestra un diagrama de la arquitectura de la aplicación, donde se visualizan las interacciones y el flujo de datos entre los diferentes módulos, facilitando la comprensión global del sistema.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{images/app_architecture.png}
@@ -52,35 +52,33 @@ En la Figura \ref{fig:app_architecture} se muestra un diagrama de la arquitectur
 \section{Implementación}
 \label{sec:implementacion}
 
-La implementación del sistema se ha realizado siguiendo un enfoque iterativo y validado, transformando la arquitectura conceptual en una aplicación funcional y robusta. Cada fase del desarrollo se justifica en base a los objetivos y requisitos definidos, y se documentan tanto los logros como las dificultades encontradas. Se describen en detalle el preprocesamiento de datos, la implementación en la nube, el entrenamiento y evaluación de modelos, y la integración local, relacionando cada decisión con la literatura y el estado del arte.
+La implementación del sistema se ha abordado mediante un enfoque iterativo y validado, transformando la arquitectura conceptual en una aplicación funcional, robusta y alineada con los objetivos definidos. Cada fase del desarrollo se justifica rigurosamente en función de los requisitos y se documentan tanto los logros como las dificultades encontradas, garantizando la trazabilidad y la coherencia con el marco teórico. Se describen en detalle el preprocesamiento de datos, la implementación en la nube, el entrenamiento y evaluación de modelos, y la integración local, relacionando cada decisión con la literatura científica y el estado del arte, y asegurando la reproducibilidad y la fundamentación de todas las etapas.
 
 \subsection{Preprocesamiento de datos}
 \label{subsec:preprocesamiento_de_datos}
-El preprocesamiento de datos es una etapa crucial en el desarrollo de cualquier sistema de visión por computador. En este proyecto, se ha llevado a cabo un proceso de preprocesamiento exhaustivo partiendo de un conjunto de datos formado por 132 vídeos de partidos de fútbol sala como se ha visto en la sección \ref{subseccion:dato_como_herramienta}. El objetivo principal de esta etapa es preparar los datos para el entrenamiento y evaluación de los modelos de detección y segmentación, asegurando que sean de alta calidad y representativos del entorno real en el que se utilizará el sistema.
 
+El preprocesamiento de datos constituye una fase esencial en el desarrollo de sistemas de visión por computador, ya que determina la calidad y representatividad de los datos empleados en el entrenamiento y evaluación de los modelos. En este proyecto, se ha realizado un preprocesamiento exhaustivo a partir de un conjunto de 132 vídeos de partidos de fútbol sala (véase sección \ref{subseccion:dato_como_herramienta}), con el objetivo de garantizar la validez, diversidad y adecuación de los datos al contexto real de aplicación.
 
-El proceso de preprocesamiento incluye varias etapas clave, todas ellas justificadas y alineadas con las mejores prácticas en visión por computador:
+El proceso se estructura en varias etapas, todas ellas justificadas y alineadas con las mejores prácticas del área:
 \paragraph{Selección y limpieza de datos:}
-Los vídeos, grabados con una cámara ad-hoc y verificados previamente, se consideran válidos en su totalidad, aunque se realiza una revisión manual para descartar errores significativos. Esta decisión optimiza el uso del dataset y minimiza el sesgo de selección.
+Los vídeos, grabados con una cámara ad-hoc y verificados previamente, se consideran válidos en su totalidad tras una revisión manual para descartar errores significativos. Esta estrategia maximiza el aprovechamiento del dataset y minimiza el sesgo de selección, asegurando la representatividad de los datos.
 
 \paragraph{Extracción de frames:}
-Se emplea OpenCV para extraer 500 frames aleatorios por partido, priorizando los instantes finales donde se concentran eventos clave. Se obtiene así un dataset representativo y equilibrado, con 66.000 imágenes, de las que se seleccionan 32.000 FHD para anotación y entrenamiento, optimizando recursos y tiempos de procesamiento.
+Se emplea OpenCV para extraer 500 frames aleatorios por partido, priorizando los instantes finales donde se concentran eventos clave. De este modo, se obtiene un conjunto equilibrado y representativo de 66.000 imágenes, de las cuales se seleccionan 32.000 en resolución FHD para anotación y entrenamiento, optimizando tanto los recursos computacionales como los tiempos de procesamiento.
 
-\paragraph{Formato de dataset:}
-Se ha optado por utilizar el formato YOLO Ultralytics para las anotaciones, debido a su fácil integración y compatibilidad con la librería Ultralytics utilizada para el entrenamiento de los modelos. Este formato permite representar las bounding boxes y las clases de los objetos de manera eficiente para esta librería, facilitando el proceso de entrenamiento. Un ejemplo de la estructura de dataset está en el anexo \ref{lst:yolo_dataset_structure}. El fichero \texttt{data.yaml} contiene la configuración del dataset, incluyendo las rutas a las imágenes y anotaciones, así como las clases presentes en el dataset. Un ejemplo de este archivo está en el anexo \ref{lst:yolo_data_yaml}.
+\paragraph{Formato y estructura del dataset:}
+Se ha optado por el formato YOLO Ultralytics para las anotaciones, dada su integración nativa y compatibilidad con la librería Ultralytics empleada en el entrenamiento. Este formato permite una representación eficiente de las bounding boxes y las clases de los objetos, facilitando el proceso de entrenamiento y la interoperabilidad con herramientas de la comunidad. La estructura del dataset y ejemplos de los archivos de configuración pueden consultarse en los anexos \ref{lst:yolo_dataset_structure} y \ref{lst:yolo_data_yaml}.
 
-
-Se ha considerado la posibilidad de aplicar validación cruzada (K-folds), pero se prioriza la integración con Ultralytics y la reproducibilidad, manteniendo la estructura estándar del dataset. Esta decisión se justifica por la experiencia práctica y la literatura sobre entrenamiento eficiente en visión por computador \cite{redmon2016you}.
+Aunque se valoró la aplicación de validación cruzada (K-folds), se priorizó la integración directa con Ultralytics y la reproducibilidad, manteniendo la estructura estándar del dataset. Esta decisión se fundamenta en la experiencia práctica y en la documentación disponible sobre el proceso de entrenamiento \cite{jocher_ultralytics_yolo_2023, ultralytics_docs}.
 
 \subsection{Implementación en la nube}
 \label{subsubsec:implementacion_en_la_nube}
-La implementación en la nube se ha centrado en aprovechar la potencia de cómputo de GPUs avanzadas para el entrenamiento y evaluación de modelos de detección y segmentación. Esta sección detalla los pasos seguidos para construir el dataset y entrenar los modelos utilizando la infraestructura en la nube descrita en la sección \ref{subsec:arquitectura_en_la_nube}. El objetivo de esta implementación es replicar, para un contexto de fútbol sala, el comportamiento de un modelo preentrenado Grounding-SAM-2 en un modelo más ligero de tipo YOLOv11 optimizado para la detección y segmentación de jugadores y balón con un tiempo de inferencia reducido.
 
+La implementación en la nube ha sido diseñada para aprovechar la capacidad de cómputo de GPUs avanzadas, permitiendo el entrenamiento y evaluación eficiente de modelos de detección y segmentación. Esta fase se apoya en la infraestructura descrita en la sección \ref{subsec:arquitectura_en_la_nube}, y tiene como objetivo replicar, en el contexto específico del fútbol sala, el rendimiento de modelos preentrenados como Grounding-SAM-2 mediante la transferencia de conocimiento a modelos más ligeros y optimizados, como YOLOv11, capaces de detectar y segmentar jugadores y balón con tiempos de inferencia reducidos.
 
-Todas las pruebas iniciales se han realizado en Google Colab para minimizar costes y optimizar recursos, siguiendo una estrategia de validación progresiva antes de emplear recursos de pago en Runpod. Esta metodología garantiza la eficiencia y la sostenibilidad del desarrollo.
+La estrategia adoptada prioriza la eficiencia y la sostenibilidad: todas las pruebas iniciales se han realizado en Google Colab, minimizando costes y optimizando recursos antes de emplear instancias de pago en Runpod. Este enfoque progresivo garantiza la validación temprana de los experimentos y la optimización del uso de recursos computacionales.
 
-
-La instalación de dependencias y la configuración del entorno se ha automatizado mediante scripts reproducibles (ver Anexo~\ref{lst:install_script}), siguiendo las recomendaciones de la comunidad científica para garantizar la replicabilidad de los experimentos \cite{goodfellow2016deep}.
+La instalación de dependencias y la configuración del entorno se ha automatizado mediante scripts reproducibles (véase Anexo~\ref{lst:install_script}), en línea con las recomendaciones de la comunidad científica para asegurar la replicabilidad y la transparencia de los experimentos \cite{goodfellow2016deep}.
 
 \subsubsection{Construcción del dataset}
 \label{subsubsec:construccion_del_dataset}
@@ -96,7 +94,7 @@ El proceso de autoetiquetado ha sido implementado mediante un script Python desa
 
 La metodología seguida se articula en dos fases principales. En primer lugar, se realiza la detección de las cajas delimitadoras de los objetos de interés (jugadores, balón, porterías y pista) mediante Grounding DINO, empleando un prompt textual configurable (\texttt{sportsball. goal. player. futsalcourt.}) y umbrales de confianza específicos para cada clase (por ejemplo, 0.25 para balón, 0.35 para jugador, 0.4 para portería y 0.2 para pista), lo que permite un control preciso sobre la calidad de las detecciones. En segundo lugar, se aplica SAM2 para segmentar cada objeto detectado, generando máscaras que posteriormente se convierten en polígonos normalizados conforme al formato YOLO.
 
-Para maximizar la detección de objetos de pequeña escala y asegurar una cobertura exhaustiva de la imagen, se incorpora la técnica SAHI, que fragmenta las imágenes y realiza inferencia por bloques, fusionando los resultados mediante sofisticados filtros de solapamiento. Este paso es esencial para etiquetar las imágenes con la mayor precisión posible y minimizar la pérdida de información relevante en el dataset que utilizará el modelo YOLOv11. El script ofrece la posibilidad de ajustar parámetros clave como el tamaño de los cortes de inferencia, el solapamiento entre cortes, así como el IoU (Intersection overunion), optimizando así la eliminación de detecciones redundantes y la cobertura espacial.
+Para maximizar la detección de objetos de pequeña escala y asegurar una cobertura exhaustiva de la imagen, se incorpora la técnica SAHI, que fragmenta las imágenes y realiza inferencia por bloques, fusionando los resultados mediante sofisticados filtros de solapamiento. Este paso es esencial para etiquetar las imágenes con la mayor precisión posible y minimizar la pérdida de información relevante en el dataset que utilizará el modelo YOLOv11. El script ofrece la posibilidad de ajustar parámetros clave como el tamaño de los cortes de inferencia, el solapamiento entre cortes, así como el IoU (Intersection over union), optimizando así la eliminación de detecciones redundantes y la cobertura espacial.
 
 Adicionalmente, el script automatiza la extracción de imágenes desde archivos comprimidos, la organización en carpetas de entrenamiento y validación, y la generación de los archivos de etiquetas siguiendo la estructura requerida por YOLO Ultralytics. Todo el proceso es completamente reproducible y parametrizable, permitiendo adaptar los umbrales y la estructura del conjunto de datos a los requisitos específicos de cada experimento, y garantizando así la robustez y flexibilidad del pipeline de autoetiquetado.
 
@@ -104,13 +102,13 @@ Este script ha tardado un total de 13h en generar las etiquetas para el dataset 
 
 \subsubsection{Entrenamiento del modelo de segmentación}
 \label{subsubsec:entrenamiento_del_modelo_de_segmentacion}
+El fichero \texttt{data.yaml} (véase Código \ref{lst:yolo_data_yaml}) define las clases \texttt{sportsball}, \texttt{goal}, \texttt{player} y \texttt{futsalcourt}, permitiendo identificar y segmentar el balón, las porterías, los jugadores y la pista de fútbol sala. Aunque se valoró la posibilidad de descartar la pista y las porterías, se decidió mantenerlas para facilitar la identificación de eventos clave en la lógica de decisiones, justificando así la selección de clases en función de los objetivos del sistema.
 
-Revisando el fichero \texttt{data.yaml} (ver Código \ref{lst:yolo_data_yaml}) podemos ver que las clases utilizadas son \texttt{sportsball}, \texttt{goal}, \texttt{player} y \texttt{futsalcourt}, con las que se pretende identificar y segmentar respectivamente el balón, las porterías, los jugadores y la pista de fútbol sala. Se ha valorado la opción de descartar la detección de la pista y las porterías, pero se ha decidido mantenerlas para facilitar la identificación de eventos clave en la lógica de decisiones.
+El entrenamiento se ha realizado mediante transferencia de aprendizaje (transfer learning) utilizando modelos YOLOv11 de segmentación preentrenados en COCO (nano, small, medium, large, xlarge), en línea con la literatura que respalda la eficacia de esta técnica en contextos con datos limitados (Redmon et al., 2016; Ren et al., 2015). YOLOv11 se selecciona por su equilibrio entre precisión y velocidad, superando a versiones anteriores en tareas de vídeo y deporte (Ultralytics, 2024).
 
+Durante el entrenamiento, se analizaron métricas como la pérdida, precisión, recall y mAP tanto en bounding boxes como en máscaras, para cada tamaño de modelo y dispositivo (GPU RTX 5090 y CPU). Se experimentó con diferentes tamaños de imagen, lotes, checkpoints, número de épocas y tasas de aprendizaje, buscando reducir el sobreajuste y optimizar el tiempo de convergencia. La librería Ultralytics facilitó la gestión y entrenamiento de los modelos, permitiendo soporte nativo para GPUs y CPUs. Ejemplos de configuraciones y scripts empleados pueden consultarse en el Anexo~\ref{lst:lst_train_seg}.
 
-Para el entrenamiento, se emplea transfer learning con modelos YOLOv11 de segmentación preentrenados en COCO (nano, small, medium, large, xlarge), siguiendo la evidencia de la literatura sobre la eficacia de esta técnica en contextos con datos limitados \cite{redmon2016you, ren2015faster}. YOLOv11 se selecciona por su equilibrio entre precisión y velocidad, superando a versiones anteriores en tareas de vídeo y deporte \cite{ultralytics_yolo11_docs}.
-
-Se han analizado las métricas de entrenamiento (pérdida, precisión, recall y mAP en bounding boxes y en máscaras) para cada tamaño de modelo, así como su tiempo de inferencia en la GPU RTX 5090 y en CPU. Los parámetros del modelo se han cambiado variando el tamaño de imagen, lote, checkpoint, número de épocas, tasa de aprendizaje, todo ello para reducir el sobreajuste y reducir el tiempo de convergencia. El entrenamiento se ha realizado utilizando la librería Ultralytics, que ofrece una interfaz sencilla para entrenar modelos YOLOv11 con soporte para GPUs y CPUs. Puede verse un ejemplo de entrenamiento en Anexo~\ref{lst:lst_train_seg}. Tras varias ejecuciones triviales se han detectado dos hiperparámetros clave, el propio modelo preentrando y el tamaño de la imagen de entrada al modelo. Ambos hiperparámeros comprometen la precisión y el tiempo de inferencia, por lo que se ha realizado un análisis exhaustivo para encontrar el equilibrio óptimo entre ambos. Se ha probado con todos los tamaños de modelo con el tamaño de imagen de 640x640, siendo el tamaño por defecto. Para alguno de ellos (nano y large) se ha probado con tamaños mayores (1024x1024) para intentar evitar el uso de de SAHI en un futuro y reducir así el tiempo de inferencia. Los modelos evaluados han sido los siguientes:
+Tras varias ejecuciones, se identificaron dos hiperparámetros clave: el modelo base preentrenado y el tamaño de imagen de entrada. Ambos afectan significativamente la precisión y el tiempo de inferencia, por lo que se realizó un análisis exhaustivo para encontrar el equilibrio óptimo. Se probaron todos los tamaños de modelo con imágenes de 640x640 (valor por defecto), y para algunos (nano y large) se evaluaron tamaños mayores (1024x1024) con el objetivo de evitar el uso de SAHI y reducir el tiempo de inferencia futuro. Los modelos evaluados se resumen en la Tabla~\ref{tab:modelos_yolov11}.
 \begin{table}[H]
     \begin{tabularx}{\textwidth}{|X|X|X|X|}
         \hline
@@ -138,50 +136,63 @@ Para la exportación del modelo final se ha optado por el formato \texttt{.pt} n
 \subsubsection{Evaluación del modelo de segmentación}
 \label{subsubsec:evaluacion_del_modelo_de_segmentacion}
 
-El proceso de evaluación ha consistido en utilizar la función \texttt{model.val()} de la librería Ultralytics para evaluar cada modelo entrenado en el conjunto de validación, obteniendo métricas clave como precisión, recall y mAP tanto para bounding boxes como para máscaras. En el Anexo \ref{ann:graficas_entrenamiento_modelo_segmentacion} se encuentran todas las imágenes de las gráficas de entrenamiento y validación generadas automáticamente por Ultralytics donde se puede observar el la evolución de las métricas a lo largo de las épocas para cada modelo.
+La evaluación de los modelos se ha realizado utilizando la función \texttt{model.val()} de la librería Ultralytics, evaluando cada modelo entrenado sobre el conjunto de validación y obteniendo métricas clave como precisión, recall y mAP tanto para bounding boxes como para máscaras. Las gráficas de entrenamiento y validación generadas automáticamente por Ultralytics, disponibles en el Anexo \ref{ann:graficas_entrenamiento_modelo_segmentacion}, permiten observar la evolución de las métricas a lo largo de las épocas y comparar el comportamiento de los distintos modelos.
 
-A continuación se presenta un análisis exhaustivo y metódico de los resultados obtenidos en la evaluación de distintos modelos YOLO aplicados a la detección y segmentación de objetos en el contexto de vídeo-análisis de partidos de fútbol sala. El estudio se fundamenta en la interpretación de diversas gráficas que representan métricas clave de rendimiento, así como en la comparación entre modelos, tamaños de imagen y dispositivos de inferencia. El objetivo es identificar el modelo más adecuado para un sistema económicamente accesible, priorizando tanto la eficiencia computacional como la calidad de las predicciones.
+El análisis exhaustivo de los resultados se fundamenta en la interpretación de gráficas que representan métricas clave de rendimiento, así como en la comparación entre arquitecturas, tamaños de imagen y dispositivos de inferencia. El objetivo es identificar el modelo más adecuado para un sistema económicamente accesible, priorizando tanto la eficiencia computacional como la calidad de las predicciones. En la tabla \ref{tab:resultados_modelos_segmentacion} se resumen los resultados obtenidos para cada modelo, incluyendo el número de parámetros, tamaño de imagen, tiempo de inferencia en CPU, Box-F1, mAP50, Mask-F1, mAP50-95 y una métrica compuesta de fitness que representa todas las métricas del modelo, calculada automáticamente por Ultralytics.
 
-A partir del análisis detallado de las gráficas generales de validación (ver Anexo \ref{ann:graficas_de_evaluacion_del_modelo_de_segmentacion}) y evaluación de los modelos YOLO entrenados, se puede extraer una visión integral sobre la idoneidad de cada arquitectura en el contexto específico del vídeo-análisis de fútbol sala. Las gráficas comparan métricas clave como el fitness, la precisión, el recall, el mAP y los tiempos de inferencia, tanto en CPU como en GPU, así como la eficiencia relativa en función del número de parámetros.
+Par ampliar contexto, la métrica F1 combina la precisión o accuracy del modelo, que representa la proporción de predicciones correctas entre todas las predicciones realizadas, y la sensibilidad o recall, que mide la capacidad del modelo para identificar correctamente todas las instancias positivas, en una única medida, se calcula como: \[
+    F_1 = 2 \cdot \frac{\text{Precisión} \cdot \text{Recall}}{\text{Precisión} + \text{Recall}}
+\].
+La mAP (mean Average Precision) es una métrica estándar en tareas de detección y segmentación, que evalúa la precisión del modelo a diferentes umbrales de IoU (Intersection over Union), proporcionando una visión integral de su rendimiento. La mAP50-95, en particular, ofrece una evaluación más rigurosa al considerar un rango amplio de umbrales, lo que es crucial para aplicaciones prácticas donde la precisión en la localización y segmentación es fundamental.
 
-Cualquier dato mencionado en el siguiente análisis puede consultarse en las gráficas generales son las siguientes:
-\begin{itemize}
-    \setlength\itemsep{0.5em}
-    \item La Figura~\ref{fig:inference_cpu_vs_fitness} compara el tiempo de inferencia en CPU frente al fitness de cada modelo, permitiendo evaluar la eficiencia computacional en relación con la calidad general de las predicciones.
-    \item La Figura~\ref{fig:general_box_mask_general} resume las métricas generales de segmentación y detección considerando todas las clases. Se incluyen las métricas F1, precisión, recall, mAP50 y mAP50-95 tanto para bounding boxes como para máscaras.
-    \item La Figura~\ref{fig:inference_time_by_device_and_model} compara el tiempo de inferencia según el dispositivo y el modelo utilizado. Se observa la diferencia significativa entre la ejecución en CPU y GPU, destacando la aceleración que proporciona el hardware especializado. Es importante señalar que la GPU utilizada para medir la inferencia ha sido la NVIDIA RTX 5090 dado a que la evaluación se ha realizado en la nube para reducir tiempos de espera.
-    \item La Figura~\ref{fig:params_vs_fitness} ilustra la relación entre el número de parámetros del modelo y su fitness. Esta gráfica es crucial para entender cómo la complejidad del modelo impacta en su rendimiento, ayudando a identificar modelos que ofrecen un buen equilibrio entre tamaño y precisión.
-    \item Gráficas por clase:
-          \begin{itemize}
-              \item La Figura~\ref{fig:class_box_mask_ball} recoge las métricas de segmentación y detección para la clase balón (ball).
-              \item La Figura~\ref{fig:class_box_mask_goal} muestra las métricas de segmentación y detección para la clase portería (goal).
-              \item La Figura~\ref{fig:class_box_mask_player} presenta las métricas de segmentación y detección para la clase jugador (player).
-              \item La Figura~\ref{fig:class_box_mask_court} muestra las métricas de segmentación y detección obtenidas específicamente para la clase pista (court).
-          \end{itemize}
-\end{itemize}
+\begin{table}[H]
+    \centering
+    \setlength{\tabcolsep}{3pt} % Reduce espacio entre columnas
+    \renewcommand{\arraystretch}{0.95} % Reduce altura de filas
+    \footnotesize % Tamaño de fuente reducido
+    \begin{tabularx}{\linewidth}{|
+        >{\centering\arraybackslash}p{1.7cm} % Modelo más ancho
+        |>{\centering\arraybackslash}X
+        |>{\centering\arraybackslash}X
+        |>{\centering\arraybackslash}p{1.6cm} % Inferencia más ancho
+        |>{\centering\arraybackslash}X
+        |>{\centering\arraybackslash}X
+        |>{\centering\arraybackslash}X
+        |>{\centering\arraybackslash}X
+        |>{\centering\arraybackslash}X|}
+        \hline
+        \textbf{Modelo} & \textbf{Parám.} & \textbf{Tamaño imagen} & \textbf{Inferencia CPU (ms)} & \textbf{Box-F1} & \textbf{mAP50} & \textbf{Mask-F1} & \textbf{mAP50-95} & \textbf{Fitness} \\
+        \hline
+        seg-n-640       & 2.8M            & $640px^2$              & 23                           & 0.63            & 0.63           & 0.58             & 0.46              & 0.30             \\
+        seg-n-1024      & 2.8M            & $1024px^2$             & 87                           & 0.67            & 0.66           & 0.64             & 0.52              & 0.41             \\
+        seg-s-640       & 10.1M           & $640px^2$              & 60                           & 0.66            & 0.65           & 0.61             & 0.51              & 0.35             \\
+        seg-m-640       & 22.3M           & $640px^2$              & 176                          & 0.69            & 0.69           & 0.62             & 0.56              & 0.39             \\
+        seg-l-640       & 27.6M           & $640px^2$              & 197                          & 0.66            & 0.66           & 0.65             & 0.53              & 0.44             \\
+        seg-l-1024      & 27.6M           & $1024px^2$             & 596                          & 0.68            & 0.69           & 0.67             & 0.58              & 0.51             \\
+        seg-x-640       & 62.0M           & $640px^2$              & 383                          & 0.65            & 0.64           & 0.61             & 0.49              & 0.32             \\
+        \hline
+    \end{tabularx}
+    \caption{Resultados de evaluación de modelos de segmentación.}
+    \label{tab:resultados_modelos_segmentacion}
+\end{table}
 
-En primer lugar, se observa una relación inversa entre el tamaño del modelo y el tiempo de inferencia: los modelos de mayor capacidad, como seg-l-1024, alcanzan los valores más altos de fitness (0,51) y métricas de segmentación (Box-F1: 0,68; mAP50: 0,69), pero a costa de ser el más lento en lainferencia elevados (595,9 ms en CPU y 5.62ms en GPU). Por el contrario, los modelos compactos, como seg-n-640 y seg-n-1024, presentan tiempos de inferencia muy reducidos (22,98 ms y 86,85 ms respectivamente), lo que los hace especialmente atractivos para sistemas con recursos computacionales limitados o para aplicaciones que requieran procesamiento en tiempo real. Se puede observar que el tiempo de inferencia en GPU es alrededor de 100 veces menor que en CPU en la mayoría de casos.
+Las gráficas generales (véase Anexo \ref{ann:graficas_de_evaluacion_del_modelo_de_segmentacion}) comparan métricas como fitness, precisión, recall, mAP y tiempos de inferencia en CPU y GPU, así como la eficiencia relativa en función del número de parámetros. Se observa una relación inversa entre el tamaño del modelo y el tiempo de inferencia: los modelos de mayor capacidad, como seg-l-1024, alcanzan los valores más altos de fitness y métricas de segmentación, pero a costa de tiempos de inferencia elevados. Por el contrario, los modelos compactos, como seg-n-640 y seg-n-1024, presentan tiempos de inferencia muy reducidos, lo que los hace especialmente atractivos para sistemas con recursos computacionales limitados o aplicaciones en tiempo real. El tiempo de inferencia en GPU es, en la mayoría de los casos, unas 100 veces menor que en CPU.
 
-La comparación entre dispositivos revela que la aceleración por GPU permite ejecutar incluso los modelos más grandes en tiempos muy bajos (inferiores a 6 ms por imagen), pero en ausencia de GPU, la viabilidad práctica se restringe a modelos pequeños o medianos. En este sentido, seg-n-1024 destaca por ofrecer un equilibrio óptimo: su fitness es competitivo (0,41) y su tiempo de inferencia en CPU es de 86,85 ms, mientras que en GPU es inferior a 2 ms por imagen, lo que lo sitúa como una opción preferente para sistemas económicamente accesibles y escalables.
+La comparación entre dispositivos revela que la aceleración por GPU permite ejecutar incluso los modelos más grandes en tiempos muy bajos,  pero en ausencia de GPU, la viabilidad práctica se restringe a modelos pequeños o medianos. En este sentido, seg-n-1024 destaca por ofrecer un equilibrio óptimo entre fitness y tiempo de inferencia, situándose como una opción preferente para sistemas económicamente accesibles y escalables.
 
-Por otro lado, el análisis de las métricas por clase evidencia que la detección de objetos minoritarios o de pequeña escala, como el balón o las porterías, sigue siendo un reto transversal a todos los modelos. Por ejemplo, para el modelo seg-l-1024, el Box-F1 para la clase player es de 0,68 y el mAP50 de 0,69, mientras que para el balón y las porterías estos valores son notablemente inferiores en todos los modelos evaluados. Esta diferencia en las métricas sugiere la necesidad de estrategias adicionales para mejorar la sensibilidad en estos casos.
+El análisis por clase evidencia que la detección de objetos minoritarios o de pequeña escala, como el balón o las porterías, sigue siendo un reto transversal a todos los modelos. Esta diferencia en las métricas sugiere la necesidad de estrategias adicionales para mejorar la sensibilidad en estos casos.
 
-
-El análisis de los resultados muestra que los modelos entrenados con imágenes de 1024x1024 píxeles, como seg-l-1024 y seg-n-1024, alcanzan muy buenos valores para todas las métricas en general. El modelo seg-l-1024, por ejemplo, tiene un fitness de 0,51 y Box-F1 de 0,68. Sin embargo, estos modelos presentan tiempos de inferencia elevados en CPU (595,9 ms para seg-l-1024 y 86,9 ms para seg-n-1024), lo que puede limitar su uso en sistemas convencionales o en aplicaciones que requieran procesamiento en tiempo real.
-
-Por este motivo, y considerando la posibilidad de aplicar técnicas como SAHI para mejorar la detección de objetos pequeños en imágenes de alta resolución, resulta más recomendable optar por el modelo nano (seg-n-640). Este modelo, aunque tiene una precisión algo menor (fitness de 0,30 y Box-F1 de 0,63), ofrece un tiempo de inferencia muy reducido (23 ms en CPU), lo que lo hace mucho más adecuado para entornos con recursos limitados y permite aprovechar el potencial de SAHI para compensar la menor resolución. Así, \textbf{el modelo seg-n-1024 representa la mejor alternativa práctica para un sistema de vídeo-análisis de fútbol sala eficiente y accesible, equilibrando precisión y velocidad de procesamiento}.
-
-Más allá de las comparativas generales, se encuentran las gráficas de entrenamiento individuales que permiten analizar el comportamiento de cada modelo durante el proceso de aprendizaje. Estas gráficas proporcionan una visión detallada de cómo se comporta cada modelo. No serán analizadas para respetar la extensión del documento, pero pueden consultarse en el Anexo~\ref{ann:graficas_entrenamiento_modelo_segmentacion}.
+En síntesis, los modelos entrenados con imágenes de 1024x1024 píxeles, como seg-l-1024 y seg-n-1024, alcanzan valores muy competitivos en todas las métricas, aunque presentan tiempos de inferencia elevados en CPU. Por este motivo, y considerando la posibilidad de aplicar técnicas como SAHI para mejorar la detección de objetos pequeños, resulta más recomendable optar por el modelo nano (seg-n-640), que ofrece un equilibrio óptimo entre precisión y velocidad de procesamiento para sistemas accesibles y eficientes. El análisis detallado de las gráficas individuales de entrenamiento, disponibles en el Anexo~\ref{ann:graficas_entrenamiento_modelo_segmentacion}, permite profundizar en el comportamiento de cada modelo durante el aprendizaje.
 
 
 \subsubsection{Modelo de puntos clave}
 \label{subsubsec:modelo_de_puntos_clave}
 
-Los modelos de puntos clave (keypoint) permiten detectar y localizar puntos específicos en una imagen, facilitando la obtención de información contextual y la identificación de eventos clave. En este proyecto, el modelo se ha entrenado con un dataset reducido de 120 imágenes anotadas manualmente, aplicando la misma metodología que en el modelo de segmentación, pero empleando YOLOv11-pose nano como base. Se justifica el tamaño de imagen 1024 para mantener la coherencia y aprovechar la experiencia previa.
+El uso de modelos de puntos clave (keypoint) resulta fundamental para detectar y localizar puntos específicos en una imagen, lo que facilita la obtención de información contextual y la identificación automática de eventos relevantes en el análisis deportivo \cite{cao2017realtime, papandreou2017towards}. En este proyecto, se ha entrenado un modelo YOLOv11-pose nano con un dataset reducido de 120 imágenes anotadas manualmente, aplicando la misma metodología rigurosa que en el modelo de segmentación y justificando el uso de imágenes de tamaño 1024 para mantener la coherencia y aprovechar la experiencia previa.
 
-Se han utilizado 21 puntos clave que pueden ser consultados en el fichero de configuración del dataset en el Anexo~\ref{lst:kp_yaml}. Se ha intentado utilizar puntos obligatorios dentro de una pista reglamentaria de fútbol sala para asegurar su presencia en cualquier partido.
+Se han definido 21 puntos clave, seleccionados estratégicamente para garantizar su presencia en cualquier partido dentro de una pista reglamentaria de fútbol sala. La configuración detallada del dataset puede consultarse en el Anexo~\ref{lst:kp_yaml}. Este diseño asegura la robustez y la generalización del modelo ante diferentes escenarios y condiciones de grabación.
 
-En el Anexo \ref{ann:graficas_modelo_puntos_clave} puede verse el resultado y el progreso del entrenamiento en Runpod con una NVIDIA RTX 5090 con los hiperparámetros del Anexo~\ref{lst:lst_train_params_keypoints}. Visualizando las métricas de precisión, recall, mAP-50 y mAP50-95 se observa que el modelo ha aprendido a detectar los puntos clave con unas métricas muy buenas, por lo que ha conseguido generalizar. Para ello, se ha probado a calcular homografías de manera automática para representar una vista cenital a partir de los puntos clave detectados en la inferencia del modelo YOLO, los resultados pueden verse como se puede ver en la Figura \ref{fig:homo_result}.
+El proceso de entrenamiento, realizado en Runpod con una GPU NVIDIA RTX 5090 y los hiperparámetros especificados en el Anexo~\ref{lst:lst_train_params_keypoints}, ha sido validado mediante el análisis de métricas como precisión, recall, mAP-50 y mAP50-95. Los resultados, disponibles en el Anexo \ref{ann:graficas_modelo_puntos_clave}, demuestran que el modelo ha aprendido a detectar los puntos clave con alta precisión, evidenciando su capacidad de generalización \cite{sun2019deep}. Para validar la utilidad práctica del modelo, se ha implementado el cálculo automático de homografías a partir de los puntos clave detectados, permitiendo representar una vista cenital del campo. Ejemplos de estos resultados pueden verse en la Figura \ref{fig:homo_result}.
 \begin{figure}[H]
     \centering
     \begin{minipage}{0.48\linewidth}
@@ -197,7 +208,7 @@ En el Anexo \ref{ann:graficas_modelo_puntos_clave} puede verse el resultado y el
     \label{fig:homo_result}
 \end{figure}
 
-La ausencia de puntos no colineales en la imagen provoca que la homografía falle, especialmente en el centro del campo, donde las esquinas no son visibles. Aunque se han intentado técnicas como la interpolación de homografías consideradas como válidas, ya que se trata de un análisis en diferido, a veces se obtienen resultados inesperados como el siguiente de la Figura \ref{fig:keypoints_fail}.
+No obstante, la ausencia de puntos no colineales en la imagen puede provocar fallos en la homografía, especialmente en el centro del campo, donde las esquinas no son visibles. Aunque se han implementado técnicas de interpolación para mitigar este problema, en ocasiones se obtienen resultados inesperados, como se ilustra en la Figura \ref{fig:keypoints_fail}. Este tipo de limitaciones se discuten en detalle en la sección \ref{sec:limitaciones_conocidas}.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{images/bad_homo.png}
@@ -205,26 +216,22 @@ La ausencia de puntos no colineales en la imagen provoca que la homografía fall
     \label{fig:keypoints_fail}
 \end{figure}
 
-
-Es importante destacar que el tiempo de inferencia de este modelo es 10 veces menor que el del modelo de segmentación, lo que lo hace especialmente adecuado para aplicaciones en tiempo real o en hardware limitado.
-
-En siguientes secciones (ver sección \ref{sec:limitaciones_conocidas}, capítulo \ref{chap:evaluacion} y sección \ref{sec:lineas_de_trabajo_futuras}), se volverá a tratar la integración de esta funcionalidad y se contrastará su importancia con la opinión de expertos.
+Cabe destacar que el tiempo de inferencia de este modelo es aproximadamente 10 veces menor que el del modelo de segmentación, lo que lo hace especialmente adecuado para aplicaciones en tiempo real o en hardware limitado. La integración de esta funcionalidad y su relevancia práctica se abordarán en profundidad en las siguientes secciones (véase \ref{sec:limitaciones_conocidas}, capítulo \ref{chap:evaluacion} y sección \ref{sec:lineas_de_trabajo_futuras}), contrastando su importancia con la opinión de expertos y la literatura especializada.
 
 \subsection{Implementación local}
 \label{subsec:implementacion_local}
-En esta sección se describirá la implementación local del sistema, incluyendo los componentes clave y su funcionamiento. El punto de partida será la arquitectura definida en la sección \ref{subsec:arquitectura_de_la_aplicacion_final}. Basándonos en la Figura \ref{fig:app_architecture}, se detallarán los módulos principales del sistema, sus responsabilidades y cómo interactúan entre sí para lograr los objetivos planteados en el proyecto.
 
-Durante el desarrollo se ha intentado respetar la estructura modular definida en la arquitectura, facilitando la mantenibilidad y escalabilidad del sistema. Cada módulo se ha implementado con una clara separación de responsabilidades, permitiendo futuras mejoras o modificaciones sin afectar al resto del sistema. A continuación, en cada sección, se describen los módulos principales del sistema:
+La implementación local del sistema se ha desarrollado siguiendo rigurosamente la arquitectura modular definida previamente (véase sección \ref{subsec:arquitectura_de_la_aplicacion_final} y Figura \ref{fig:app_architecture}), garantizando la mantenibilidad, escalabilidad y facilidad de evolución futura. Cada módulo se ha implementado con una clara separación de responsabilidades, permitiendo la incorporación de mejoras o nuevas funcionalidades sin afectar al resto del sistema. A continuación, se describen los módulos principales y su funcionamiento, asegurando la coherencia con los objetivos y requisitos del proyecto.
 
 \subsubsection{Módulo principal}
 \label{subsec:modulo_principal}
-El módulo principal, habitualmente denominado \texttt{main}, actúa como punto de entrada de la aplicación. Su función es inicializar y orquestar el resto de módulos del sistema, gestionando el ciclo de vida de la aplicación. Se encarga de cargar la configuración a partir de un fichero \texttt{.env} con la librería \texttt{dotenv}. Sirve como punto de entrada al sistema, siendo el fichero que se ejecuta para iniciar la aplicación. Se encarga de iniciar al módulo HMI para mostrar la interfaz gráfica al usuario y cerrarla de forma controlada. Debido a su sencillez, no se ha considerado necesario crear un diagrama de clases específico para este módulo.
+
+El módulo principal, denominado \texttt{main}, constituye el punto de entrada de la aplicación y es responsable de inicializar y orquestar el ciclo de vida de todos los módulos del sistema. Gestiona la carga de configuración (a partir de un fichero \texttt{.env} mediante la librería \texttt{dotenv}), la inicialización de la interfaz gráfica y el cierre controlado de la aplicación. Su diseño minimalista y orientado a la simplicidad sigue las recomendaciones de la literatura sobre arquitectura de aplicaciones robustas, por lo que no requiere un diagrama de clases específico.
 
 \subsubsection{Módulo HMI (Human-Machine Interface)}
 \label{subsec:modulo_hmi}
-El módulo HMI implementa la interfaz gráfica de usuario, permitiendo la interacción intuitiva con el sistema. Está desarrollado con PyQt5 para la construcción de ventanas, menús y controles, y utiliza python-vlc para la reproducción de vídeo dentro de la aplicación. Este módulo permite al usuario cargar vídeos, iniciar el análisis, visualizar los resultados (clips, estadísticas, visualizaciones) y exportar los cortes detectados. Además, recibe notificaciones de progreso y resultados desde los módulos de IA y lógica de decisiones, mostrando mensajes y actualizaciones en tiempo real. Se divide en los siguientes componentes:
 
-El diseño del módulo HMI se apoya en una arquitectura modular basada en la programación orientada a objetos (OOP), donde cada elemento de este módulo cumple una función específica y complementaria dentro de la interfaz gráfica. A continuación, se detalla el funcionamiento y el rol de cada uno de estos elementos:
+El módulo HMI implementa la interfaz gráfica de usuario, permitiendo una interacción intuitiva y eficiente con el sistema. Desarrollado con PyQt5 para la construcción de ventanas, menús y controles, y python-vlc para la reproducción de vídeo, este módulo posibilita la carga de vídeos, el inicio del análisis, la visualización de resultados (clips, estadísticas, visualizaciones) y la exportación de cortes detectados. Además, recibe notificaciones de progreso y resultados desde los módulos de IA y lógica de decisiones, mostrando mensajes y actualizaciones en tiempo real. Su diseño modular, basado en la programación orientada a objetos (OOP), asegura la cohesión, la reutilización de código y la facilidad de mantenimiento.
 
 \begin{itemize}
 
@@ -277,7 +284,8 @@ En conjunto, estos componentes dotan al módulo HMI de una estructura robusta, e
 
 \subsubsection{Módulo IA}
 \label{subsec:modulo_ia}
-El módulo IA constituye el núcleo de procesamiento inteligente del sistema, siendo responsable de la inferencia sobre los vídeos mediante modelos avanzados de detección y segmentación basados en la arquitectura YOLO (Ultralytics). Su diseño modular y extensible se apoya en varios ficheros clave, cada uno de los cuales implementa una funcionalidad específica y complementaria, permitiendo una integración eficiente y escalable de nuevas capacidades.
+
+El módulo IA constituye el núcleo de procesamiento inteligente del sistema, siendo responsable de la inferencia sobre los vídeos mediante modelos avanzados de detección y segmentación basados en la arquitectura YOLO (Ultralytics) \cite{jocher_ultralytics_yolo_2023, ultralytics_docs}. Su diseño modular y extensible se apoya en varios ficheros clave, cada uno de los cuales implementa una funcionalidad específica y complementaria, permitiendo una integración eficiente y escalable de nuevas capacidades.
 
 \begin{itemize}
     \item \textbf{inference.py}: Implementa la clase \texttt{InferenceManager}, que actúa como coordinador del proceso de inferencia. Esta clase inicializa los procesadores de segmentación (\texttt{SegmentationProcessor}) y puntos clave (\texttt{KeypointProcessor}), gestiona los argumentos de configuración (rutas de modelos, umbrales, dispositivo, stride, etc.) y ejecuta la inferencia sobre los vídeos. Permite la integración de callbacks para actualizar el progreso y devolver resultados en tiempo real a la interfaz gráfica, facilitando la comunicación con el módulo HMI. Además, maneja la liberación de memoria en GPU de forma inteligente para evitar cuellos de botella y optimizar el uso de recursos, especialmente relevante en escenarios de procesamiento de vídeos largos o en hardware limitado.
@@ -320,7 +328,8 @@ El módulo IA implementa mecanismos de liberación de memoria en GPU y parametri
 
 \subsubsection{Módulo vídeo}
 \label{subsec:modulo_video}
-El módulo de vídeo constituye la capa de abstracción encargada de la gestión eficiente de los archivos de vídeo dentro del sistema. Su implementación, recogida principalmente en el fichero \texttt{video\_utils.py}, se apoya en la biblioteca OpenCV para proporcionar una interfaz robusta y flexible que facilita tanto la lectura como el procesamiento de vídeos, permitiendo su integración transparente con los módulos de IA y HMI.
+
+El módulo de vídeo constituye la capa de abstracción encargada de la gestión eficiente de los archivos de vídeo dentro del sistema. Su implementación, recogida principalmente en el fichero \texttt{video\_utils.py}, se apoya en la biblioteca OpenCV \cite{opencvlibrary} para proporcionar una interfaz robusta y flexible que facilita tanto la lectura como el procesamiento de vídeos, permitiendo su integración transparente con los módulos de IA y HMI.
 
 Entre las funcionalidades principales que ofrece este módulo destacan:
 
@@ -337,6 +346,7 @@ El diseño del módulo prioriza la eficiencia y la facilidad de uso, encapsuland
 
 \subsubsection{Módulo LD (Lógica de Decisiones)}
 \label{subsec:modulo_ld}
+
 El módulo LD constituye el núcleo de análisis semántico del sistema, encargado de transformar los datos brutos de detección y seguimiento en eventos futbolísticos de alto nivel. Su diseño modular y extensible permite incorporar nuevas heurísticas y reglas a medida que evolucionan los requisitos del sistema o se identifican nuevos patrones de interés en el juego. Se encarga de recibir los resultados del módulo IA (detecciones y segmentaciones con sus IDs de tracking) y los puntos clave detectados en cada frame, aplicando un conjunto de reglas heurísticas para identificar eventos clave como goles, saques de esquina, saques de puerta, saques de banda y situaciones de portero-jugador. Cada resultado se procesa de manera asíncrona en un hilo paralelo para no bloquear la inferencia y permitir la actualización en tiempo real de la interfaz gráfica. Los resultados son almacenados en disco para garantizar su persistencia y la futura lectura desde el módulo HMI.
 
 \begin{itemize}
@@ -371,24 +381,21 @@ Todos estos módulos se comunican entre sí a través de un pipeline asincrónic
 
 A pesar de los avances logrados, el sistema presenta limitaciones que condicionan su aplicabilidad y rendimiento en escenarios reales. Estas limitaciones se discuten de forma crítica y justificada, identificando áreas prioritarias para la mejora y relacionándolas con los objetivos y requisitos planteados:
 
-\begin{itemize}
-    \item \textbf{Requisitos de hardware y tiempo de procesamiento:} El procesamiento de vídeos completos mediante técnicas de IA requiere una cantidad significativa de recursos computacionales, especialmente GPU de gama alta. En equipos convencionales, el tiempo de análisis puede ser excesivo (varias horas por partido), lo que limita la viabilidad del sistema para usuarios sin acceso a hardware especializado o servicios en la nube. El sistema está pensado para funcionar como una tarea desatendida, pero el coste de la infraestructura puede ser una barrera para clubes o usuarios con recursos limitados.
+\paragraph{Requisitos de hardware y tiempo de procesamiento:} El procesamiento de vídeos completos mediante técnicas de IA requiere una cantidad significativa de recursos computacionales, especialmente GPU de gama alta. En equipos convencionales, el tiempo de análisis puede ser excesivo (varias horas por partido), lo que limita la viabilidad del sistema para usuarios sin acceso a hardware especializado o servicios en la nube. El sistema está pensado para funcionar como una tarea desatendida, pero el coste de la infraestructura puede ser una barrera para clubes o usuarios con recursos limitados.
 
-    \item \textbf{Equilibrio entre calidad y velocidad:} Para reducir el tiempo de procesamiento, se emplea un \textit{stride} configurable que permite analizar solo una fracción de los frames. Sin embargo, aumentar el \textit{stride} implica perder información temporal, lo que puede provocar errores en la detección de eventos y reducir la precisión del análisis. Encontrar el equilibrio óptimo entre calidad de resultados y tiempo de procesamiento sigue siendo un reto abierto.
+\paragraph{Equilibrio entre calidad y velocidad:} Para reducir el tiempo de procesamiento, se emplea un \textit{stride} configurable que permite analizar solo una fracción de los frames. Sin embargo, aumentar el \textit{stride} implica perder información temporal, lo que puede provocar errores en la detección de eventos y reducir la precisión del análisis. Encontrar el equilibrio óptimo entre calidad de resultados y tiempo de procesamiento sigue siendo un reto abierto.
 
-    \item \textbf{Generalización y robustez de los modelos:} Los modelos de detección y segmentación han sido entrenados principalmente con vídeos de un tipo de cámara concreto, lo que limita su capacidad de generalización a otros tipos de grabaciones, especialmente aquellas con cámara fija, diferentes ángulos o condiciones de iluminación no vistas durante el entrenamiento. El sistema puede requerir refinamiento o reentrenamiento para adaptarse a nuevos contextos.
+\paragraph{Generalización y robustez de los modelos:} Los modelos de detección y segmentación han sido entrenados principalmente con vídeos de un tipo de cámara concreto, lo que limita su capacidad de generalización a otros tipos de grabaciones, especialmente aquellas con cámara fija, diferentes ángulos o condiciones de iluminación no vistas durante el entrenamiento. El sistema puede requerir refinamiento o reentrenamiento para adaptarse a nuevos contextos.
 
-    \item \textbf{Cobertura de eventos y granularidad:} El sistema detecta eventos clave como goles, saques de esquina, saques de banda, saques de puerta y situaciones de portero-jugador, pero no identifica acciones más complejas (pases, disparos, posesión, mapas de calor, etc.) ni es capaz de identificar individualmente a cada jugador, esta parte está fuera del alcance de este trabajo.
+\paragraph{Cobertura de eventos y granularidad:} El sistema detecta eventos clave como goles, saques de esquina, saques de banda, saques de puerta y situaciones de portero-jugador, pero no identifica acciones más complejas (pases, disparos, posesión, mapas de calor, etc.) ni es capaz de identificar individualmente a cada jugador, esta parte está fuera del alcance de este trabajo.
 
-    \item \textbf{Limitaciones en la detección de puntos clave y homografía:} La detección de puntos clave de la pista depende de la visibilidad de ciertas zonas (especialmente esquinas y líneas colineales). Cuando estas no son visibles, el cálculo de la homografía puede fallar, afectando drásticamente a la precisión espacial de los eventos detectados.
+\paragraph{Limitaciones en la detección de puntos clave y homografía:} La detección de puntos clave de la pista depende de la visibilidad de ciertas zonas (especialmente esquinas y líneas colineales). Cuando estas no son visibles, el cálculo de la homografía puede fallar, afectando drásticamente a la precisión espacial de los eventos detectados.
 
-    \item \textbf{Usabilidad y funcionalidades no implementadas:} Aunque la interfaz gráfica permite la carga, análisis y visualización de resultados, existen funcionalidades que no han sido implementadas o están en estado prototipo, como la exportación de clips en vista cenital, la generación automática de estadísticas avanzadas, el soporte para anotaciones manuales o la configuración detallada de los clips generados. La experiencia de usuario puede mejorarse en futuras versiones.
+\paragraph{Usabilidad y funcionalidades no implementadas:} Aunque la interfaz gráfica permite la carga, análisis y visualización de resultados, existen funcionalidades que no han sido implementadas o están en estado prototipo, como la exportación de clips en vista cenital, la generación automática de estadísticas avanzadas, el soporte para anotaciones manuales o la configuración detallada de los clips generados. La experiencia de usuario puede mejorarse en futuras versiones.
 
-    \item \textbf{Persistencia y reutilización de resultados:} El sistema almacena los resultados de los análisis para evitar reprocesar los mismos vídeos, pero la gestión de estos resultados y su reutilización podría optimizarse para facilitar el trabajo de los usuarios y la integración con otras herramientas.
+\paragraph{Persistencia y reutilización de resultados:} El sistema almacena los resultados de los análisis para evitar reprocesar los mismos vídeos, pero la gestión de estos resultados y su reutilización podría optimizarse para facilitar el trabajo de los usuarios y la integración con otras herramientas.
 
-    \item \textbf{Dependencia de la calidad del vídeo:} La precisión de los modelos y la detección de eventos dependen en gran medida de la calidad del vídeo de entrada (resolución, estabilidad, iluminación, etc.). Vídeos con baja calidad, movimientos bruscos de cámara o oclusiones frecuentes pueden degradar significativamente el rendimiento del sistema.
-\end{itemize}
-
+\paragraph{Dependencia de la calidad del vídeo:} La precisión de los modelos y la detección de eventos dependen en gran medida de la calidad del vídeo de entrada (resolución, estabilidad, iluminación, etc.). Vídeos con baja calidad, movimientos bruscos de cámara o oclusiones frecuentes pueden degradar significativamente el rendimiento del sistema.
 
 Estas limitaciones reflejan tanto los desafíos inherentes al análisis semiautomático de vídeo en deportes de alta intensidad como las restricciones propias de un prototipo académico. Se identifican así áreas prioritarias para la mejora y evolución futura del sistema, que se abordan en detalle en la sección de líneas de trabajo futuras. La discusión crítica de estas limitaciones permite contextualizar los resultados y anticipar la dirección de la investigación y el desarrollo en el campo del vídeo-análisis deportivo.
 

@@ -173,14 +173,15 @@
 
 \input{contenido/7.conclusiones_y_trabajo_futuro}
 
-\newpage
-
+% Referencias sin numeración
+\chapter*{Referencias}
+\addcontentsline{toc}{chapter}{Referencias}
+\renewcommand{\refname}{}
 \bibliographystyle{apacite}
 \bibliography{bibliografia}
 
-\input{contenido/8.anexos}
+% Anexos sin numeración
 \appendix
+\input{contenido/8.anexos}
 
 \end{document}
-
-%#TODO comentar precisión modelos

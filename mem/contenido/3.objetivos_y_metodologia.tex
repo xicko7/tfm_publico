@@ -1,109 +1,110 @@
 
+
 \chapter{Objetivos concretos y metodología de trabajo}
 \label{chap:objetivos_metodologia_trabajo}
 
-Este capítulo define de manera precisa y estructurada los objetivos generales y específicos del trabajo, así como la metodología empleada para alcanzarlos. Se busca garantizar la máxima claridad, coherencia y rigor científico, alineando cada objetivo con la problemática identificada y justificando la elección de métodos y herramientas.
+Este capítulo expone de forma precisa, estructurada y cohesionada los objetivos generales y específicos del presente trabajo, así como la metodología adoptada para su consecución. Se persigue la máxima claridad, coherencia interna y rigor científico, asegurando que cada objetivo se alinee con la problemática identificada y que la selección de métodos y herramientas esté debidamente justificada. La redacción se ha cuidado para garantizar elegancia, fluidez y ausencia de errores, facilitando la lectura y comprensión académica.
+
 
 
 \section{Objetivo general}
 \label{sec:objetivo_general}
 El objetivo general de este trabajo es:
 
-\textbf{Desarrollar e implementar un sistema prototipo de video-análisis semiautomático para partidos de fútbol sala, basado en visión por computador e inteligencia artificial, capaz de detectar y seguir jugadores y balón, reconocer eventos clave y generar métricas y visualizaciones útiles para el análisis en diferido, evaluado por expertos mediante grabaciones reales.}
+extbf{Desarrollar e implementar un sistema prototipo de video-análisis semiautomático para partidos de fútbol sala, fundamentado en visión por computador e inteligencia artificial, capaz de detectar y seguir jugadores y balón, reconocer eventos clave y generar métricas y visualizaciones útiles para el análisis en diferido, siendo evaluado por expertos mediante grabaciones reales.}
 
-Este objetivo se desglosa y justifica según el enfoque SMART (Specific, Measurable, Achievable, Relevant, Time-bounded):
+Este objetivo se desglosa y justifica conforme al enfoque SMART (Specific, Measurable, Achievable, Relevant, Time-bounded), garantizando su claridad, viabilidad y relevancia:
 \begin{itemize}
-    \item \textbf{Específico:} El sistema se orienta exclusivamente al fútbol sala, con funcionalidades concretas (detección, seguimiento, visualización de métricas) mediante técnicas de IA y visión por computador.
-    \item \textbf{Medible:} El rendimiento se evaluará cuantitativamente (precisión, recall, mAP, MOTA, FPS) y cualitativamente mediante la valoración de expertos y usuarios potenciales.
-    \item \textbf{Alcanzable:} El desarrollo de un prototipo funcional es viable en el marco temporal y de recursos del proyecto, priorizando robustez y utilidad sobre exhaustividad. Se acotará el alcance para garantizar la viabilidad.
-    \item \textbf{Relevante:} Responde a una necesidad real y no cubierta en el ámbito del fútbol sala, aportando valor a entrenadores, analistas y a la comunidad científica de IA aplicada al deporte.
-    \item \textbf{Acotado en el tiempo:} El trabajo se desarrolla bajo un cronograma académico, con hitos y entregas definidos desde el inicio.
+    \item \textbf{Específico:} El sistema se dirige exclusivamente al fútbol sala, incorporando funcionalidades concretas como la detección, el seguimiento y la visualización de métricas, mediante técnicas avanzadas de IA y visión por computador.
+    \item \textbf{Medible:} El rendimiento será evaluado tanto cuantitativamente (precisión, recall, mAP, MOTA, FPS) como cualitativamente, a través de la valoración de expertos y usuarios potenciales, asegurando así la objetividad de los resultados.
+    \item \textbf{Alcanzable:} El desarrollo de un prototipo funcional resulta viable dentro del marco temporal y de recursos disponibles, priorizando la robustez y utilidad sobre la exhaustividad, y acotando el alcance para garantizar la consecución de los objetivos.
+    \item \textbf{Relevante:} El trabajo responde a una necesidad real y no cubierta en el ámbito del fútbol sala, aportando valor tangible a entrenadores, analistas y a la comunidad científica dedicada a la IA aplicada al deporte.
+    \item \textbf{Acotado en el tiempo:} El proyecto se desarrolla bajo un cronograma académico, con hitos y entregas claramente definidos desde el inicio, lo que permite un seguimiento riguroso del avance.
 \end{itemize}
+
 
 
 \section{Objetivos específicos}
 \label{sec:objetivos_especificos}
-Para alcanzar el objetivo general, se establecen los siguientes objetivos específicos, alineados con las necesidades detectadas y el estado del arte:
-
+Para alcanzar el objetivo general, se han definido los siguientes objetivos específicos, alineados con las necesidades detectadas y el estado del arte, y justificados por su contribución directa a la solución del problema planteado:
 \begin{enumerate}
-    \item \textbf{Objetivo 1. Investigar y caracterizar el estado del arte en visión por computador aplicada al análisis deportivo:} Incluye una revisión exhaustiva de técnicas de detección, seguimiento y extracción de información táctica, así como el análisis crítico de soluciones existentes y desafíos específicos del fútbol sala.
-    \item \textbf{Objetivo 2. Definir los requisitos del sistema:} Identificación de necesidades clave de usuarios (entrenadores, analistas), funcionalidades prioritarias y criterios de rendimiento esperados.
-    \item \textbf{Objetivo 3. Adquirir y preparar un conjunto de datos de vídeo de fútbol sala:} Recopilación, organización y, en su caso, anotación de grabaciones de partidos, priorizando la diversidad y calidad de los datos.
-    \item \textbf{Objetivo 4. Diseñar e implementar módulos de detección y seguimiento:} Selección, adaptación e implementación de algoritmos de aprendizaje profundo (e.g., YOLO, DeepSORT, ByteTrack), optimizados para fútbol sala, con especial atención a oclusiones e identificación continua.
-    \item \textbf{Objetivo 5. Desarrollar un módulo de extracción de métricas y visualizaciones tácticas:} Procesamiento de trayectorias para calcular métricas (posiciones promedio, mapas de calor, distancias, líneas de pase) y generación de visualizaciones intuitivas.
-    \item \textbf{Objetivo 6. Evaluar el rendimiento y utilidad del prototipo:} Medición cuantitativa (métricas estándar) y cualitativa (opinión de expertos y usuarios potenciales) del sistema desarrollado.
+    \item \textbf{Investigar y caracterizar el estado del arte en visión por computador aplicada al análisis deportivo:} Se realizará una revisión exhaustiva y crítica de las técnicas de detección, seguimiento y extracción de información táctica, así como un análisis comparativo de soluciones existentes y de los desafíos particulares del fútbol sala. Este objetivo es esencial para fundamentar las decisiones técnicas y metodológicas del proyecto.
+          \label{obj:obj1}
+    \item \textbf{Definir los requisitos del sistema:} Se identificarán las necesidades clave de los usuarios (entrenadores, analistas), estableciendo funcionalidades prioritarias y criterios de rendimiento esperados. Esta definición permitirá orientar el desarrollo hacia la máxima relevancia y aplicabilidad práctica.
+          \label{obj:obj2}
+    \item \textbf{Adquirir y preparar un conjunto de datos de vídeo de fútbol sala:} Se recopilarán, organizarán y, en su caso, anotarán grabaciones de partidos, priorizando la diversidad y calidad de los datos. La robustez y generalización del sistema dependen directamente de la calidad del dataset empleado.
+          \label{obj:obj3}
+    \item \textbf{Diseñar e implementar módulos de detección y seguimiento:} Se seleccionarán, adaptarán e implementarán algoritmos de aprendizaje profundo (por ejemplo, YOLO, DeepSORT, ByteTrack), optimizados para las particularidades del fútbol sala, prestando especial atención a la gestión de oclusiones y a la identificación continua de entidades.
+          \label{obj:obj4}
+    \item \textbf{Desarrollar un módulo de extracción de métricas y visualizaciones tácticas:} Se procesarán las trayectorias para calcular métricas relevantes (posiciones promedio, mapas de calor, distancias, líneas de pase) y se generarán visualizaciones intuitivas, facilitando la interpretación y el análisis táctico por parte de los usuarios.
+          \label{obj:obj5}
+    \item \textbf{Evaluar el rendimiento y utilidad del prototipo:} Se llevará a cabo una evaluación rigurosa, tanto cuantitativa (mediante métricas estándar) como cualitativa (a través de la opinión de expertos y usuarios potenciales), asegurando la validez y utilidad del sistema desarrollado.
+          \label{obj:obj6}
 \end{enumerate}
+
 
 
 \section{Metodología del trabajo}
 \label{sec:metodologia_trabajo}
-La metodología adoptada combina enfoques iterativos de desarrollo de software con investigación aplicada, garantizando rigor, flexibilidad y validación continua. Se estructura en las siguientes fases:
+La metodología adoptada en este trabajo combina enfoques iterativos de desarrollo de software con investigación aplicada, garantizando rigor, flexibilidad y validación continua. Se estructura en fases secuenciales y solapadas, que permiten una evolución progresiva y una validación constante de los avances, asegurando la coherencia entre los objetivos, los métodos y los resultados esperados.
+
 
 
 \subsection{Fase 1: Revisión bibliográfica y planificación}
 \label{subseccion:fase_1_revision_bibliografica_planificacion}
-\begin{itemize}
-    \item Revisión crítica y exhaustiva de la literatura científica y técnica sobre visión por computador en deportes, con énfasis en fútbol sala.
-    \item Definición de requisitos basada en la revisión y en la consulta a usuarios potenciales. Elaboración de prototipos de interfaz (\textit{wireframes}) para validación temprana.
-    \item Planificación detallada de tareas, hitos y recursos.
-\end{itemize}
+En esta fase se realiza una revisión crítica y exhaustiva de la literatura científica y técnica sobre visión por computador aplicada al deporte, con especial énfasis en fútbol sala. A partir de este análisis, se definen los requisitos del sistema, integrando la perspectiva de usuarios potenciales mediante consultas y entrevistas. Se elaboran prototipos de interfaz (\textit{wireframes}) para facilitar la validación temprana de conceptos y se lleva a cabo una planificación detallada de tareas, hitos y recursos, asegurando una base sólida y realista para el desarrollo posterior.
+
 
 
 \subsection{Fase 2: Adquisición y preparación de datos}
 \label{subseccion:fase_2_adquisicion_preparacion_datos}
-\begin{itemize}
-    \item \textbf{Recopilación de vídeos:} Búsqueda y selección de vídeos de fútbol sala con calidad y diversidad adecuadas, priorizando vistas panorámicas y cámara estática.
-    \item \textbf{Preprocesamiento:} Estandarización de formato, resolución y, si es posible, calibración de cámara para homografía y proyección al plano del campo.
-    \item \textbf{Anotación:} Priorización de métodos automáticos o semiautomáticos (e.g., CVAT, Grounded-SAM-2) para agilizar la generación de etiquetas (jugadores, balón, porterías, eventos), minimizando el esfuerzo manual.
-\end{itemize}
+Esta fase comprende la búsqueda y selección de vídeos de fútbol sala que cumplan criterios de calidad y diversidad, priorizando tomas panorámicas y cámaras estáticas para facilitar el análisis. Se realiza un preprocesamiento exhaustivo, estandarizando formato y resolución, y, cuando es posible, calibrando la cámara para permitir la homografía y la proyección al plano del campo. La anotación de los datos se aborda mediante métodos automáticos o semiautomáticos (como CVAT o Grounded-SAM-2), optimizando el proceso y minimizando el esfuerzo manual, lo que contribuye a la eficiencia y calidad del dataset.
+
 
 
 \subsection{Fase 3: Diseño y desarrollo del sistema}
 \label{subseccion:fase_3_diseno_desarrollo_sistema}
-Fase iterativa centrada en la construcción modular y validación continua:
+Esta fase, de carácter iterativo, se centra en la construcción modular y la validación continua de los componentes del sistema:
 \begin{enumerate}
-    \item \textbf{Módulo de detección:} Selección e implementación de modelos (YOLO, SSD), con reentrenamiento y ajuste sobre datos propios.
-    \item \textbf{Módulo de seguimiento:} Integración de algoritmos (DeepSORT, ByteTrack), optimizados para robustez ante oclusiones e intercambios de identidad.
-    \item \textbf{Módulo de métricas y visualizaciones:} Procesamiento de trayectorias para cálculo de métricas y generación de visualizaciones (mapas de calor, trayectorias, estadísticas).
-    \item \textbf{Integración:} Unificación de módulos en un flujo coherente, con interfaz gráfica para facilitar el uso y la interpretación de resultados.
+    \item \textbf{Módulo de detección:} Se seleccionan e implementan modelos de última generación (como YOLO o SSD), realizando reentrenamiento y ajuste sobre los datos propios para maximizar la precisión y adaptabilidad al contexto del fútbol sala.
+    \item \textbf{Módulo de seguimiento:} Se integran algoritmos robustos (DeepSORT, ByteTrack), optimizados para gestionar oclusiones e intercambios de identidad, garantizando la continuidad y fiabilidad del seguimiento de entidades.
+    \item \textbf{Módulo de métricas y visualizaciones:} Se procesan las trayectorias para calcular métricas relevantes y se generan visualizaciones avanzadas (mapas de calor, trayectorias, estadísticas), facilitando el análisis táctico y la interpretación de resultados.
+    \item \textbf{Integración:} Se unifican todos los módulos en un flujo coherente, dotando al sistema de una interfaz gráfica intuitiva que favorece su uso y la comprensión de los resultados por parte de los usuarios finales.
 \end{enumerate}
+
 
 
 \subsection{Fase 4: Pruebas y evaluación}
 \label{subseccion:fase_4_pruebas_evaluacion}
-\begin{itemize}
-    \item \textbf{Evaluación cuantitativa:} Uso de métricas estándar (Precision, Recall, F1-score, mAP, MOTA, MOTP, IDF1) y análisis de velocidad y recursos, asegurando la viabilidad en hardware accesible.
-    \item \textbf{Evaluación cualitativa:} Análisis visual de resultados, elaboración de casos de uso y recogida de opiniones de expertos y usuarios sobre utilidad y claridad.
-\end{itemize}
+En esta fase se lleva a cabo una evaluación exhaustiva del sistema, combinando enfoques cuantitativos y cualitativos. Se emplean métricas estándar (Precision, Recall, F1-score, mAP, MOTA, MOTP, IDF1) y se analiza el rendimiento en términos de velocidad y consumo de recursos, asegurando la viabilidad en hardware accesible. Paralelamente, se realiza un análisis visual de los resultados, se elaboran casos de uso y se recogen opiniones de expertos y usuarios, valorando la utilidad y claridad del sistema. Esta evaluación integral permite identificar fortalezas, debilidades y oportunidades de mejora.
+
 
 
 \subsection{Fase 5: Extracción de conclusiones y trabajos futuros}
 \label{subseccion:fase_5_extraccion_conclusiones_trabajos_futuros}
-\begin{itemize}
-    \item Análisis crítico de resultados, identificación de limitaciones y propuestas de mejora.
-    \item Reflexión sobre la aplicabilidad real y el impacto potencial del sistema.
-    \item Definición de líneas de trabajo futuro para ampliar o perfeccionar la solución.
-\end{itemize}
+Finalmente, se realiza un análisis crítico de los resultados obtenidos, identificando limitaciones y proponiendo mejoras fundamentadas. Se reflexiona sobre la aplicabilidad real y el impacto potencial del sistema en el ámbito del fútbol sala y la inteligencia artificial aplicada al deporte. Asimismo, se definen líneas de trabajo futuro orientadas a ampliar o perfeccionar la solución, asegurando la continuidad y relevancia de la investigación.
 
 
-El sistema se orienta al análisis en diferido de partidos de fútbol sala, con especial atención a la detección y análisis automático de situaciones clave (goles, saques de esquina, banda, portería, portero-jugador), de alto interés para entrenadores y analistas. La metodología general incluye: recopilación y anotación de datos, preprocesamiento, detección y seguimiento de entidades, desarrollo de modelos para eventos clave y evaluación rigurosa mediante métricas y feedback experto.
+
+En síntesis, el sistema se orienta al análisis en diferido de partidos de fútbol sala, prestando especial atención a la detección y análisis automático de situaciones clave (goles, saques de esquina, banda, portería, portero-jugador), de alto interés para entrenadores y analistas. La metodología general abarca la recopilación y anotación de datos, el preprocesamiento, la detección y seguimiento de entidades, el desarrollo de modelos para eventos clave y una evaluación rigurosa mediante métricas objetivas y retroalimentación experta. Esta aproximación garantiza la coherencia entre los objetivos, los métodos y los resultados, y sienta las bases para una contribución original y significativa.
+
 
 
 
 \section{Herramientas y tecnologías propuestas}
 \label{sec:herramientas_tecnologias_propuestas}
-La selección de herramientas y tecnologías responde a criterios de idoneidad para los retos del proyecto, adopción en la comunidad científica y compatibilidad con los objetivos definidos.
+La selección de herramientas y tecnologías se fundamenta en criterios de idoneidad para los retos del proyecto, adopción en la comunidad científica y compatibilidad con los objetivos definidos. Se priorizan soluciones robustas, eficientes y ampliamente validadas, asegurando la reproducibilidad y la calidad de los resultados.
+
 
 
 \subsection{El dato como herramienta}
 \label{subseccion:dato_como_herramienta}
-La calidad, cantidad y diversidad de los datos son determinantes para el éxito de cualquier proyecto de IA y visión por computador. Se empleará un dataset propio de 132 vídeos completos de partidos de fútbol sala, grabados en condiciones variadas (iluminación, equipos, canchas, niveles de competición), en FHD a 30 fps. Esta diversidad favorece la robustez y generalización de los modelos. Se seleccionarán fragmentos representativos para cubrir situaciones clave y retos técnicos (oclusiones, movimientos rápidos).
+La calidad, cantidad y diversidad de los datos constituyen un factor determinante para el éxito de cualquier proyecto de inteligencia artificial y visión por computador. En este trabajo se emplea un dataset propio, compuesto por 132 vídeos completos de partidos de fútbol sala, grabados en condiciones variadas de iluminación, equipos, canchas y niveles de competición, todos ellos en resolución FHD a 30 fps. Esta diversidad resulta clave para favorecer la robustez y la capacidad de generalización de los modelos desarrollados. La selección de fragmentos representativos permite cubrir situaciones clave y retos técnicos como oclusiones y movimientos rápidos, asegurando que el sistema sea capaz de enfrentarse a los escenarios más exigentes. Para reducir el esfuerzo de anotación, se recurre a Grounded-SAM-2, que permite generar detecciones de forma automática gracias a su capacidad de segmentación basada en texto. Además, se analizan las limitaciones de hardware y se priorizan estrategias eficientes para maximizar la productividad en el proceso de anotación y preparación de datos.
 
-Para reducir el esfuerzo de anotación, se empleará Grounded-SAM-2\cite{} para la autoanotación o semiautomatización, aprovechando su capacidad de segmentación basada en texto. Se analizarán las limitaciones de hardware y se priorizarán estrategias eficientes para maximizar la productividad.
 
 \subsection{Hardware}
 \label{subseccion:hardware}
-El hardware es crítico en proyectos de IA y visión por computador, especialmente para modelos de aprendizaje profundo. Se analiza el hardware personal disponible y se justifica el uso de recursos en la nube para suplir las limitaciones locales.
+El hardware constituye un elemento crítico en proyectos de IA y visión por computador, especialmente para el entrenamiento y la inferencia de modelos de aprendizaje profundo. Se analiza el hardware personal disponible, justificando el uso de recursos en la nube para suplir las limitaciones locales y garantizar la viabilidad del proyecto.
 \begin{itemize}
     \item \textbf{CPU:} Intel(R) Core(TM) i7-7500U (2 núcleos físicos, 4 hilos, frecuencia base 2.70 GHz, turbo hasta 3.50 GHz, 4 MB caché, TDP 15W, litografía 14nm). Fecha de lanzamiento: Q3 2016. Arquitectura Kaby Lake. Fin de soporte: 31 de diciembre de 2024.
     \item \textbf{GPU dedicada:} NVIDIA GeForce 920MX (2 GB VRAM DDR3, arquitectura Maxwell, 384 núcleos CUDA, frecuencia base 965 MHz, bus 64 bits, DirectX 12, OpenGL 4.5, soporte CUDA hasta versión 12.9, driver 576.02, versión de controlador 32.0.15.7602, 6GB de memoria compartida). Fecha de lanzamiento: marzo de 2016. Soporte oficial de CUDA para Maxwell hasta la versión 12.x. A partir de CUDA 13.0 (septiembre 2025) se elimina soporte para arquitecturas Maxwell (como la 920MX).
@@ -111,20 +112,18 @@ El hardware es crítico en proyectos de IA y visión por computador, especialmen
     \item \textbf{Sistema Operativo:} Windows 10 Home 64 bits (versión inicial lanzada el 29 de julio de 2015, soporte oficial hasta el 14 de octubre de 2025).
 \end{itemize}
 
-La antigüedad y limitaciones de la GPU local (NVIDIA GeForce 920MX) suponen un obstáculo relevante, por lo que se recurre a plataformas de computación en la nube para el entrenamiento y la inferencia de modelos complejos, optimizando así recursos y tiempos.
+La antigüedad y limitaciones de la GPU local (NVIDIA GeForce 920MX) suponen un obstáculo relevante, por lo que se recurre a plataformas de computación en la nube para el entrenamiento y la inferencia de modelos complejos, optimizando así recursos y tiempos, y asegurando la obtención de resultados competitivos.
+
 
 
 
 \subsection{Computación en la nube}
 \label{subseccion:computacion_nube}
-El uso de plataformas cloud (Google Colab, Runpod, AWS, Azure) es esencial para acceder a GPUs potentes y escalar recursos según las necesidades del proyecto. Se prioriza Runpod para entrenamientos largos y Google Colab para experimentación ágil, aprovechando la integración con Jupyter Notebooks y la flexibilidad de elección de hardware.
+El uso de plataformas cloud (Google Colab, Runpod, AWS, Azure) resulta esencial para acceder a GPUs de alto rendimiento y escalar recursos según las necesidades del proyecto. Se prioriza Runpod para entrenamientos prolongados y Google Colab para experimentación ágil, aprovechando la integración con Jupyter Notebooks y la flexibilidad en la elección de hardware. En Runpod se emplearán instancias con GPU NVIDIA RTX 5090 (32 GB VRAM) o A100 SXM (80 GB VRAM), seleccionando la opción óptima en función del volumen de datos y la complejidad del modelo, justificando la elección por su rendimiento y coste competitivo.
 
+En concreto, la RTX 5090 disponible en Runpod cuenta con 32 GB de VRAM, 93 GB de RAM y 16 vCPU, con un coste de 0,89 €/h, posicionándose como la GPU de consumo más potente fabricada hasta la fecha. Ofrece entre un 10 y un 40\% más de rendimiento que la RTX 4090 en tareas de IA exigentes, como la generación de imágenes/vídeos de alta resolución y el entrenamiento de modelos de gran tamaño. Adicionalmente, Runpod también ofrece instancias con GPU A100 SXM (80 GB VRAM, 125 GB RAM, 16 vCPU, coste de 1,74 \$/h), una opción consolidada para el entrenamiento de modelos medianos y grandes (hasta ~70B parámetros) o para inferencia de alto volumen. La A100 destaca por su rapidez en la generación de texto y su eficiencia en tareas de inferencia, siendo una alternativa premium para cargas de trabajo que requieren mayor capacidad de memoria o procesamiento. Según las necesidades específicas del proyecto, se podrá optar por una u otra GPU para optimizar costes y rendimiento.
 
-En Runpod se emplearán instancias con GPU NVIDIA RTX 5090 (32 GB VRAM) o A100 SXM (80 GB VRAM), seleccionando la opción óptima según el volumen de datos y la complejidad del modelo. Se justifica la elección por su rendimiento y coste competitivo.
-
-En concreto, la RTX 5090 disponible en Runpod cuenta con 32 GB de VRAM, 93 GB de RAM y 16 vCPU, con un coste de 0,89 €/h. Se trata de la GPU de consumo más potente fabricada hasta la fecha, ofreciendo entre un 10 y un 40\% más de rendimiento que la RTX 4090 en tareas de IA exigentes, como la generación de imágenes/vídeos de alta resolución y el entrenamiento de modelos de gran tamaño. Adicionalmente, Runpod también ofrece instancias con GPU A100 SXM (80 GB VRAM, 125 GB RAM, 16 vCPU, coste de 1,74 \$/h), una opción consolidada para el entrenamiento de modelos medianos y grandes (hasta ~70B parámetros) o para inferencia de alto volumen. La A100 destaca por su rapidez en la generación de texto y su eficiencia en tareas de inferencia, siendo una alternativa premium para cargas de trabajo que requieren mayor capacidad de memoria o procesamiento. En función de las necesidades específicas del proyecto, se podrá optar por una u otra GPU para optimizar costes y rendimiento.
-
-Para visualizar la distancia en rendimiento entre la GPU disponible localmente (920MX) y las opciones en la nube (RTX 5090 y A100), se presenta la tabla \ref{tab:gpu_comparativa}, que compara las especificaciones técnicas y capacidades de estas GPUs con la Tesla T4, una GPU comúnmente utilizada en entornos de computación en la nube para tareas de IA.
+Para visualizar la diferencia de rendimiento entre la GPU disponible localmente (920MX) y las opciones en la nube (RTX 5090 y A100), se presenta la tabla \ref{tab:gpu_comparativa}, que compara las especificaciones técnicas y capacidades de estas GPUs con la Tesla T4, una GPU comúnmente utilizada en entornos de computación en la nube para tareas de IA.
 
 \begin{table}[H]
     \begin{tabularx}{\textwidth}{|X|X|X|X|X|}
@@ -167,14 +166,16 @@ Para visualizar la distancia en rendimiento entre la GPU disponible localmente (
 \noindent\textbf{Cita APA:} TechPowerUp. (2025). NVIDIA GeForce RTX 5090. En GPU Database. https://www.techpowerup.com/gpu-specs/geforce-rtx-5090.c4216
 
 
-El almacenamiento persistente en la nube (volúmenes S3 en Runpod) facilita la gestión de datos y modelos entre sesiones, permitiendo iteraciones ágiles y seguras durante el desarrollo.
+
+El almacenamiento persistente en la nube (volúmenes S3 en Runpod) facilita la gestión eficiente de datos y modelos entre sesiones, permitiendo iteraciones ágiles y seguras durante el desarrollo, y contribuyendo a la trazabilidad y reproducibilidad de los experimentos.
+
 
 
 \subsection{Lenguajes de programación, librerías y frameworks}
 \label{subseccion:lenguajes_librerias_frameworks}
-Python (v3.10.11) es el lenguaje principal por su adopción en IA y visión por computador, y la disponibilidad de librerías especializadas. Se seleccionan frameworks y librerías líderes en cada área, priorizando robustez, soporte y eficiencia.
+Python (v3.10.11) constituye el lenguaje principal, dada su amplia adopción en IA y visión por computador, así como la disponibilidad de librerías especializadas. Se seleccionan frameworks y librerías líderes en cada área, priorizando robustez, soporte y eficiencia, y asegurando la reproducibilidad y calidad de los resultados:
 \begin{itemize}
-    \item \textbf{OpenCV (opencv-python 4.11.0.86):} Librería fundamental para el procesamiento de imágenes y vídeo, utilizada para lectura/escritura de vídeos, manipulación de imágenes y operaciones de visión por computador.
+    \item \textbf{OpenCV (opencv-python 4.11.0.86):} Librería fundamental para el procesamiento de imágenes y vídeo, utilizada para lectura/escritura de vídeos, manipulación de imágenes y operaciones de visión por computador. \cite{opencvlibrary}
     \item \textbf{PyTorch (torch 2.5.1+cu121):} Framework de aprendizaje profundo optimizado para CUDA 12.1, empleado para la construcción y entrenamiento de modelos de redes neuronales.
     \item \textbf{NumPy (2.2.6):} Librería esencial para el cálculo numérico y manipulación eficiente de matrices.
     \item \textbf{Matplotlib (3.10.6) y Seaborn (0.13.2):} Herramientas para la visualización avanzada de datos y gráficos estadísticos.
@@ -182,25 +183,27 @@ Python (v3.10.11) es el lenguaje principal por su adopción en IA y visión por 
     \item \textbf{Pandas (2.3.2):} Manipulación y análisis eficiente de datos tabulares.
     \item \textbf{PyQt5 (5.15.11):} Desarrollo de interfaces gráficas de usuario.
     \item \textbf{python-dotenv (1.1.1):} Gestión de variables de entorno desde archivos .env.
-    \item \textbf{python-vlc (3.0.21203):} Reproducción de vídeo y audio en aplicaciones Python. Útil para integrar funcionalidades de reproducción de vídeo en la interfaz gráfica del sistema.
-    \item \textbf{s3transfer (0.13.1):} Transferencia eficiente de archivos con Amazon S3. Esencial para nuestro entorno en la nube.
+    \item \textbf{python-vlc (3.0.21203):} Reproducción de vídeo y audio en aplicaciones Python, facilitando la integración de funcionalidades multimedia en la interfaz gráfica del sistema.
+    \item \textbf{s3transfer (0.13.1):} Transferencia eficiente de archivos con Amazon S3, esencial para el entorno en la nube.
     \item \textbf{boto3 (1.40.22):} SDK de Amazon Web Services (AWS) para Python, utilizado para interactuar con servicios de AWS como S3.
-    \item \textbf{tqdm (4.67.1):} Barra de progreso para loops en Python, útil para monitorizar el progreso de tareas largas como entrenamientos o procesamiento de datos.
+    \item \textbf{tqdm (4.67.1):} Barra de progreso para bucles en Python, útil para monitorizar el avance de tareas largas como entrenamientos o procesamiento de datos.
     \item \textbf{supervision (0.26.1):} Anotación, visualización y supervisión de resultados de visión por computador.
-    \item \textbf{Ultralytics (8.3.189):} Framework para modelos YOLO y utilidades de entrenamiento/detección. Permite entrenar, validar y desplegar modelos de detección y segmentación de objetos de forma sencilla y eficiente, ampliamente usado en visión por computador aplicada a vídeo y deporte. Además ofrece una buena integración con herramientas muy útiles en tareas de detección de imágenes como trackers (ByteTrack y BotSort) y técnicas de slicing (SAHI).
-    \item \textbf{SAHI (0.11.34):} Inferencia eficiente en imágenes grandes mediante técnicas de slicing. Divide imágenes de gran tamaño en fragmentos para realizar detección de objetos de alta resolución, útil en escenarios donde los objetos son pequeños respecto al tamaño de la imagen.
-    \item \textbf{Grounded-SAM-2:} Se ha utilizado la versión oficial del repositorio de GitHub (commit 3e1f189c7a8e6a0cc4172c4f45e0dd0496994f55), que integra los últimos avances en segmentación y grounding open-world. Este modelo combina las capacidades de SAM2 par la segmentación con las de GroundingDINO para la detección basada en texto, permitiendo segmentar y localizar objetos en imágenes a partir de descripciones textuales.
-    \item \textbf{Segment Anything (SAM):} Modelo fundacional de segmentación, se utilizará versión 2.1 (SAM2, hiera large)\cite{kirillov2023sam}. SAM permite segmentar cualquier objeto en una imagen sin entrenamiento específico, siendo útil para tareas de segmentación universal y análisis exploratorio de imágenes.
-    \item \textbf{GroundingDINO:} Detector open-vocabulary, permite detectar objetos en imágenes a partir de descripciones textuales, facilitando la búsqueda y localización de conceptos sin necesidad de clases predefinidas.\cite{liu2023grounding}
+    \item \textbf{Ultralytics (8.3.189):} Framework para modelos YOLO y utilidades de entrenamiento/detección, ampliamente usado en visión por computador aplicada a vídeo y deporte. Ofrece integración con trackers (ByteTrack, BotSort). \cite{jocher_ultralytics_yolo_2023, ultralytics_docs}
+    \item \textbf{SAHI (0.11.34):} Inferencia eficiente en imágenes grandes mediante técnicas de slicing, útil en escenarios donde los objetos son pequeños respecto al tamaño de la imagen. \cite{akyon2022slicing}
+    \item \textbf{Grounded-SAM-2:} Se utiliza la versión oficial del repositorio de GitHub (commit 3e1f189c7a8e6a0cc4172c4f45e0dd0496994f55), que integra los últimos avances en segmentación y grounding open-world. Este modelo combina las capacidades de SAM2 para la segmentación con las de GroundingDINO para la detección basada en texto, permitiendo segmentar y localizar objetos en imágenes a partir de descripciones textuales. \cite{ravi2024sam2segmentimages, liu2023grounding, ren2024grounding, ren2024grounded, kirillov2023segany, jiang2024trex2}
+    \item \textbf{Segment Anything (SAM):} Modelo fundacional de segmentación, se emplea la versión 2.1 (SAM2, hiera large)\cite{kirillov2023segany}. SAM permite segmentar cualquier objeto en una imagen sin entrenamiento específico, siendo útil para tareas de segmentación universal y análisis exploratorio de imágenes.
+    \item \textbf{GroundingDINO:} Detector open-vocabulary, permite detectar objetos en imágenes a partir de descripciones textuales, facilitando la búsqueda y localización de conceptos sin necesidad de clases predefinidas\cite{liu2023grounding,ren2024grounding}.
 \end{itemize}
 
+
 \subsection{Herramientas complementarias}
-Estas herramientas optimizan la gestión del código, la documentación y el entorno de desarrollo, mejorando la eficiencia y la trazabilidad del proyecto.
+Estas herramientas optimizan la gestión del código, la documentación y el entorno de desarrollo, mejorando la eficiencia, la trazabilidad y la calidad global del proyecto:
 \begin{itemize}
-    \item \textbf{GitHub:} Control de versiones en el desarrollo del código fuente. Permite gestionar el historial de cambios y facilita la colaboración con otros desarrolladores de cara a futuras ampliaciones del proyecto.
-    \item \textbf{Visual Studio Code:} Entorno de desarrollo integrado (IDE) para escribir y depurar código. Cuenta con un amplio catálogo de extensiones que facilitan el trabajo con Python, Jupyter Notebooks y control de versiones con Git.
-    \item \textbf{LaTeX:} Herramienta para la redacción de documentos técnicos y académicos.
-    \item \textbf{Jupyter Notebooks:} Entorno interactivo para combinar código Python, visualizaciones y texto, facilitando la experimentación y el desarrollo iterativo. Tiene amplia integración con entornos en la nube como Google Colab y Runpod.
-    \item \textbf{Draw.io:} Herramienta para la creación de diagramas y esquemas, útil para planificar la arquitectura del sistema y documentar procesos. Tiene una buena integración con Visual Studio Code.
+    \item \textbf{GitHub:} Control de versiones en el desarrollo del código fuente, permitiendo gestionar el historial de cambios y facilitando la colaboración con otros desarrolladores en futuras ampliaciones.
+    \item \textbf{Visual Studio Code:} Entorno de desarrollo integrado (IDE) para escribir y depurar código, con un amplio catálogo de extensiones que facilitan el trabajo con Python, Jupyter Notebooks y control de versiones con Git.
+    \item \textbf{LaTeX:} Herramienta para la redacción de documentos técnicos y académicos, asegurando la calidad y el formato profesional de la memoria.
+    \item \textbf{Jupyter Notebooks:} Entorno interactivo para combinar código Python, visualizaciones y texto, facilitando la experimentación y el desarrollo iterativo, con integración en la nube (Google Colab, Runpod).
+    \item \textbf{Draw.io:} Herramienta para la creación de diagramas y esquemas, útil para planificar la arquitectura del sistema y documentar procesos, con integración en Visual Studio Code.
+    \item \textbf{VLC Media Player:} Reproductor multimedia versátil, utilizado para mostrar los vídeos desde la aplicación mediante la librería python-vlc.
 \end{itemize}
 

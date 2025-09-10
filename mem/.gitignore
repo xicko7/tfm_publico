@@ -1,3 +1,4 @@
 !./texbuild/memoria.pdf
 texbuild/*
 *.zip*
+*.log

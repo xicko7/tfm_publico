@@ -137,6 +137,35 @@ El análisis revela que la combinación de stride y SAHI permite ajustar el sist
 \end{itemize}
 Esta capacidad de ajuste refuerza la escalabilidad y versatilidad del sistema.
 
+\subsection{Pruebas adicionales}
+
+Para valorar el rendimiento del modelo de segmentación, se han realizado pruebas de inferencia utilizando diferentes frameworks y formatos de exportación sobre CPU, obteniendo los siguientes resultados:
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{|l|c|c|c|c|}
+        \hline
+        \textbf{Framework / Formato}              & \textbf{Latencia media (ms)} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{FPS} \\
+        \hline
+        PyTorch CPU (FP32, channels-last, MKLDNN) & 728.39                       & 674.5             & 1150.4            & 1.37         \\
+        TorchScript CPU                           & 1183.69                      & 1145.1            & 1368.1            & 0.84         \\
+        ONNX (Ultralytics API, CPU)               & 1235.50                      & 1130.5            & 1767.7            & 0.81         \\
+        ONNX Runtime CPU (RAW forward)            & 367.06                       & 359.6             & 473.3             & 2.72         \\
+        OpenVINO CPU (vía ONNX)                   & 368.35                       & 322.2             & 673.9             & 2.71         \\
+        \hline
+    \end{tabularx}
+    \caption{Comparativa de latencia y FPS en diferentes frameworks y formatos de exportación para inferencia en CPU.}
+    \label{tab:comparativa_frameworks_inferencia}
+\end{table}
+
+Se observa que las implementaciones basadas en ONNX Runtime y OpenVINO ofrecen una mejora significativa en la velocidad de inferencia respecto a PyTorch y TorchScript, duplicando el número de FPS y reduciendo la latencia media a la mitad. Esto es especialmente relevante en escenarios donde la eficiencia computacional es crítica y se dispone únicamente de CPU. Por el contrario, los formatos tradicionales de PyTorch y TorchScript presentan latencias elevadas y un rendimiento inferior, lo que limita su aplicabilidad en entornos de producción o en hardware limitado.
+
+Cabe destacar que, por motivos de compatibilidad con GPU y limitaciones de tiempo, el sistema desarrollado emplea actualmente modelos en formato \texttt{.pt} (PyTorch). Sin embargo, los resultados obtenidos evidencian el interés de explorar e implementar alternativas como ONNX Runtime u OpenVINO, que permitirían acelerar la inferencia y facilitar la integración multiplataforma. Esta transición resulta especialmente relevante de cara a la escalabilidad y despliegue eficiente del sistema.
+
+La elección del framework y formato de exportación del modelo tiene un impacto directo en el rendimiento de la inferencia. Para futuras versiones, se recomienda priorizar la adopción de estándares como ONNX y el uso de motores optimizados como OpenVINO, tal y como se ampliará en la Sección~\ref{sec:lineas_de_trabajo_futuras}. Esta línea de trabajo permitirá robustecer el sistema, mejorar la experiencia de usuario y facilitar su integración en diferentes entornos y dispositivos.
+
+Además del rendimiento, se han evaluado las métricas de clasificación de los mejores modelos obtenidos (véase Sección~\ref{subsubsec:evaluacion_del_modelo_de_segmentacion}) utilizando las métricas estándar de precisión, recall, F1-score y mAP (mean Average Precision). Estos resultados se encuentran graficados en el Anexo \ref{ann:graficas_de_evaluacion_del_modelo_de_segmentacion} y se resumen en la Tabla~\ref{tab:resultados_modelos_segmentacion}.
+
 \subsection{Conclusión}
 
 En conclusión, la evaluación de rendimiento demuestra que el sistema es capaz de adaptarse a diferentes restricciones de hardware y requisitos de precisión, ofreciendo un equilibrio configurable entre calidad de resultados y eficiencia computacional. La elección óptima de parámetros dependerá del contexto de uso, siendo recomendable priorizar la velocidad en análisis rutinarios y la calidad en estudios detallados o en la detección de eventos críticos. El sistema demuestra ser escalable y configurable, permitiendo su uso tanto en clubes amateur como profesionales. La posibilidad de ajustar los parámetros según los recursos disponibles y las necesidades analíticas es clave para su adopción en entornos reales.
