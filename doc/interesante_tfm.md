@@ -6,7 +6,6 @@
     Modelos con rendimento aceptable pero mejorable.
 
 ### Problemas
-    Mask accurracy decae por debajo de 0 tras pocas epochs. Problema descompensación de clases.
     Problema sportsball
     Problema tiempo inferencia
     Problema hw inferencia

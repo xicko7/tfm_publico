@@ -7,12 +7,22 @@ En este capítulo se presenta una evaluación exhaustiva de la herramienta desar
 \section{Evaluación cualitativa}
 \label{sec:evaluacion_cualitativa}
 
-La evaluación cualitativa se ha realizado mediante entrevistas estructuradas a tres expertos (véase Sección~\ref{sec:implicacion_de_expertos}), todos ellos entrenadores y analistas de fútbol sala con experiencia en el uso de herramientas de análisis de vídeo. Esta aproximación cualitativa permite obtener una visión realista sobre la usabilidad, utilidad y potencial de adopción de la herramienta en contextos profesionales y amateur. Además, se ha estimado el coste de instalación del sistema (1000-2000€ en un solo pago), contextualizando la viabilidad económica frente a soluciones comerciales y modelos de suscripción en la nube.
+La evaluación cualitativa se ha realizado mediante entrevistas estructuradas a tres expertos presentados en la Sección~\ref{sec:implicacion_de_expertos}, todos ellos entrenadores y analistas de fútbol sala con experiencia en el uso de herramientas de análisis de vídeo. Esta aproximación cualitativa permite obtener una visión realista sobre la usabilidad, utilidad y potencial de adopción de la herramienta en contextos profesionales y amateur. Además, se ha estimado el coste de instalación del sistema (1000-2000€ en un pago único) tomando como referencia los precios de las GPUs de gama media en el mercado y aportando un marco contextual para estimar la viabilidad económica.
 
 \subsection{Introducción y metodología}
-La sesión de evaluación se diseñó para maximizar la objetividad y profundidad del feedback. Se presentó a los expertos un vídeo demostrativo del prototipo funcional, mostrando el flujo completo de uso: desde la selección de un vídeo, el procesamiento automático y la visualización de los eventos detectados (goles, saques de esquina, banda, puerta y situaciones de portero-jugador), así como la generación y exportación de clips asociados a cada evento. Se explicaron las bases técnicas, limitaciones actuales, requisitos de hardware y posibles líneas de evolución futura (vista cenital, estadísticas avanzadas, anotaciones, etc.), invitando a los expertos a valorar tanto el estado actual como el potencial de la herramienta.
+La sesión de evaluación se diseñó para maximizar la objetividad y profundidad de la retroalimentación. Se presentó a los expertos un vídeo demostrativo del prototipo funcional, mostrando el flujo completo de uso:
+\begin{enumerate}
+    \item Inicio de la aplicación.
+    \item Selección de vídeo y posible cancelación.
+    \item Inicio de procesamiento. Esta parte se ha cortado por motivos de duración.
+    \item Visualización y navegación por los eventos detectados.
+    \item Reproducción de clips asociados a eventos.
+    \item Exportación de clips.
+\end{enumerate}
 
-Para garantizar la comparabilidad y exhaustividad de las respuestas, se empleó una guía de entrevista con las siguientes cuestiones clave:
+Adicionalmente, se explicaron las bases técnicas, limitaciones actuales en ciertas funcionalidades, requisitos de hardware y posibles líneas de evolución futura (vista cenital, estadísticas avanzadas, anotaciones, etc.), invitando a los expertos a valorar tanto el estado actual como el potencial de la herramienta.
+
+Para garantizar la comparabilidad entre de las distintas respuestas, se empleó una guía de entrevista con las siguientes cuestiones clave:
 \begin{enumerate}
     \item ¿Qué facilidades aporta la herramienta en el trabajo diario y cuánto tiempo ahorra respecto al proceso manual?
     \item ¿Qué importancia tiene el tiempo de procesamiento y cómo se valora el equilibrio calidad-tiempo?
@@ -29,53 +39,53 @@ Para garantizar la comparabilidad y exhaustividad de las respuestas, se empleó 
 A continuación se sintetizan las respuestas, agrupando las valoraciones por pregunta y destacando tanto el consenso general como los matices individuales, apoyando cada apartado con citas representativas. Esta integración permite identificar patrones de aceptación, barreras de adopción y oportunidades de mejora alineadas con los objetivos del proyecto.
 
 \subsection{Facilidades y ahorro de tiempo}
-Existe consenso en que la herramienta representa un avance disruptivo en la automatización del análisis de partidos, permitiendo ahorrar entre 2 y 5 horas por partido respecto al proceso manual tradicional. Costoya Iglesias destaca que “facilita muchísimo a nivel amateur hasta 2B aproximadamente”, mientras que Pena Roibás y Castro Castro subrayan el valor del ahorro de tiempo en contextos de alta frecuencia competitiva: “En nuestra profesión el tiempo es muy valioso, ya que cada 7 días tenemos un nuevo partido”. Este resultado valida el objetivo de reducir la carga operativa de los analistas (véase Capítulo~\ref{chap:objetivos_metodologia_trabajo}).
+Existe consenso en que la herramienta representa un avance disruptivo en la automatización del análisis de partidos, permitiendo ahorrar entre 2 y 5 horas por partido respecto al proceso manual tradicional. Costoya Iglesias destaca que “facilita muchísimo a cualquier equipo a nivel amateur por debajo de Segunda División”, mientras que Pena Roibás y Castro Castro subrayan el valor del ahorro de tiempo en contextos de alta frecuencia competitiva: “En nuestra profesión el tiempo es muy valioso, ya que cada 7 días tenemos un nuevo partido”.
 
 \subsection{Importancia del tiempo de procesamiento}
 El tiempo de procesamiento no se percibe como un factor limitante, siempre que el sistema permita ahorrar trabajo manual y ofrezca resultados satisfactorios. Pena Roibás y Castro Castro coinciden en que no supondría un problema dejar el sistema procesando durante la noche, ya que “es una tarea que se realiza de manera automática y podemos dedicar nuestro tiempo a otras labores mientras finaliza”. Costoya Iglesias añade que, para usuarios no profesionales, la herramienta es especialmente valiosa para compatibilizar el análisis con otras tareas personales. Este hallazgo refuerza la importancia de la automatización asíncrona y la flexibilidad de uso.
 
 \subsection{Automatización vs. revisión manual}
-Respecto a la sustitución de la revisión manual, los expertos coinciden en que la automatización cubre la mayor parte del trabajo objetivo, aunque para aspectos subjetivos o análisis tácticos complejos sigue siendo recomendable la intervención humana. Costoya Iglesias considera que “estas tecnologías son el futuro” y que la revisión manual solo sería necesaria en aspectos subjetivos como las transiciones. Castro Castro opina que “es perfectamente sustituible” en tareas objetivas, mientras que Pena Roibás matiza que el análisis manual meticuloso sigue aportando valor en ciertos casos. Esta visión matizada es coherente con la literatura sobre sistemas de apoyo a la decisión en deporte (véase Capítulo~\ref{chap:contexto_estado_arte}).
+Respecto a la sustitución de la revisión manual, los expertos coinciden en que la automatización cubre la mayor parte del trabajo objetivo, aunque para aspectos subjetivos o análisis tácticos complejos sigue siendo recomendable la intervención humana. Costoya Iglesias considera que “estas tecnologías son el futuro” y que la revisión manual solo sería necesaria en aspectos subjetivos en los que cada entrenador pueda tener una visión diferente de la misma jugada. Castro Castro opina que “es perfectamente sustituible” en tareas objetivas, mientras que Pena Roibás matiza que el análisis manual meticuloso sigue aportando valor en ciertos casos.
 
 \subsection{Aplicabilidad en fútbol sala amateur y profesional}
-La aplicabilidad de la herramienta es reconocida tanto en el ámbito amateur como profesional. Costoya Iglesias y Pena Roibás afirman que es útil en ambos contextos, y Castro Castro añade que “es una inversión de futuro más que interesante”, ya que su utilidad se mantendrá a lo largo de los años y será adoptada por la mayoría de los equipos. Este resultado respalda la hipótesis de escalabilidad y transferibilidad planteada en la definición de requisitos (véase Capítulo~\ref{chap:identificacion_de_requisitos}).
+La aplicabilidad de la herramienta es reconocida tanto en el ámbito amateur como profesional. Costoya Iglesias y Pena Roibás afirman que es útil en ambos contextos, y Castro Castro añade que “es una inversión de futuro más que interesante”, ya que su utilidad se mantendrá a lo largo de los años y será adoptada por la mayoría de los equipos. Este resultado respalda la escalabilidad y transferibilidad del sistema entre los distintos niveles competitivos.
 
 \subsection{Valoración del coste y modelos de pago}
-El coste estimado de instalación (1000-2000€) se percibe como razonable, especialmente para equipos con cierta estructura o en el ámbito profesional. Costoya Iglesias afirma que “si el coste son 2000€ en un solo pago, lo compraría ahora mismo”, mientras que Pena Roibás considera que sería asumible para equipos con figura de analista. Castro Castro destaca que cada club debe valorar su situación, pero que la herramienta será cada vez más necesaria. El modelo de suscripción mensual basado en GPUs en la nube es valorado positivamente por su flexibilidad, permitiendo adaptar el uso a las necesidades de cada club y facilitando la adopción progresiva. Esta dualidad de modelos de negocio amplía el espectro de usuarios potenciales.
+El coste estimado de instalación (1000-2000€) se percibe como razonable, especialmente para equipos con cierta estructura con categorías inferiores o en el ámbito profesional. Costoya Iglesias afirma que “si el coste son 2000€ en un solo pago, lo compraría ahora mismo”, mientras que Pena Roibás considera que sería completamente asumible para equipos con figura de analista, pudiendo sustituirlo e incluso reducir gastos. Castro Castro destaca que cada club debe valorar su situación, pero que la herramienta será cada vez más necesaria. El modelo de suscripción mensual basado en GPUs en la nube es valorado positivamente en todos los casos por su flexibilidad, permitiendo adaptar el uso a las necesidades de cada club y facilitando la adopción progresiva. Esta dualidad de modelos de negocio amplía el espectro de usuarios potenciales.
 
 \subsection{Funcionalidades futuras}
-Entre las funcionalidades más demandadas para futuras versiones destacan la identificación individual de jugadores, la generación de estadísticas avanzadas, la integración de mapas de calor y la posibilidad de ajustar los segundos de corte. Pena Roibás menciona la importancia de “generación de bases de datos, análisis secuenciales de distintos vídeos, recopilación de estadísticas, minutos individuales, scouting de rivales y jugadores, mapas de calor y anotaciones personales”. Castro Castro coincide en la relevancia de obtener datos individuales y estadísticas como disparos o expected goals. Costoya Iglesias sugiere también la posibilidad de ajustar los segundos de corte y la identificación individual. Estas demandas están alineadas con las tendencias actuales en análisis deportivo y constituyen una hoja de ruta clara para la evolución del sistema.
+Entre las funcionalidades más demandadas, Pena Roibás insiste en la importancia de “generación de bases de datos masivas y recopilación de estadísticas individuales para rivales y el mercado de fichajes, mapas de calor y anotaciones personales”. Castro Castro coincide en la relevancia de obtener datos individuales y estadísticas como disparos o expected goals. Costoya Iglesias sugiere también la posibilidad de ajustar los segundos de corte y la identificación individual. Estas demandas están alineadas con las tendencias actuales en análisis deportivo y constituyen una hoja de ruta clara para la evolución del sistema.
 
 \subsection{Usabilidad}
 La usabilidad es uno de los aspectos más valorados por los expertos. Todos coinciden en que la aplicación es intuitiva y sencilla de manejar. Costoya Iglesias la califica como “muy fácil de usar”, mientras que Pena Roibás y Castro Castro destacan que no cambiarían nada esencial en la interfaz, considerándola adecuada para su adopción por parte de muchos clubes. No obstante, se sugiere mantener una evolución continua de la interfaz para adaptarse a las necesidades emergentes de los usuarios.
 
 \subsection{Comparativa con herramientas actuales}
-Actualmente, los tres expertos utilizan herramientas como Longomatch (versión de pago) y editores de vídeo como OpenShot. Consideran que la nueva herramienta puede competir con ellas, especialmente por su capacidad de automatización y el ahorro de tiempo que supone. Castro Castro señala que, aunque Longomatch es útil, requiere realizar los cortes manualmente, lo que implica un gran esfuerzo. Pena Roibás insiste en el potencial de la nueva herramienta para automatizar la construcción de bases de datos masivas, algo muy valorado en el ámbito profesional. Costoya Iglesias destaca que solo soluciones como VEOCam (muy caras) ofrecen este tipo de automatizaciones con identificación de estadísticas y jugadores individuales por más de 1000€ al año. Esta comparativa posiciona la herramienta desarrollada como una alternativa innovadora y accesible.
+Actualmente, los tres expertos utilizan herramientas como LongoMatch\cite{longomatch2025} en su versión de pago combinados en algún caso con editores de vídeo como OpenShot. Consideran que la nueva herramienta puede competir con ellas, especialmente por su capacidad de automatización y el ahorro de tiempo que supone. Castro Castro señala que, aunque LongoMatch es útil, requiere realizar los cortes manualmente, lo que implica un gran esfuerzo. Pena Roibás insiste en el potencial de la nueva herramienta para automatizar la construcción de bases de datos masivas, algo muy valorado en el ámbito profesional. Costoya Iglesias destaca que solo soluciones basadas en la cámara deportiva VEOCam\cite{veo_cam_3} (muy caras) ofrecen este tipo de automatizaciones con identificación de estadísticas y jugadores individuales por más de 1000€ al año. Esta comparativa posiciona la herramienta desarrollada como una alternativa innovadora y accesible.
 
 \bigskip
 
-En síntesis, la valoración de los expertos evidencia un alto grado de aceptación y expectativas positivas respecto a la herramienta, destacando su potencial para revolucionar el análisis en fútbol sala tanto a nivel amateur como profesional. Se subraya la importancia de evolucionar hacia la identificación individual y la generación de estadísticas avanzadas, en línea con los objetivos y requisitos definidos en los capítulos previos. Esta validación cualitativa refuerza la relevancia y aplicabilidad del sistema desarrollado.
+La valoración de los expertos evidencia un alto grado de aceptación y expectativas positivas respecto a la herramienta, destacando su potencial para revolucionar el análisis en fútbol sala tanto a nivel amateur como profesional. Se subraya la importancia de evolucionar hacia la identificación individual y la generación de estadísticas avanzadas, en línea con los objetivos y requisitos definidos en los capítulos previos. Esta validación cualitativa refuerza la relevancia y aplicabilidad del sistema desarrollado. Todos los expertos valoran positivamente el modelo de pago por suscripción, lo que abre claramente una línea de trabajo futura hacia la migración a la nube, permitiendo ejecutar procesos en segundo plano en servidores remotos con recursos potentes y escalables y adaptándose al paradigma de software como servicio (SaaS) o plataforma como servicio (PaaS).
 
 
 
 \section{Evaluación cuantitativa}
 \label{sec:evaluacion_cuantitativa}
 
-La evaluación cuantitativa del rendimiento se ha realizado mediante experimentos controlados, simulando un entorno realista para clubes de fútbol sala con recursos intermedios. Se ha utilizado una GPU NVIDIA Tesla T4, accesible mediante Google Colab, en coherencia con la estimación de coste presentada en la Sección~\ref{sec:evaluacion_cualitativa}. El análisis se centra en el proceso de inferencia del Módulo IA (véase Sección~\ref{subsec:modulo_ia}), identificado como principal cuello de botella, mientras que el procesamiento paralelo del módulo LD (véase Sección~\ref{subsec:modulo_ld}) resulta despreciable en términos de tiempo total.
+La evaluación cuantitativa del rendimiento se ha realizado mediante experimentos controlados, simulando un entorno realista para clubes de fútbol sala con recursos intermedios. Se ha utilizado una GPU NVIDIA Tesla T4, accesible mediante Google Colab, en coherencia con la estimación de coste presentada en la Sección~\ref{sec:evaluacion_cualitativa}. El análisis se centra en el proceso de inferencia del Módulo IA (definido en la Sección~\ref{subsec:modulo_ia}), identificado como principal cuello de botella durante el proceso de análisis, mientras que el procesamiento paralelo del módulo LD (definido en la Sección~\ref{subsec:modulo_ld}) resulta despreciable en términos de tiempo total.
 
 \subsection{Diseño experimental}
-El objetivo de las pruebas es cuantificar el impacto de dos parámetros clave en el rendimiento del sistema, siguiendo una metodología reproducible y alineada con los estándares de evaluación en visión por computador:
+El objetivo de las pruebas es cuantificar el impacto de dos parámetros clave en el rendimiento del sistema, siguiendo una metodología que permita reproducir el experimento:
 
 \begin{itemize}
     \item \textbf{Stride (salto entre frames):} Se han evaluado valores de 1, 3 y 5, lo que implica analizar todos los frames, uno de cada tres, o uno de cada cinco, respectivamente.
     \item \textbf{División matricial (SAHI):} Se ha aplicado la técnica SAHI para dividir cada frame en subimágenes de tamaño 1x1 (sin SAHI), 1x2, 2x2 y 2x3, evaluando así el efecto del slicing sobre la velocidad y el tiempo total de procesamiento.
 \end{itemize}
 
-Las pruebas se han realizado sobre un vídeo de 213343 frames a 30 fps (aproximadamente 2 horas de duración en FHD), procesando 100 frames para cada configuración. Se ha evitado la interacción con la interfaz gráfica para aislar el rendimiento puro del pipeline de análisis. Esta aproximación permite obtener métricas objetivas y comparables, facilitando la extrapolación a diferentes escenarios de uso.
+Las pruebas se han realizado sobre un vídeo de 213343 frames a 30 fps (2 horas y 2 segundos de duración, con frames corruptos, en FHD), procesando 100 frames para cada configuración. Se ha evitado la interacción con la interfaz gráfica para aislar el rendimiento puro del pipeline de análisis. Esta aproximación permite obtener métricas objetivas y comparables, facilitando la extrapolación a diferentes escenarios de uso.
 
 \subsection{Resultados cuantitativos}
 
-La Tabla~\ref{tab:stride_sahi_tiempo_fps} recoge los resultados obtenidos, mostrando el tiempo total de procesamiento y los FPS alcanzados para cada combinación de parámetros. Estos datos permiten identificar configuraciones óptimas según las restricciones de hardware y los requisitos de precisión.
+La Tabla~\ref{tab:stride_sahi_tiempo_fps} recoge los resultados obtenidos, mostrando el tiempo total de procesamiento y los FPPS (fotogramas procesados por segundo) alcanzados para cada combinación de parámetros. Estos datos permiten identificar configuraciones óptimas según las restricciones de hardware y los requisitos de precisión.
 
 \begin{table}[H]
     \centering
@@ -100,11 +110,11 @@ La Tabla~\ref{tab:stride_sahi_tiempo_fps} recoge los resultados obtenidos, mostr
         5               & 2x3                                & 09:30                         & 1.25                          \\
         \hline
     \end{tabularx}
-    \caption{Relación entre stride, división matricial (SAHI), tiempo de procesamiento total y fps de procesamiento.}
+    \caption{Relación entre stride, división matricial (SAHI), tiempo de procesamiento total y FPPS.}
     \label{tab:stride_sahi_tiempo_fps}
 \end{table}
 
-Para facilitar la interpretación, la Figura~\ref{fig:tiempo_fps_stride_sahi} muestra gráficamente la evolución del tiempo total y los FPS en función de los parámetros evaluados. La visualización conjunta de ambas métricas permite analizar el compromiso entre velocidad y calidad de análisis.
+Para facilitar la interpretación, la Figura~\ref{fig:tiempo_fps_stride_sahi} muestra gráficamente la evolución del tiempo total y los FPPS en función de los parámetros evaluados. La visualización conjunta de ambas métricas permite analizar el compromiso entre velocidad y calidad de análisis.
 
 \begin{figure}[H]
     \centering
@@ -117,25 +127,25 @@ Para facilitar la interpretación, la Figura~\ref{fig:tiempo_fps_stride_sahi} mu
         \centering
         \includegraphics[width=\linewidth]{images/perf_fps.png}
     \end{minipage}
-    \caption{Comparativa de tiempo total (izquierda) y FPS (derecha) según stride y configuración de SAHI.}
+    \caption{Comparativa de tiempo total (izquierda) y FPPS (derecha) según stride y configuración de SAHI.}
     \label{fig:tiempo_fps_stride_sahi}
 \end{figure}
 
 \subsection{Análisis e interpretación}
 
 \paragraph{Efecto del stride:}
-Aumentar el stride reduce drásticamente el tiempo total de procesamiento, ya que disminuye el número de frames analizados. Por ejemplo, sin SAHI, pasar de stride 1 a stride 5 reduce el tiempo de 6 horas a 1,5 horas, con una caída moderada de FPS (de 10 a 7,5). Esto permite adaptar el sistema a las necesidades de cada club, priorizando velocidad o granularidad temporal. Esta flexibilidad es clave para la adopción en entornos con recursos limitados.
+Aumentar el stride reduce drásticamente el tiempo total de procesamiento, ya que disminuye el número de frames analizados. Por ejemplo, sin SAHI, pasar de stride 1 a stride 5 reduce el tiempo de 6 horas a 1,5 horas, con una caída moderada de FPPS (de 10 a 7,5). Esto permite adaptar el sistema a las necesidades de cada club, priorizando velocidad o granularidad temporal. Esta flexibilidad es clave para la adopción en entornos con recursos limitados.
 
 \paragraph{Efecto de la división matricial (SAHI):}
-El uso de SAHI incrementa notablemente el tiempo de procesamiento y reduce los FPS, independientemente del stride. Por ejemplo, con stride 1 y división 2x2, el tiempo supera las 38 horas y los FPS caen a 1,5. Esto se debe a que cada frame se procesa varias veces (una por cada subimagen), lo que multiplica la carga computacional. Sin embargo, SAHI es fundamental para mejorar la detección de objetos pequeños, por lo que su uso debe valorarse en función de la precisión requerida. Este resultado es coherente con la literatura sobre técnicas de slicing en visión por computador.
+El uso de SAHI incrementa hasta 5 veces (con $stride=5$) el tiempo de procesamiento y reduce los FPPS, independientemente del stride. Por ejemplo, con stride 1 y división 2x2, el tiempo supera las 38 horas y los FPPS caen a 1,5. Esto se debe a que cada frame se procesa varias veces (una por cada subimagen), lo que multiplica la carga computacional. Sin embargo, SAHI es fundamental para mejorar la detección de objetos pequeños (balón, jugadores alejados) en imágenes de alta calidad, por lo que su uso debe valorarse en función de la precisión requerida. Este resultado es coherente con la literatura sobre técnicas de slicing en visión por computador.
 
 \paragraph{Equilibrio calidad-tiempo:}
 El análisis revela que la combinación de stride y SAHI permite ajustar el sistema a diferentes escenarios:
 \begin{itemize}
-    \item Para análisis rápidos y menos exigentes, se recomienda stride 3 o 5 sin SAHI, logrando tiempos de procesamiento asumibles (1,5-2,75 horas por partido).
+    \item Para análisis rápidos y menos exigentes, se recomienda stride 3 o 5 sin SAHI o usando dos subimágenes, logrando tiempos de procesamiento asumibles (1,5-2,75 horas por partido).
     \item Para máxima precisión en la detección de objetos pequeños, es necesario emplear SAHI, asumiendo un incremento significativo en el tiempo de procesamiento.
 \end{itemize}
-Esta capacidad de ajuste refuerza la escalabilidad y versatilidad del sistema.
+El impacto de SAHI en el tiempo de procesamiento y su necesidad para mejorar las detecciones en el contexto de este proyecto hace que se abra una línea de trabajo futura orientada a estudiar y optimizar los paráemtros dependiendo del hardware utilizado y el vídeo de entrada en concreto.
 
 \subsection{Pruebas adicionales}
 
@@ -166,9 +176,17 @@ La elección del framework y formato de exportación del modelo tiene un impacto
 
 Además del rendimiento, se han evaluado las métricas de clasificación de los mejores modelos obtenidos (véase Sección~\ref{subsubsec:evaluacion_del_modelo_de_segmentacion}) utilizando las métricas estándar de precisión, recall, F1-score y mAP (mean Average Precision). Estos resultados se encuentran graficados en el Anexo \ref{ann:graficas_de_evaluacion_del_modelo_de_segmentacion} y se resumen en la Tabla~\ref{tab:resultados_modelos_segmentacion}.
 
+Adicionalmente, se han realizado inferencias con el modelo seg-n-1024 sobre vídeos con una cámara fija estática que grabe todo el partido, el resultado de la imagen segmentada se muestra en la Figura~\ref{fig:camara_fija}. Aunque el modelo no está optimizado para este tipo de vídeos, responde correctamente en la mayoría de detecciones, lo que abre la posibilidad de utilizar cámaras fijas en futuras versiones del sistema.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/camara_fija.png}
+    \caption{Resultado de la segmentación sobre un vídeo grabado con cámara fija estática.}
+    \label{fig:camara_fija}
+\end{figure}
+
 \subsection{Conclusión}
 
-En conclusión, la evaluación de rendimiento demuestra que el sistema es capaz de adaptarse a diferentes restricciones de hardware y requisitos de precisión, ofreciendo un equilibrio configurable entre calidad de resultados y eficiencia computacional. La elección óptima de parámetros dependerá del contexto de uso, siendo recomendable priorizar la velocidad en análisis rutinarios y la calidad en estudios detallados o en la detección de eventos críticos. El sistema demuestra ser escalable y configurable, permitiendo su uso tanto en clubes amateur como profesionales. La posibilidad de ajustar los parámetros según los recursos disponibles y las necesidades analíticas es clave para su adopción en entornos reales.
+En conclusión, la evaluación de rendimiento demuestra que el sistema es capaz de adaptarse a diferentes restricciones de hardware y requisitos de precisión, ofreciendo un equilibrio configurable entre calidad de resultados y eficiencia computacional. La elección óptima de parámetros dependerá del contexto de uso, siendo recomendable priorizar la velocidad en análisis rutinarios y la calidad en estudios detallados o en la detección de eventos críticos. El sistema demuestra ser escalable y configurable. Aunque el estatismo de parámetros sería ideal, la posibilidad de ajustar los parámetros según los recursos disponibles y las necesidades analíticas del usuario es clave para su adopción en entornos reales.
 
 \bigskip
 
