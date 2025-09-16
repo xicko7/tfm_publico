@@ -10,7 +10,7 @@ Este capítulo expone los objetivos generales y específicos del presente trabaj
 \label{sec:objetivo_general}
 El objetivo general de este trabajo es:
 
-\textbf{Desarrollar e implementar un sistema de video-análisis semiautomático para partidos de fútbol sala en una versión preliminar, fundamentado en visión por computador e inteligencia artificial, capaz de detectar y seguir jugadores y balón, reconocer eventos clave y generar métricas y visualizaciones útiles para el análisis en diferido, incluyendo retroalimentación de expertos mediante la correcta presentación de su funcionamiento.}
+\textbf{Desarrollar e implementar un sistema de vídeo-análisis semiautomático para partidos de fútbol sala en una versión preliminar, fundamentado en visión por computador e inteligencia artificial, capaz de detectar y seguir jugadores y balón, reconocer eventos clave y generar métricas y visualizaciones útiles para el análisis en diferido, incluyendo retroalimentación de expertos mediante la correcta presentación de su funcionamiento.}
 
 Este objetivo se desglosa y justifica conforme al enfoque SMART (Specific, Measurable, Achievable, Relevant, Time-bounded), garantizando su claridad, viabilidad y relevancia:
 \begin{itemize}
@@ -57,7 +57,7 @@ En esta fase se realiza una revisión crítica y exhaustiva de la literatura cie
 
 \subsection{Fase 2: Adquisición y preparación de datos}
 \label{subseccion:fase_2_adquisicion_preparacion_datos}
-Esta fase comprende la búsqueda y selección de vídeos de fútbol sala que cumplan criterios de calidad y diversidad, priorizando tomas panorámicas y cámaras estáticas para facilitar el análisis. Se realiza un preprocesamiento, aseguranto un formato uniforme. La anotación de los datos se aborda mediante métodos automáticos o semiautomáticos, optimizando el proceso y minimizando el esfuerzo manual (debido a limitaciones temporales), lo que contribuye a la eficiencia y calidad del dataset.
+Esta fase comprende la búsqueda y selección de vídeos de fútbol sala que cumplan criterios de calidad y diversidad, priorizando tomas panorámicas y cámaras estáticas para facilitar el análisis. Se realiza un preprocesamiento, asegurando un formato uniforme. La anotación de los datos se aborda mediante métodos automáticos o semiautomáticos, optimizando el proceso y minimizando el esfuerzo manual (debido a limitaciones temporales), lo que contribuye a la eficiencia y calidad del dataset.
 
 
 
@@ -100,7 +100,7 @@ La selección de herramientas y tecnologías se fundamenta en criterios de idone
 
 \subsection{El dato como herramienta}
 \label{subseccion:dato_como_herramienta}
-La calidad, cantidad y diversidad de los datos constituyen un factor determinante para el éxito de cualquier proyecto de inteligencia artificial y visión por computador. En este trabajo se emplea un dataset propio, compuesto por 132 vídeos completos de partidos de fútbol sala, grabados en condiciones variadas de iluminación, equipos, canchas y niveles de competición, todos ellos en resolución FHD a 30 fps. Esta diversidad resulta clave para favorecer la robustez y la capacidad de generalización de los modelos desarrollados. La selección de fragmentos representativos permite cubrir situaciones clave y retos técnicos como oclusiones y movimientos rápidos, asegurando que el sistema sea capaz de enfrentarse a los escenarios más exigentes. Para reducir el esfuerzo de anotación, se recurre a Grounded-SAM-2, que permite generar detecciones de forma automática gracias a su capacidad de segmentación basada en texto\cite{ren2024grounded,ren2024grounding,ravi2024sam2segmentimages}. Además, se analizan las limitaciones de hardware y se priorizan estrategias eficientes para maximizar la productividad en el proceso de anotación y preparación de datos.
+La calidad, cantidad y diversidad de los datos constituyen un factor determinante para el éxito de cualquier proyecto de inteligencia artificial y visión por computador. En este trabajo se emplea un dataset propio, compuesto por 132 vídeos completos de partidos de fútbol sala, grabados en condiciones variadas de iluminación, equipos, canchas y niveles de competición, todos ellos en resolución FHD a 30 FPS. Esta diversidad resulta clave para favorecer la robustez y la capacidad de generalización de los modelos desarrollados. La selección de fragmentos representativos permite cubrir situaciones clave y retos técnicos como oclusiones y movimientos rápidos, asegurando que el sistema sea capaz de enfrentarse a los escenarios más exigentes. Para reducir el esfuerzo de anotación, se recurre a Grounded-SAM-2, que permite generar detecciones automáticamente gracias a su capacidad de segmentación basada en texto\cite{ren2024grounded,ren2024grounding,ravi2024sam2segmentimages}. Además, se analizan las limitaciones de hardware y se priorizan estrategias eficientes para maximizar la productividad en el proceso de anotación y preparación de datos.
 
 
 \subsection{Hardware propietario}
